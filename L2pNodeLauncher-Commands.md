@@ -32,7 +32,8 @@ starts a service and generates a new service agent for this service
 
 `invoke('i5.las2peer.services.servicePackage.ServiceClass','testMethod','xyz')`
 
-function testMethod in the service ServiceClass takes one string parameter (use a "-" as separator to pass multiple parameters in the last argument of this call)
+function testMethod in the service ServiceClass takes one string parameter  
+(use a "-" as separator to pass multiple parameters in the last argument of this call)
 
 `unregisterCurrentAgent`
 
