@@ -40,7 +40,7 @@ Using the `bind` command for example, one can bind the previously declared user 
 After that a call to the command ` list` would list all accessible methods on that UserAgent object.
 This can be seen in the following screenshot.
 
-![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/BindListCommandsCmd.PNG)
+![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/L2pNodeLauncher_bindListCommandsCmd.PNG)
 
 After binding the user object, you can directly call methods on that bound object (without having to type user.[method]).  
 
@@ -51,7 +51,7 @@ This can be useful if you are willing to create multiple agents on the command l
 'i5.las2peer.security' every time. In this scenario a command would look like this ` package i5.las2peer.security`.
 The following screenshot shows this case with creating a service agent.
 
-![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/packageCommandExample.PNG)
+![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/L2pNodeLauncher_packageCommandExample.PNG)
 
 After using the `package` command you may like to remove the package prefix and go back to the default (empty) package prefix,
 to do that you would call the `package` command without parameters.  
