@@ -1,11 +1,9 @@
 Since all acting entities in LAS2peer are represented as agents, a service is no different.
 For a basic understanding, think of a service agent as the recipient of a (service) method invocation,
-called by a user agent for example (see also the tutorial on [Users](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Users)).
-
-This tutorial serves as a basic guide for service developers.
+called by a user agent for example (see also the tutorial on [Users](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Users)).  
 
 
-The following class represents a very simple service.  
+The following class represents a small service.  
 (For information on how your project structure should look like to compile this class, see the project's ReadMe.)
 
  ```java
