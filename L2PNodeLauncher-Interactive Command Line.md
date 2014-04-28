@@ -21,7 +21,7 @@ You can also call methods on those objects exactly as you would do that in java 
 
 A call to the method setLogin of the UserAgent object would look like this on the console:
 
-`user.setLoginName("NewName")`  
+`user.setLoginName('NewName')`  
 
 
 ##### The bind command
