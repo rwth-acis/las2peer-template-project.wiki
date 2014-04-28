@@ -13,4 +13,4 @@ about the LAS2peer starting tool.
 [Tutorials on Agents](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Agents) give an insight into the agent concept of LAS2peer.  
 
 If you want to use LAS2peer in a different context than this project, please refer to
-[using LAS2peer with a Different Build System](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Using-A-Different-Built-System).  
+[Using LAS2peer with a Different Build System](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Using-A-Different-Built-System).  
