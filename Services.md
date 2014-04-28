@@ -8,7 +8,7 @@ Each agent also owns a key pair for asymmetric encryption consisting of a public
 This tutorial serves as a basic guide for service developers.
 
 
-The following class represents a very simple service.
+The following class represents a very simple service.  
 (For information on how your project structure should look like to compile this class, see the project's ReadMe.)
 
  ```java
