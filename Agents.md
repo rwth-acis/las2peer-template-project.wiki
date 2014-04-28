@@ -4,3 +4,5 @@ Each agent also owns a key pair for asymmetric encryption consisting of a public
 
 [User Agents](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Users)  
 [Service Agents](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Services)  
+
+[Using the Agent Generator Scripts](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Using-The-Agent-Generator-Scripts)  
