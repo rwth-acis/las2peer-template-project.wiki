@@ -1,8 +1,10 @@
 OUTDATED
 
-This Tutorial serves as a step by step introduction on how to create and run a service using [LAS2peer](https://github.com/rwth-acis/LAS2peer).
+This tutorial serves as a step by step introduction on how to create and run a service using
+[LAS2peer](https://github.com/rwth-acis/LAS2peer).
 
-In this tutorial we will use [Eclipse](http://www.eclipse.org/downloads/moreinfo/jee.php) to demonstrate how to run a service on our localhost. 
+In this tutorial, we will use [Eclipse](http://www.eclipse.org/downloads/moreinfo/jee.php) to demonstrate how to run a service
+on our localhost.  
 
 Follow these seven steps to create and run a service.
 
