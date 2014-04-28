@@ -1,54 +1,49 @@
-This is a list containing the most used commands in the L2pNodeLauncher Class. These commands can be either excuted 
-when starting the Node or after the Node has been started. The commands can be copied from this list 
-into the commandline with appropiate arguments.
+This is a list containing the most used commands in the L2pNodeLauncher class. These commands can be either executed 
+when starting the node or after the node has been started.  
 
 `uploadStartupDirectory`
 
-uploads the contents of startup directory to the global storage of the LAS2Peer Network.
+uploads the contents of the default startup directory ('etc/startup') to the global storage of the LAS2peer network
 
 `uploadStartupDirectory('C:\folder')`
 
-uploads the contents of any folder directory to the global storage of the LAS2Peer Network.
+uploads the contents of the given directory to the global storage of the LAS2peer network
 
 `registerUserAgent('UserA','userAPass')`
 
-registers a user that is already uploaded to the global storage of the LAS2Peer Network.
+registers a user at this node
 
-`startHttpConnector`
+`startHttpConnector / startWebConnector`
 
-start the HTTP connector at the standard port (8080)
+starts one of the two predefined connectors
 
-`startHttpConnector('8081')`
+`startConnector('connector.package.class')`
 
-start the HTTP connector at a specific port
+starts an arbitrary connector given by its classname
 
 `startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')`
 
-starts a service with a known agent 
+starts a service with a known agent
 
 `startService('i5.las2peer.services.servicePackage.ServiceClass')`
 
-starts a service ..
-    
-`invoke('i5.las2peer.services.servicePackage.ServiceClass','testMethod2','xyz')`
+starts a service and generates a new service agent for this service
 
-function testMethod2 in the service ServiceClass takes one string parameter (use a "-" as separator to pass multiple parameters in the last argument of this call)
+`invoke('i5.las2peer.services.servicePackage.ServiceClass','testMethod','xyz')`
+
+function testMethod in the service ServiceClass takes one string parameter (use a "-" as separator to pass multiple parameters in the last argument of this call)
 
 `unregisterCurrentAgent`
 
-does exactly what it says. registerUserAgent can be called after calling this method
-
-`waitALittle`
-
-waites for 5 seconds and is used for ex. if previous operations require some time to load
+unregisters the currently active agent (registered by the registerUserAgent method) to register another one to be used with this launcher
 
 `findService('i5.las2peer.services.servicePackage.ServiceClass')`
 
-looks for the service 'i5.las2peer.services.servicePackage.ServiceClass' in the p2p Network and determines whether it exists..
+looks for the service 'i5.las2peer.services.servicePackage.ServiceClass' in the LAS2peer network and determines whether it exists
 
-`findAgent('3393190940551702251')`
+`findAgent('agent ID')`
 
-looks for the given agent with the given agent Id in the p2p Network.
+looks for the given agent with the given agent id in the LAS2peer network
 
 `shutdown`
 
@@ -56,20 +51,17 @@ closes the current node
 
 `getServiceMethods('i5.las2peer.services.servicePackage.ServiceClass')`
 
-returns all services methods' signatures in the specified class
+returns all services methods' signatures of the specified service
 
 `interactive`
 
-should be executed as a login argument when starting the L2PNodeLauncher and enables an interactive console
+should be executed as a login argument when starting the L2PNodeLauncher and enables the interactive console
+(see additional tutorial [L2PNode Launcher - Interactive Command Line](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Command-List-for-L2PNodeLauncher-Interactive-Mode)
 
 `getLocalNodeInfo`
 
-returns some node information contained in an xml format document
+returns some node information specified in the 'nodeInfo.xml' (located in the 'etc' folder)
 
 `getInfoOfKnownNodes`
 
-tries to get node information about all known (neighbor) nodes
-
-`getNetInfo`
-
-gets information about other nodes (probably neighbours in the ring)
+returns the node information about all known nodes
