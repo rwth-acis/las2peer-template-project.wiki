@@ -3,7 +3,8 @@ when starting the node or after the node has been started.
 
 `uploadStartupDirectory`
 
-uploads the contents of the default startup directory ('etc/startup') to the global storage of the LAS2peer network
+uploads the contents of the default startup directory ('etc/startup') to the global storage of the LAS2peer network  
+(note, that for agents you have to provide the passphrases in the file 'passphrases.txt' stored in the same directory)
 
 `uploadStartupDirectory('C:\folder')`
 
@@ -19,7 +20,7 @@ starts one of the two predefined connectors
 
 `startConnector('connector.package.class')`
 
-starts an arbitrary connector given by its classname
+starts an arbitrary connector given by its class name
 
 `startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')`
 
