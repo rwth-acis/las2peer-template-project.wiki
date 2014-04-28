@@ -56,7 +56,7 @@ returns all services methods' signatures of the specified service
 `interactive`
 
 should be executed as a login argument when starting the L2PNodeLauncher and enables the interactive console
-(see additional tutorial [L2PNode Launcher - Interactive Command Line](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Command-List-for-L2PNodeLauncher-Interactive-Mode)
+(see additional tutorial [L2PNode Launcher - Interactive Command Line](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Command-List-for-L2PNodeLauncher-Interactive-Mode))
 
 `getLocalNodeInfo`
 
