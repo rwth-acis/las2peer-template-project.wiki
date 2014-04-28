@@ -29,7 +29,7 @@ The output looks something like this:
 </las2peer:agent>
 ```
 
-This needs to be stored in an `.xml` file and given a name that starts with `agent-`.  
+This needs to be stored in an '.xml' file and given a name that starts with 'agent-'.  
 
 
 #### Generating a service agent
