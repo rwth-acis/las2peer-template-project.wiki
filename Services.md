@@ -1,9 +1,6 @@
 Since all acting entities in LAS2peer are represented as agents, a service is no different.
 For a basic understanding, think of a service agent as the recipient of a (service) method invocation,
-called by a user agent for example (see also the tutorial on [User Agents](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/User-Agents)).
-
-Similar to the other agents in the network, each service is identified by a unique number (called ID).
-Each agent also owns a key pair for asymmetric encryption consisting of a public and a private key.
+called by a user agent for example (see also the tutorial on [Users](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Users)).
 
 This tutorial serves as a basic guide for service developers.
 

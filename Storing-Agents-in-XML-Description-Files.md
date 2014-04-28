@@ -1,3 +1,36 @@
+
+There are different ways to register user agents using the UserAgentGenerator class.  
+One approach would be storing the agents' information in an xml file and loading the xml file after the node starts.  
+These xml files are loaded using the [uploadStartupDirectory](https://github.com/rwth-acis/LAS2peer-WebSample-Service/wiki/L2pNodeLauncher-Commands) command
+and consequently, those agents that are stored in the startup folder, get registered in the network.  
+The function [uploadStartupDirectory(String directory)](https://github.com/rwth-acis/LAS2peer-WebSample-Service/wiki/L2pNodeLauncher-Commands)
+can be used if the xml files are stored in a different directory.
+In order to store an agents' information in the xml file you need to run the following command on the command line.
+
+    java -cp "pathtoLas2PeerLib\*" i5.las2peer.tools.UserAgentGenerator <Password> <LoginName (Optional)> <Email (Optional)>
+
+For example a command could look like that:
+
+    java -cp "C:\Documents\LAS2peer-Sample-Service\lib\*" i5.las2peer.tools.UserAgentGenerator userAPass "UserA" 
+
+Refer to [Storing Agents in XML Description Files](https://github.com/rwth-acis/LAS2peer-WebSample-Service/wiki/Storing-Agents-in-XML-Description-Files) to understand how the agents should be stored in a project.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 This tutorial explains which steps are needed to create an agent and store its information in an XML description file.
 An example of creating a user agent will be illustrated in detail.  Creating and storing different kind of agents is basically the same procedure.  The class names and parameter list differs between each different kind of agent.
 
