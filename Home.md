@@ -1,5 +1,5 @@
 
-![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/wiki_logo.PNG)
+![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/wiki_logo.png)
 
 Welcome to the LAS2peer Wiki Page.
 
