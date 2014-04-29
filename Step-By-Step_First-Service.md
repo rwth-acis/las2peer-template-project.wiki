@@ -69,8 +69,7 @@ should be gone.
 
 #### 4. Going through the Code a bit
 *Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
-to run your first service.  
-There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
+to run your first service. There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
 that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
 how RESTful architectures look like before you start with it, since it focuses more on the technical part.*
  
