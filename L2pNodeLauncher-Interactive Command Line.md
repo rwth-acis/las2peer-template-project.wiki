@@ -1,7 +1,7 @@
-This tutorial will show you advanced features of the L2PNodeLauncher.
+This tutorial will show you advanced features of the L2pNodeLauncher.
 
-For more basic information on how to use the L2PNodeLauncher,
-please see the [L2pNodeLauncher-Commands](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher-Commands).
+For more basic information on how to use the L2pNodeLauncher,
+please see the [[L2pNodeLauncher-Commands|L2pNodeLauncher-Commands]].
 This tutorial shows the power of the command line tool and what else can be done with it.  
 
 You can type the ` help` command that prints out all possible commands.
@@ -26,10 +26,7 @@ A call to the method setLogin of the UserAgent object would look like this on th
 
 ##### The bind command
 
-When you start a node using the L2pNodeLauncher class as explained in the [Step-by-Step-Service-Deployment-Tutorial](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Step-by-Step-Service-Deployment-Tutorial),
-the bound object is automatically set to that L2pNodeLauncher object and you are able to directly call methods from the command line
-on that specific object as was shown in [L2pNodeLauncher-Commands](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher-Commands). 
-However the command line tool gives you the option to change the bound object to a different one by using the ` bind` command
+The command line tool gives you the option to change the bound object by using the ` bind` command
 and hence directly call methods on the new bound object.  
 
 ##### The list command

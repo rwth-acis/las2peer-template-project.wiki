@@ -1,6 +1,6 @@
 Since all acting entities in LAS2peer are represented as agents, a service is no different.
 For a basic understanding, think of a service agent as the recipient of a (service) method invocation,
-called by a user agent for example (see also the tutorial on [Users](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Users)).  
+called by a user agent for example (see also the tutorial on [[Users|Agents-Users]]).  
 
 
 The following class represents a small service.  
@@ -30,10 +30,9 @@ Calling the example service from above on a running LAS2peer node using the meth
 Using a XML description file is another way to start a service. The difference of starting a service using its XML description file is,
 that you only compute the encryption keys once and store them (encrypted) in a XML file.  Here, a pass phrase must also be set for the service.  
 
-Refer to [Storing Agents in XML Description Files](https://github.com/mohamedalsherif/LAS2peer-Template-Project/wiki/Storing-Agents-in-XML-Description-Files)
-to understand how the agents should be stored in a project.
+Refer to [[Using the Agent Generator Scripts|Using-The-Agent-Generator-Scripts]] to understand how the agents are persisted.
 
-If the methods `uploadStartupDirectory` or `uploadStartupDirectory(String directory)` (see [L2pNodeLauncher Tutorial](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher-Commands))
+If the methods `uploadStartupDirectory` or `uploadStartupDirectory(String directory)` (see [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]])
 were already called and the XML description file was uploaded to the global storage of the LAS2peer network, a call to the method `startService (String serviceClass, String agentPass)`
 on a running LAS2peer node starts the service.  For example a call to this method could look like this:
 

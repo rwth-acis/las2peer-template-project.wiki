@@ -2,7 +2,7 @@ In LAS2peer, users are represented as agents.
 
 #### Adding user agents using the user agent generator
 In order to generate and persist user agent XML description files, one can use the 'UserAgentGenerator' script located in the 'bin' folder.
-Refer to the [Storing Agents in XML description files](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Storing-Agents-in-XML-Description-Files)
+Refer to the [[Using the Agent Generator Scripts|Using-The-Agent-Generator-Scripts]]
 tutorial to learn how the agent XML description files are stored.  
 
 Another way is to create an agent after the node has started either in the service code or on the (interactive) command line.  
