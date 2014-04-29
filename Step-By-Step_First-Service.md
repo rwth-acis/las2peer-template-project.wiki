@@ -34,10 +34,10 @@ You now see five parameters, which you can adjust to your needs. (You could just
 of course, then you will create a service called 'servicePackage' with its main class 'ServiceClass'.)
 In this example, we changed the values to some alternative ones, just so you can see where else you have to adjust the
 projects settings if you change those. The alternative values are:  
-´
+```
 service.version=0.1
 service.name=i5.las2peer.services.myNewService
 service.path=i5/las2peer/services/myNewService
 service.class=myNewServiceMainClass
 service.password=someNewPass
-´
+```
