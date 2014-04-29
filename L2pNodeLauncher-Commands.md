@@ -1,5 +1,6 @@
 This is a list containing the most used commands in the L2pNodeLauncher class.
 
+##### At Startup
 These arguments are all optional but have to be the first after the call of the class name and have to be in this order:
 
 `[--help] [windows_shell] [log-directory=path] [service-directory=path]`
@@ -9,7 +10,7 @@ windows_shell: Disables all colored output, since this feature only works on Uni
 log-directory=path: Sets directory folder for logging files, default is 'log'  
 service-directory=path: Sets the service directory folder, default is 'service'  
   
-
+##### Interactive
 These commands can be either executed when starting the node (in the start script) or after the node has been started:  
 
 `uploadStartupDirectory`
