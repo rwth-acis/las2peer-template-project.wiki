@@ -89,4 +89,3 @@ via the HTTP 'GET' under the path 'example/validate' (main class path and then t
 
 So what does it do? It creates a String and returns it. Ok, that's clear. The new part is here:  
 	```((UserAgent) getActiveAgent()).getLoginName()```
-
