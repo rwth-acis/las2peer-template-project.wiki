@@ -6,8 +6,15 @@ is suggested.
 
 
 *Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
-(see the project's ReadMe for additional information on this).*  
+(see the project's ReadMe for additional information on this).  
+Also, please note that this tutorial uses Eclipse as IDE. If you use another IDE, some of the steps or screenshot
+might slightly differ from your setting, but you still should be able to follow this tutorial.*  
 
 
-1. Project Checkout and Import
-So let's begin. First, we have to checkout the template project.
+#### 1. Project Checkout and Import
+
+So let's begin. First, we have to checkout the template project from GitHub.
+On the [main project's GitHub page](https://github.com/rwth-acis/LAS2peer-Template-Project),
+on the right side you can find a "Download ZIP" button. Click this and extract the content to your chosen workspace.
+(You can delete the '-master' extension from the folder name)
+![your projects main folder should look like this](/assets/image/step-by-step_first-service/project-folder.jpg "your projects main folder should look like this")  
