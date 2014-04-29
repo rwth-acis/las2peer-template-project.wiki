@@ -56,7 +56,7 @@ Your last step for adjusting the service name will be to open the 'ServiceTest.j
 `private static final String testServiceClass = "i5.las2peer.services.myNewService.MyNewServiceMainClass";`.  
 
 #### 3. Fetching Dependencies
-
+Now we have to fetch the actual LAS2peer (and some additional) libraries to start service development.
 
 
 
