@@ -67,7 +67,7 @@ If not, Eclipse might have deleted some imports during your renaming process (si
 Just go over each marked error and you should see some correction suggestion like 'import some.class', which you can click and the error
 should be gone.
 
-#### 4. Going through the Code a bit
+#### 4. Going through the Code
 *Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
 to run your first service. There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
 that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
