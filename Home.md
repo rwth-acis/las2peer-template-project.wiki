@@ -13,7 +13,7 @@ Currently, the following tutorials are available:
 
 * [Tutorials on agents give an insight into the agent concept of LAS2peer](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Agents)  
 
-* [Use LAS2peer in a different context than this project](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Using-A-Different-Built-System)  
+* [Use LAS2peer in a different context than this project](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Using-A-Different-Build-System)  
 
 External Tutorials:
 
