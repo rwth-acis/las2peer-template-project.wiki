@@ -56,7 +56,9 @@ Your last step for adjusting the service name will be to open the 'ServiceTest.j
 `private static final String testServiceClass = "i5.las2peer.services.servicePackage.ServiceClass";` to  
 `private static final String testServiceClass = "i5.las2peer.services.myNewService.MyNewServiceMainClass";`.  
 
+
 #### 3. Fetching Dependencies
+
 Now we have to fetch the actual LAS2peer (and some additional) libraries to start service development.  
 Right-click on the 'build.xml' and select 'Run as -> Ant built...'.
 A window should open and you should check (only) 'get_deps' according to the following screenshot:  
@@ -66,6 +68,7 @@ You might need to refresh your view (right-click on project -> refresh) and all 
 If not, Eclipse might have deleted some imports during your renaming process (since those could not be resolved during that time).
 Just go over each marked error and you should see some correction suggestion like 'import some.class', which you can click and the error
 should be gone.
+
 
 #### 4. Going through the Code
 
@@ -103,7 +106,7 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.  
  
- ##### The Test Class
-   
+ ##### The Test Class  
+ 
  Now that we understood how our service looks like, let us take a look at the 'ServiceTest.java' which uses JUnit to test our service.
  
