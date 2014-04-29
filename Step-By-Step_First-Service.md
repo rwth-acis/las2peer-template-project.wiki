@@ -63,11 +63,11 @@ A window should open and you should check (only) 'get_deps' according to the fol
 ![fetching the libraries](assets/img/step-by-step_first-service/get-deps.png "fetching the libraries")  
 
 You might need to refresh your view (right-click on project -> refresh) and all project errors should be gone now.
-If not, Eclipse might have deleted some imports during your renaming process (since those could not have been resolved during this time).
-Just go over each marked error and you should see some correction suggestion like "import this and that", which you can click and the error
+If not, Eclipse might have deleted some imports during your renaming process (since those could not be resolved during that time).
+Just go over each marked error and you should see some correction suggestion like 'import some.class', which you can click and the error
 should be gone.
 
-#### 4. Going through the Code a Bit
+#### 4. Going through the Code a bit
 Let's take a look at our main service class.
 
 
