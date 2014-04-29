@@ -68,9 +68,24 @@ Just go over each marked error and you should see some correction suggestion lik
 should be gone.
 
 #### 4. Going through the Code a bit
-Let's take a look at our main service class.
+*Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
+to run your first service.  
+There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
+that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
+how RESTful architectures look like before you start with it, since it focuses more on the technical part.*
+ 
+Let's take a look at our main service class ('MyNewServiceMainClass.java' in our example). It starts with the package declaration and
+then there are some imports. Nothing fancy here, just plain old Java stuff. So next comes the class definition.
+You might notice two annotations, '@Path' and '@Version'. While the latter should be clear by itself (hint: If you changed the version
+in your 'service.properties' file, guess what you should do here;-)), the first one might be not so intuitive. With this argument,
+we explain the 'Web-Connector' (or more specific, the 'RESTMapper', but this is not important at the moment) on which path our service
+can be reached via the HTTP / HTTPS protocol. A LAS2peer 'Connector' realizes the communication from a LAS2peer node to the outside.
+So the Web-Connector is the Connector implementation used for RESTful access via HTTP/HTTPS. In our example we use the path 'example'.  
 
-
+So lets take a look at the classes' content. It contains three methods. The first one ('getRestMapping') is needed again for the RESTful
+access via the Web-Connector and you should just leave it as it is (since it is the same for every service).  
+The next method is called 'validateLogin()'. Notice the '@GET' annotation and again the '@Path'. This means, that the method can be reached
+via the HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).
 
 
 
