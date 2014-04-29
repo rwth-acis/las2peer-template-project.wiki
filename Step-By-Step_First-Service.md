@@ -17,4 +17,4 @@ So let's begin. First, we have to checkout the template project from GitHub.
 On the [main project's GitHub page](https://github.com/rwth-acis/LAS2peer-Template-Project),
 on the right side you can find a "Download ZIP" button. Click this and extract the content to your chosen workspace.
 (You can delete the '-master' extension from the folder name).  
-![your projects main folder should look like this](/assets/img/step-by-step_first-service/project-folder.png "your projects main folder should look like this")  
+![your projects main folder should look like this](assets/img/step-by-step_first-service/project-folder.png "your projects main folder should look like this")  
