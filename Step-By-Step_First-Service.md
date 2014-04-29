@@ -7,8 +7,8 @@ is suggested.
 
 *Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
 (see the project's ReadMe for additional information on this).  
-Also, please note that this tutorial uses Eclipse as IDE. If you use another IDE, some of the steps or screenshot
-might slightly differ from your setting, but you still should be able to follow this tutorial.*  
+Also, please note that this tutorial uses Windows 8 as OS and Eclipse as IDE. If you use another OS or IDE, some of the steps or screenshots
+might slightly differ from your experiance, but you still should be able to follow this tutorial.*  
 
 
 #### 1. Project Checkout and Import
