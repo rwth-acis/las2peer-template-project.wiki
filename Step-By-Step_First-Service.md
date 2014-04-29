@@ -52,7 +52,7 @@ The following screenshot shows the renaming, left is the imported project and ri
 ![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")  
  
 Your last step for adjusting the service name will be to open the 'ServiceTest.java' and change the line:  
-`private static final String testServiceClass = "i5.las2peer.services.servicePackage.ServiceClass";` to
+`private static final String testServiceClass = "i5.las2peer.services.servicePackage.ServiceClass";` to  
 `private static final String testServiceClass = "i5.las2peer.services.myNewService.MyNewServiceMainClass";`.  
 
 #### 3. Fetching Dependencies
