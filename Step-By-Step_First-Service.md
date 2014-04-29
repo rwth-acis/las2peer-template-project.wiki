@@ -27,7 +27,7 @@ A window opens and you should select your workspace as the root directory. You t
 #### 2. Adjusting the Service Name and Version
 
 *Don't be irritated by all the errors that are shown to you be Eclipse, this is just because we have not fetched any libraries yet, so
-you basically don't LAS2peer at this point yet;-)*  
+you basically don't have LAS2peer at this point yet;-)*  
 
 We continue by changing the service name according to your desired choice.
 Please open the 'service.properties' file ('etc' -> 'ant_configuration').
