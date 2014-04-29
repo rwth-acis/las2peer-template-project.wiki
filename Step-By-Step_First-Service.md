@@ -85,8 +85,8 @@ So the Web-Connector is the Connector implementation used for RESTful access via
 So lets take a look at the classes' content. It contains three methods. The first one 'getRestMapping' is needed again for the RESTful
 access via the Web-Connector and you should just leave it as it is (since it is the same for every service).  
 The next method is called 'validateLogin()'. Notice the '@GET' annotation and again the '@Path'. This means, that the method can be reached
-via the HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).
+via the HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).  
 
-
-
+So what does it do? It creates a String and returns it. Ok, that's clear. The new part is here:  
+	```((UserAgent) getActiveAgent()).getLoginName()```
 
