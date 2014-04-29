@@ -75,7 +75,8 @@ that covers RESTful development with LAS2peer in more detail, but it is recommen
 how RESTful architectures look like before you start with it, since it focuses more on the technical part.*
  
 Let's take a look at our main service class ('MyNewServiceMainClass.java' in our example). It starts with the package declaration and
-then there are some imports. Nothing fancy here, just plain old Java stuff. So next comes the class definition.
+then there are some imports. Nothing fancy here, just plain old Java stuff. So next comes the class definition.  
+
 You might notice two annotations, '@Path' and '@Version'. While the latter should be clear by itself (hint: If you changed the version
 in your 'service.properties' file, guess what you should do here;-)), the first one might be not so intuitive. With this argument,
 we explain the 'Web-Connector' (or more specific, the 'RESTMapper', but this is not important at the moment) on which path our service
