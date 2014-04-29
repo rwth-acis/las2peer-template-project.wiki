@@ -9,7 +9,7 @@ Currently, the following tutorials are available:
 
 * [For absolute beginners, the tutorial on starting a LAS2peer network is suggested](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Starting-A-LAS2peer-Network)  
 
-* [The L2pNodeLauncher tutorials feature additional information about the LAS2peer starting tool](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2PNodeLauncher)  
+* [The L2pNodeLauncher tutorials feature additional information about the LAS2peer starting tool](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher)  
 
 * [Tutorials on agents give an insight into the agent concept of LAS2peer](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Agents)  
 

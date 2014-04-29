@@ -28,4 +28,4 @@ You can stop the complete run using "Ctrl-C" at any point.
 You can find detailed log files for each node in the directory "log/" afterwards.
 
 For more information about the L2pNodeLauncher, please visit the 
-[L2pNodeLauncher Tutorial](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2PNodeLauncher).  
+[L2pNodeLauncher Tutorial](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher).  
