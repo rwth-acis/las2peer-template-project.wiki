@@ -88,7 +88,7 @@ The next method is called 'validateLogin()'. Notice the '@GET' annotation and ag
 via the HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).  
 
 So what does it do? It creates a String and returns it. Ok, that's clear. The new part is here:  
-	```((UserAgent) getActiveAgent()).getLoginName()```
+	```((UserAgent) getActiveAgent()).getLoginName()```  
 While it might be somehow clear what the result of this might be, let's shortly try to understand what exactly is happening.
 In LAS2peer, every acting entity is an agent. So a user that calls a services' method is also an agent. So we tell the service to get the
 'active' (=calling) agent, then we cast it to a 'UserAgent' (since, as previously said, *all* acting entities are agents, so the caller
