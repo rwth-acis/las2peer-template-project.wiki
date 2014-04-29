@@ -82,7 +82,7 @@ we explain the 'Web-Connector' (or more specific, the 'RESTMapper', but this is 
 can be reached via the HTTP / HTTPS protocol. A LAS2peer 'Connector' realizes the communication from a LAS2peer node to the outside.
 So the Web-Connector is the Connector implementation used for RESTful access via HTTP/HTTPS. In our example we use the path 'example'.  
 
-So lets take a look at the classes' content. It contains three methods. The first one ('getRestMapping') is needed again for the RESTful
+So lets take a look at the classes' content. It contains three methods. The first one 'getRestMapping' is needed again for the RESTful
 access via the Web-Connector and you should just leave it as it is (since it is the same for every service).  
 The next method is called 'validateLogin()'. Notice the '@GET' annotation and again the '@Path'. This means, that the method can be reached
 via the HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).
