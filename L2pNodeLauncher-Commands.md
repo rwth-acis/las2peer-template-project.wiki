@@ -8,9 +8,9 @@ These arguments are all optional but have to be the first after the call of the 
 windows_shell: Disables all colored output, since this feature only works on Unix-like terminals and leads to cryptic output in windows shells  
 log-directory=path: Sets directory folder for logging files, default is 'log'  
 service-directory=path: Sets the service directory folder, default is 'service'  
+  
 
-
-These commands can be either executed when starting the node (in the start script) or after the node has been started.  
+These commands can be either executed when starting the node (in the start script) or after the node has been started:  
 
 `uploadStartupDirectory`
 
