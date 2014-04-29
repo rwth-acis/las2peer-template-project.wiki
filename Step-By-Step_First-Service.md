@@ -92,5 +92,5 @@ So what does it do? It creates a String and returns it. Ok, that's clear. The ne
 While it might be somehow clear what the result of this might be, let's shortly try to understand what exactly is happening.
 In LAS2peer, every acting entity is an agent. So a user that calls a services' method is also an agent. So we tell the service to get the
 'active' (=calling) agent, then we cast it to a 'UserAgent' (since, as previously said, *all* acting entities are agents, so the caller
-could also have been for example a 'ServiceAgent' which as no login name) to be able to get his login name.  
+could also have been for example a 'ServiceAgent' which has no login name) to be able to get his login name.  
 
