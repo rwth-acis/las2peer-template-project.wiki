@@ -24,7 +24,7 @@ A window opens and you should select your workspace as the root directory. You t
 ![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
 
 
-#### 2. Adjusting the Service Name
+#### 2. Adjusting the Service Name and Version
 
 *Don't be irritated by all the errors that are shown to you be Eclipse, this is just because we have not fetched any libraries yet, so
 you basically don't LAS2peer at this point yet;-)*  
@@ -34,10 +34,21 @@ You now see five parameters, which you can adjust to your needs. (You could just
 of course, then you will create a service called 'servicePackage' with its main class 'ServiceClass'.)
 In this example, we changed the values to some alternative ones, just so you can see where else you have to adjust the
 projects settings if you change those. The alternative values are:  
+
 ```
 service.version=0.1
 service.name=i5.las2peer.services.myNewService
 service.path=i5/las2peer/services/myNewService
-service.class=myNewServiceMainClass
+service.class=MyNewServiceMainClass
 service.password=someNewPass
-```
+```  
+
+Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave
+'service.name' (right-click on it -> Refactor -> Rename). A warning should pop up when you rename the second package, just continue there.  
+
+Next, please change the name of the 'ServiceClass.java' file to the value you gave your 'service.class' (your service name).  
+
+The following screenshot shows the renaming, left is the imported project and right the project with the names adjusted to the values above:  
+![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")  
+ 
+
