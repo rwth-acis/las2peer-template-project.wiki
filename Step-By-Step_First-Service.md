@@ -103,6 +103,6 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.  
  
- ##### The Test Class
+ ##### The Test Class  
  Now that we understood how our service looks like, let us take a look at the 'ServiceTest.java' which uses JUnit to test our service.
  
