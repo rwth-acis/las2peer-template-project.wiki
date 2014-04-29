@@ -96,7 +96,7 @@ In LAS2peer, every acting entity is an agent. So a user that calls a services' m
 'active' (=calling) agent, then we cast it to a 'UserAgent' (since, as previously said, *all* acting entities are agents, so the caller
 could also have been for example a 'ServiceAgent', which has no login name) to be able to get his login name.  
 
- The last method has again two annotations, '@Post' and '@Path'. The path contains a value in curly brackets. This value is used in the methods
+ The last method again has two annotations, '@Post' and '@Path'. The path contains a value in curly brackets. This value is used in the methods'
  declaration in the annotation '@PathParam("input")'. Here you can see one way of passing values to a LAS2peer service via HTTP / HTTPS. In this
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.  
