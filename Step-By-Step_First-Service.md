@@ -69,12 +69,14 @@ should be gone.
 
 #### 4. Going through the Code
 
-##### The Service Class
 *Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
 to run your first service. There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
 that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
 how RESTful architectures look like before you start with it, since it focuses more on the technical part.*
  
+
+##### The Service Class
+
 Let's take a look at our main service class ('MyNewServiceMainClass.java' in our example). It starts with the package declaration and
 then there are some imports. Nothing fancy here, just plain old Java stuff. So next comes the class definition.  
 
@@ -101,4 +103,5 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.  
  
+ ##### The Test Class
  
