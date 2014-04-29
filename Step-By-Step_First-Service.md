@@ -24,3 +24,20 @@ A window opens and you should select your workspace as the root directory. You t
 ![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
 
 
+#### 2. Adjusting the Service Name
+
+*Don't be irritated by all the errors that are shown to you be Eclipse, this is just because we have not fetched any libraries yet, so
+you basically don't LAS2peer at this point yet;-)*  
+
+We continue by changing the service name according to your desired choice. Please open the 'service.properties' file.
+You now see five parameters, which you can adjust to your needs. (You could just leave everything as it is,
+of course, then you will create a service called 'servicePackage' with its main class 'ServiceClass'.)
+In this example, we changed the values to some alternative ones, just so you can see where else you have to adjust the
+projects settings if you change those. The alternative values are:  
+´
+service.version=0.1
+service.name=i5.las2peer.services.myNewService
+service.path=i5/las2peer/services/myNewService
+service.class=myNewServiceMainClass
+service.password=someNewPass
+´
