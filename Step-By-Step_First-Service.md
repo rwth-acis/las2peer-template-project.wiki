@@ -8,7 +8,7 @@ is suggested.
 *Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
 (see the project's ReadMe for additional information on this).  
 Also, please note that this tutorial uses Windows 8 as OS and Eclipse as IDE. If you use another OS or IDE, some of the steps or screenshots
-might slightly differ from your experiance, but you still should be able to follow this tutorial.*  
+might slightly differ from your experience, but you still should be able to follow this tutorial.*  
 
 
 #### 1. Project Checkout and Import
@@ -20,7 +20,7 @@ on the right side you can find a "Download ZIP" button. Click this and extract t
 ![project main folder](assets/img/step-by-step_first-service/project-folder.png "project main folder")  
 
 Now, open Eclipse and goto 'File->Import' and select 'General/Existing Projects into Workspace'.
-A window opens and you should select your workspace as the root directory. You should then see the Template Project and click on finish:  
+A window opens and you should select your workspace as the root directory. You then check the 'LAS2pee-Template-Project' and click on finish:  
 ![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
 
 
