@@ -29,7 +29,8 @@ A window opens and you should select your workspace as the root directory. You t
 *Don't be irritated by all the errors that are shown to you be Eclipse, this is just because we have not fetched any libraries yet, so
 you basically don't LAS2peer at this point yet;-)*  
 
-We continue by changing the service name according to your desired choice. Please open the 'service.properties' file.
+We continue by changing the service name according to your desired choice.
+Please open the 'service.properties' file ('etc' -> 'ant_configuration').
 You now see five parameters, which you can adjust to your needs. (You could just leave everything as it is,
 of course, then you will create a service called 'servicePackage' with its main class 'ServiceClass'.)
 In this example, we changed the values to some alternative ones, just so you can see where else you have to adjust the
@@ -56,7 +57,18 @@ Your last step for adjusting the service name will be to open the 'ServiceTest.j
 `private static final String testServiceClass = "i5.las2peer.services.myNewService.MyNewServiceMainClass";`.  
 
 #### 3. Fetching Dependencies
-Now we have to fetch the actual LAS2peer (and some additional) libraries to start service development.
+Now we have to fetch the actual LAS2peer (and some additional) libraries to start service development.  
+Right-click on the 'build.xml' and select 'Run as -> Ant built...'.
+A window should open and you should check (only) 'get_deps' according to the following screenshot:  
+![fetching the libraries](assets/img/step-by-step_first-service/get-deps.png "fetching the libraries")  
+
+You might need to refresh your view (right-click on project -> refresh) and all project errors should be gone now.
+If not, Eclipse might have deleted some imports during your renaming process (since those could not have been resolved during this time).
+Just go over each marked error and you should see some correction suggestion like "import this and that", which you can click and the error
+should be gone.
+
+#### 4. Going through the Code a Bit
+Let's take a look at our main service class.
 
 
 
