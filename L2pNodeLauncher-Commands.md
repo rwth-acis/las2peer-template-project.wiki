@@ -70,7 +70,7 @@ returns all services methods' signatures of the specified service
 `interactive`
 
 should be executed as a login argument when starting the L2PNodeLauncher and enables the interactive console  
-(see additional tutorial [[L2pNodeLauncher - Interactive Command Line|L2pNodeLauncher-Interactive Command Line]]
+(see additional tutorial [[L2pNodeLauncher - Interactive Command Line|L2pNodeLauncher-Interactive Command Line]])
 
 `getLocalNodeInfo`
 
