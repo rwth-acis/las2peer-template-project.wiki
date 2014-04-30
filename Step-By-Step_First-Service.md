@@ -149,4 +149,11 @@ we actually make the service call. It is stored in the variable 'result' for lat
 is the HTTP method, in our example it is 'GET'. Next comes the path and the last one are parameters, which we don't use here.
 After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned
 result contains the string 'adam' (since this should be desired behavior of the method, as discussed in the previous section
-'The Service Class'). In the end we print out the result again for later reference. It will be stored in our test report.
+'The Service Class'). In the end we print out the result again for later reference. It will be stored in our test report. Please note that
+most of the test case is surrounded by a try-catch block that is responsible for catching all unexpected behavior. In this case, the tests will
+fail and you will get information on the failure in your test report.  
+
+
+#### 5. Run Your Service
+
+
