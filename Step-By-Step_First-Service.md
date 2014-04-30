@@ -1,4 +1,4 @@
-In this tutorial, you will learn the basics about LAS2peer service development. After this tutorial,
+In this tutorial, you get an introduction into LAS2peer development. After this tutorial,
 you will know the basics about LAS2peer service development and testing. It does not include information
 on how to start a LAS2peer node via the L2pNodeLauncher tool to use it in a 'productive' environment.
 If you want to (only) learn about this, the [[tutorial on starting a LAS2peer network|Starting-A-LAS2peer-Network]]
