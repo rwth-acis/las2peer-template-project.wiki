@@ -1,6 +1,22 @@
-*In progress, not finished yet*
+*This tutorial will guide you through the process of starting your first LAS2peer network. It is highly recommended that you read the step by
+step [[First Service|Step-By-Step_FirstService]] tutorial first to have an idea of how to build your service first. This tutorial builds up on it*  
 
-This tutorial will guide you through the process of starting your first LAS2peer network.  
+We begin by analyzing the project structure. If you have completed the first tutorial, it should look something like this:  
+![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/starting-a-LAS2peer-network/project-structure.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 All you have to know is a port that you can open at your machine.
 If you want to join an existing network, you need to know the address and port of one participant.
