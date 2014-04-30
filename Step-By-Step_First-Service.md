@@ -156,5 +156,5 @@ fail and you will get information on the failure in your test report.
 
 #### 5. Run Your Service
 
-So finally you made it through the part where you can actually run and test your service:-). 
+So finally you made it through to the part where you can actually run and test your service:-). 
 
