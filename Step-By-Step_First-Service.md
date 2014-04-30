@@ -144,8 +144,8 @@ Every test first sets up a so called 'MiniClient', of which you can think as you
 communicating via HTTP addresses. We then set the address and login of the client and continue by setting a login of the test agent we
 predefined earlier. Now comes the interesting part. With  
 `ClientResponse result = c.sendRequest("GET", mainPath +"validate", "");`  
-we actually make the service call. It is stored in the variable 'result' for later checks. the method takes three parameters. The first one
-is the HTTP method, in the example it is 'GET'. Next comes the path and the last one are parameter, which we don't use here.
+we actually make the service call. It is stored in the variable 'result' for later checks. The method takes three parameters. The first one
+is the HTTP method, in our example it is 'GET'. Next comes the path and the last one are parameters, which we don't use here.
 After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned
 result contains the string 'adam' (since this should be desired behavior of the method, as discussed in the previous section
-'The Service Class'. In the end we print out the result again for later reference. It will be stored in our test report.
+'The Service Class'). In the end we print out the result again for later reference. It will be stored in our test report.
