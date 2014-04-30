@@ -139,8 +139,7 @@ once before the first test and after the last one. Their implementation is a pre
 will not be discussed in detail here.  
 
 Now we focus on the actual tests. The class contains two tests for the two example methods of our service. We will explain the first one
-in detail.  
-Every test first sets up a so called 'MiniClient', of which you can think as your 'simulated web browser', so it is capable of
+in detail. Every test first sets up a so called 'MiniClient', of which you can think as your 'simulated web browser', so it is capable of
 communicating via HTTP addresses. We then set the address and login of the client and continue by setting a login of the test agent we
 predefined earlier. Now comes the interesting part. With  
 `ClientResponse result = c.sendRequest("GET", mainPath +"validate", "");`  
