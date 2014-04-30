@@ -130,11 +130,22 @@ These are the global variables declared at the beginning of our test class:
 
 The first two define the address and port on which the Web-Connector is started. Node and connector are self explaining and the
 log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling
-the methods and is unlocked by a passphrase. The test service class is your service and the main path is the service path we defined at the
+the methods and is unlocked by a pass-phrase. In this case, we use the agent 'adam' from the so called 'MockAgentFactory' that ships with
+LAS2peer for exactly those testing cases. The test service class is your service and the main path is the service path we defined at the
 beginning of our main service class.  
 
-Next, we got the startServer and shutdownServer methods. Since those are annotated with '@BeforeClass' / '@AfterClass', they are executed once
-before the first test and after the last one. Their implementation is a pretty straight forward LAS2peer node setup / shutdown and will not
-be discussed in detail here.  
+Next, we got the startServer and shutdownServer methods. Since those are annotated with '@BeforeClass' / '@AfterClass', they are executed
+once before the first test and after the last one. Their implementation is a pretty straight forward LAS2peer node setup / shutdown and
+will not be discussed in detail here.  
 
-Now we focus on the actual tests.
+Now we focus on the actual tests. The class contains two tests for the two example methods of our service. We will explain the first one
+in detail.  
+Every test first sets up a so called 'MiniClient', of which you can think as your 'simulated web browser', so it is capable of
+communicating via HTTP addresses. We then set the address and login of the client and continue by setting a login of the test agent we
+predefined earlier. Now comes the interesting part. With  
+`ClientResponse result=c.sendRequest("GET", mainPath +"validate", "");'  
+we actually make the service call. It is stored in the variable 'result' for later checks. the method takes three parameters. The first one
+is the HTTP method, in the example it is 'GET'. Next comes the path and the last one are parameter, which we don't use here.
+After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned
+result contains the string 'adam' (since this should be desired behavior of the method, as discussed in the previous section
+'The Service Class'. In the end we print out the result again for later reference. It will be stored in our test report.
