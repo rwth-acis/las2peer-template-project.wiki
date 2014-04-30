@@ -64,9 +64,9 @@ A window should open and you should check (only) 'get_deps' according to the fol
 ![fetching the libraries](assets/img/step-by-step_first-service/get-deps.png "fetching the libraries")  
 
 You might need to refresh your view (right-click on project -> refresh) and all project errors should be gone now.
-If not, Eclipse might have deleted some imports during your renaming process (since those could not be resolved during that time).
-Just go over each marked error and you should see some correction suggestion like 'import some.class', which you can click and the error
-should be gone.  
+Notice the new folder 'lib' containing all your LAS2peer dependencies. If not, Eclipse might have deleted some imports
+during your renaming process (since those could not be resolved during that time). Just go over each marked error and you 
+should see some correction suggestion like 'import some.class', which you can click and the error should be gone.  
 
 
 #### 4. Going through the Code
@@ -156,5 +156,15 @@ fail and you will get information on the failure in your test report.
 
 #### 5. Run Your Service
 
-So finally you made it through to the part where you can actually run and test your service:-). 
+So finally you made it through to the part where you can actually run and test your service:-).
+Right-click on the 'build.xml' and select 'Run as -> Ant built...', just as you have done when fetching the dependencies. 
+Then select (only) 'all' and click 'run'. If you have done everything correctly, the script should run without an error and you should
+be able to find a new 'log', 'service' and 'export' folder in your project. The 'export' folder contains a folder 'test_reports' where
+you can find the reports from your tests.  
 
+#### 6. Next Steps
+
+This concludes the first steps tutorial. You now should have a very basic idea about LAS2peer service development. Although we have
+not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service
+code and test it accordingly. Another tutorial on [[starting a LAS2peer network|Starting-A-LAS2peer-Network]] focuses more on how
+a LAS2peer node is managed and gives information on how a LAS2peer instance is set up (what to put in which folder and such stuff).  

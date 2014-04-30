@@ -1,3 +1,5 @@
+*In progress, not finished yet*
+
 This tutorial will guide you through the process of starting your first LAS2peer network.  
 
 All you have to know is a port that you can open at your machine.
