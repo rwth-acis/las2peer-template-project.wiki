@@ -1,9 +1,8 @@
 In this tutorial, you will learn the basics about LAS2peer service development. After this tutorial,
-you will know the basics about LAS2peer service development and testing. We will not discuss how to
-start a LAS2peer node via the L2pNodeLauncher tool to use it in a 'productive' environment. If you want
-to learn about this, the [[tutorial on starting a LAS2peer network|Starting-A-LAS2peer-Network]]
-is suggested. 
-
+you will know the basics about LAS2peer service development and testing. It does not include information
+on how to start a LAS2peer node via the L2pNodeLauncher tool to use it in a 'productive' environment.
+If you want to (only) learn about this, the [[tutorial on starting a LAS2peer network|Starting-A-LAS2peer-Network]]
+is suggested. Otherwise, we recommend this tutorial as your starting point into LAS2peer service development.  
 
 *Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
 (see the project's ReadMe for additional information on this).  
@@ -67,7 +66,7 @@ A window should open and you should check (only) 'get_deps' according to the fol
 You might need to refresh your view (right-click on project -> refresh) and all project errors should be gone now.
 If not, Eclipse might have deleted some imports during your renaming process (since those could not be resolved during that time).
 Just go over each marked error and you should see some correction suggestion like 'import some.class', which you can click and the error
-should be gone.
+should be gone.  
 
 
 #### 4. Going through the Code
@@ -75,7 +74,7 @@ should be gone.
 *Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
 to run your first service. There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
 that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
-how RESTful architectures look like before you start with it, since it focuses more on the technical part.*
+how RESTful architectures look like before you start with it, since it focuses more on the technical part.*  
  
 
 ##### The Service Class
@@ -110,4 +109,32 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
  
  Now that we understood how our service looks like, let us take a look at the 'ServiceTest.java' which uses JUnit to test our service.  
  
- To be Continued..
+ Usually, LAS2peer a test cases tries to simulate a service call. This means that you need the following components setup before running your test:
+ 
+ * a LAS2peer node
+ * your service running at this node
+ * a connector running at this node that supports your chosen communication method
+ * a user agent that makes the service calls
+ 
+These are the global variables declared at the beginning of our test class:
+
+	* HTTP_ADDRESS
+	* HTTP_PORT 
+	* node
+	* connector
+	* logStream
+	* testAgent
+	* testPass
+	* testServiceClass
+	* mainPath  
+
+The first two define the address and port on which the Web-Connector is started. Node and connector are self explaining and the
+log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling
+the methods and is unlocked by a passphrase. The test service class is your service and the main path is the service path we defined at the
+beginning of our main service class.  
+
+Next, we got the startServer and shutdownServer methods. Since those are annotated with '@BeforeClass' / '@AfterClass', they are executed once
+before the first test and after the last one. Their implementation is a pretty straight forward LAS2peer node setup / shutdown and will not
+be discussed in detail here.  
+
+Now we focus on the actual tests.
