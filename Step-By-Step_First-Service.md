@@ -142,7 +142,7 @@ Now we focus on the actual tests. The class contains two tests for the two examp
 in detail. Every test first sets up a so called 'MiniClient', of which you can think as your 'simulated web browser', so it is capable of
 communicating via HTTP addresses. We then set the address and login of the client and continue by setting a login of the test agent we
 predefined earlier. Now comes the interesting part. With  
-`ClientResponse result = c.sendRequest("GET", mainPath +"validate", "");`  
+```ClientResponse result = c.sendRequest("GET", mainPath +"validate", "");```  
 we actually make the service call. It is stored in the variable 'result' for later checks. The method takes three parameters. The first one
 is the HTTP method, in our example it is 'GET'. Next comes the path and the last one are parameters, which we don't use here.
 After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned
