@@ -118,15 +118,15 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
  
 These are the global variables declared at the beginning of our test class:
 
-	* HTTP_ADDRESS
-	* HTTP_PORT 
-	* node
-	* connector
-	* logStream
-	* testAgent
-	* testPass
-	* testServiceClass
-	* mainPath  
+* HTTP_ADDRESS
+* HTTP_PORT 
+* node
+* connector
+* logStream
+* testAgent
+* testPass
+* testServiceClass
+* mainPath  
 
 The first two define the address and port on which the Web-Connector is started. Node and connector are self explaining and the
 log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling
