@@ -55,10 +55,10 @@ As an example, you could do the following:
 
     [..] i5.las2peer.tools.L2pNodeLauncher -s 9002 YOUR_IP:9001 interactive
 
-Each started node will continue to run if the last command is not the "shutdown" command.
+Each started node will continue to run if the last command is not the 'shutdown' command.
 
-You can stop the complete run using "Ctrl-C" at any point.
+You can stop the complete run using 'Ctrl-C' at any point.
 
-You can find detailed log files for each node in the directory "log/" afterwards.
+You can find detailed log files for each node in the directory 'log/' afterwards.
 
 For more information about the L2pNodeLauncher, please visit the [[L2pNodeLauncher Tutorial|L2pNodeLauncher]].  
