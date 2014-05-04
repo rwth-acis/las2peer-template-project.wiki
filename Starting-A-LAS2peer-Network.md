@@ -53,7 +53,7 @@ You might also recognize some additional folders. The '.las2peer' folder is used
 (encrypted) content of the network. You can think of it as the storage of a node. After a node shuts down, this
 content is not deleted, but you can not access it anymore. So after a node has shut down, you can delete the corresponding
 (sub-)directory if you want. The 'export' folder contains your service Jar and the documentation generated from your source
-code. You can find your test reports there as well. As well as the 'tmp' and '.settings' directories (and the other
+code. You can also find your test reports there. As well as the 'tmp' and '.settings' directories (and the other
 files located at the root directory), these folders are not used by a LAS2peer instance itself, but are rather part of your
 project configuration. You can delete them if you just want to deploy a node somewhere. 
 
