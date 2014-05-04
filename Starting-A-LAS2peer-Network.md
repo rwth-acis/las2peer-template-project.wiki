@@ -46,8 +46,16 @@ This is the default directory for all log files.
 
 ##### The 'service' Directory  
 This is the default directory for all services. It should contain your service jar, since the ANT script puts it there
-automatically (apart from adding it to the 'export' directory, which is not used by the LAS2peer instance).
+automatically (apart from adding it to the 'export' directory).
 
+##### Other Directories   
+You might also recognize some additional folders. The '.las2peer' folder is used by a LAS2peer instance for storing
+(encrypted) content of the network. You can think of it as the storage of a node. After a node shuts down, this
+content is not deleted, but you can not access it anymore. So after a node has shut down, you can delete the corresponding
+(sub-directory) if you want. The 'export' folder contains your service JAR and the documentation generated from your source
+code. You can find your test reports there as well. As well as the 'tmp' and '.settings' directories (and the other
+files located at the root directory), these folders are not used by a LAS2peer instance itself, but are rather part of your
+project configuration. You can delete them if you just want to deploy a node somewhere. 
 
 ### Starting a LAS2peer Node / Network  
 Now that you have configured your node, you can start it with the 'start_network' script in your ' bin' directory.
