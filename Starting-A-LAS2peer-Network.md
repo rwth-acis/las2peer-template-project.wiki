@@ -1,8 +1,12 @@
 Work in Progress!
 
 *This tutorial will guide you through the process of starting your first LAS2peer network. It is highly recommended that you read the step by
-step [[First Service|Step-By-Step_First-Service]] tutorial first to have an idea of how to build your service. This tutorial builds up on it.*  
+step [[First Service|Step-By-Step_First-Service]] tutorial first to have an idea of how to build your service. This tutorial builds up on it.
+It is split into two parts: The first part explains the build up of a LAS2peer instance, giving you some insight into how you can configure
+your node. The second part deals with starting a LAS2peer node with the [[L2pNodelauncher]].*  
 
+
+##### The 'bin' Folder
 After having successfully completed the first tutorial, you have a complete LAS2peer instance that is ready to run. 
 It should look something like this:  
 
@@ -12,6 +16,7 @@ To give you an insight into the configuration of a LAS2peer instance,
 let us take a look at the different folders:  
 
 ##### The 'bin' Folder
+This folder contains a start script and two agent generator scripts.
 
 ##### The 'etc' Folder
 
