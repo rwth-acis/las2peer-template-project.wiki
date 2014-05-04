@@ -171,4 +171,4 @@ you can find the reports from your tests.
 This concludes the first steps tutorial. You now should have a very basic idea about LAS2peer service development. Although we have
 not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service
 code and test it accordingly. The next tutorial on [[starting a LAS2peer network|Starting-A-LAS2peer-Network]] focuses more on how
-a LAS2peer node is managed and gives information on how a LAS2peer instance is set up (what to put in which folder and such stuff).  
+the structure of a LAS2peer node looks like and gives information on how a LAS2peer instance is set up (what to put in which folder and such things).  
