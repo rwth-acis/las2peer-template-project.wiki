@@ -60,4 +60,17 @@ You can stop the complete run using 'Ctrl-C' at any point.
 
 You can find detailed log files for each node in the directory 'log/' afterwards.
 
-For more information about the L2pNodeLauncher, please visit the [[L2pNodeLauncher Tutorial|L2pNodeLauncher]].  
+To end this tutorial, here is a list of commands that can be executed at a node in interactive mode to start and use the service we developed
+in the tutorials (please note that you might have to slightly adjust the names according to the ones you chose):
+
+* uploadStartupDirectory
+* startService('i5.las2peer.services.myNewService.MyNewServiceMainClass','someNewPass')
+* registerUserAgent('UserA','userAPass')
+* invoke('i5.las2peer.services.myNewService.MyNewServiceMainClass','validateLogin','')
+* invoke('i5.las2peer.services.myNewService.MyNewServiceMainClass','exampleMethod','What a beautiful service!')
+
+The result should look something like this:  
+
+![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/starting-a-LAS2peer-network/command-line-screenshot.png)
+
+For more information about the L2pNodeLauncher and its usage, please visit the [[L2pNodeLauncher Tutorial|L2pNodeLauncher]].  
