@@ -5,7 +5,7 @@ your node. The second part deals with starting a LAS2peer node with the [[L2pNod
 
 ### Build-Up of a LAS2peer Instance  
 
-After having successfully completed the first tutorial, you have a complete LAS2peer instance that is ready to run. 
+After having successfully completed the first tutorial, you should have a LAS2peer instance that is ready to run. 
 It should look something like this:  
 
 ![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/starting-a-LAS2peer-network/project-structure.png)
