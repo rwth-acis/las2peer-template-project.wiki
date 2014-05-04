@@ -30,29 +30,32 @@ This folder contains a start script and two agent generator scripts.
 ##### The 'service' Folder  
 
 
-### Starting a LAS2peer Node / Network    
-All you have to know is a port that you can open at your machine.
-If you want to join an existing network, you need to know the address and port of one participant.
+### Starting a LAS2peer Node / Network  
+Now that you have configured your node, you can start it with the 'start_network' script in your ' bin' folder.
+All you have to know is a port that you can open at your machine. If you want to join an existing network, you need to know the address and
+port of one participant.  
 
-The L2pNodeLauncher is LAS2peer's tool to start (and to a certain degree manage) a LAS2peer node.
-Please use the helper script located at **bin/start_network.sh(/bat)**, which starts the L2pNodelauncher.  
 
-You can add parameters to the last line of this script, according to the following examples:  
+You need to add parameters to the last line of the script, according to the following schema:
 
-1) start a new network with  
+    [..] i5.las2peer.tools.L2pNodeLauncher -s [PORT] ['-'|IP] [optional: additional commands  and / or 'interactive']
 
-    [..] i5.las2peer.tools.L2pNodeLauncher -s 9001 - interactive
+The [PORT] determines, at which port your node should be started. The second parameter indicates, whether a new network shall be started ('-')
+or if the node shall join an existing network. In that case, you need to add the IP and port here. After this, you can add additional parameters
+from the L2pNodeLauncher. If you add 'interactive', the launcher will enter the interactive mode after the node's startup (see the
+[[L2pNodeLauncher]] tutorial for more information on this topic).
 
-2) add an additional node with  
+As an example, you could do the following:  
 
-    [..] i5.las2peer.tools.L2pNodeLauncher -s 9002 IP_OF_THE_FIRST_MACHINE:9001 interactive
+1) Start a new network with your node starting at port 9001:  
 
-3) If you want to directly execute test methods at the nodes just put their names as additional parameters
-to the script like  
+    [..] i5.las2peer.tools.L2pNodeLauncher -s 9001 -
 
-    [..] i5.las2peer.tools.L2pNodeLauncher -s 9003 - uploadStartupDirectory startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')
+2) Add an additional node to your network at port 9002 and enter the interactive mode:  
 
-Each started node will continue to run if the last command executed via command line does not give a "shutdown" command.
+    [..] i5.las2peer.tools.L2pNodeLauncher -s 9002 YOUR_IP:9001 interactive
+
+Each started node will continue to run if the last command is not the "shutdown" command.
 
 You can stop the complete run using "Ctrl-C" at any point.
 
