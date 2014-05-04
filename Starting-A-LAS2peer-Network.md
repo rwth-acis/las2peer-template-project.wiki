@@ -69,7 +69,7 @@ in the tutorials (please note that you might have to slightly adjust the names a
 * invoke('i5.las2peer.services.myNewService.MyNewServiceMainClass','validateLogin','')
 * invoke('i5.las2peer.services.myNewService.MyNewServiceMainClass','exampleMethod','What a beautiful service!')
 
-The result should look something like this:  
+The result should look something like this ([open in new window](command-line-screenshot.png)):  
 
 ![calculateRectangleAreaInvokeCmd](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/assets/img/starting-a-LAS2peer-network/command-line-screenshot.png)
 
