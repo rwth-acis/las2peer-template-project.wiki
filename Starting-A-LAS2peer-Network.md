@@ -7,7 +7,6 @@ your node. The second part deals with starting a LAS2peer node with the [[L2pNod
 
 ### Build-Up of a LAS2peer Instance  
 
-##### The 'bin' Folder
 After having successfully completed the first tutorial, you have a complete LAS2peer instance that is ready to run. 
 It should look something like this:  
 
