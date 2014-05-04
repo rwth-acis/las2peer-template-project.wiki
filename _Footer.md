@@ -1,3 +1,2 @@
-LAS2peer Wiki  
 Copyright (c) 2014 Advanced Community Information Systems (ACIS) Group, 
 Chair of Computer Science 5 (Databases & Information Systems), RWTH Aachen University, Germany
