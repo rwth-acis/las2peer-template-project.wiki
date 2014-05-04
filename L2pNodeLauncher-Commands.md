@@ -44,7 +44,7 @@ starts a service and generates a new service agent for this service
 
 `invoke('i5.las2peer.services.servicePackage.ServiceClass','aMethod','parameter1-parameter2')`
 
-first argument is the service class, second the service method and third are parameters
+first argument is the service class, second the service method and third are parameters  
 (use '-' as separator to pass multiple parameters in the last argument of this call)
 
 `unregisterCurrentAgent`
