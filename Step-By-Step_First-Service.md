@@ -19,7 +19,7 @@ on the right side you can find a "Download ZIP" button. Click this and extract t
 ![project main folder](assets/img/step-by-step_first-service/project-folder.png "project main folder")  
 
 Now, open Eclipse and goto 'File->Import' and select 'General/Existing Projects into Workspace'.
-A window opens and you should select your workspace as the root directory. You then check the 'LAS2pee-Template-Project' and click on finish:  
+A window opens and you should select your workspace as the root directory. You then check the 'LAS2peer-Template-Project' and click on finish:  
 ![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
 
 
