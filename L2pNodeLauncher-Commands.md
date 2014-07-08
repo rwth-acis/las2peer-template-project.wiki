@@ -22,7 +22,7 @@ uploads the contents of the default startup directory ('etc/startup') to the glo
 
 uploads the contents of the given directory to the global storage of the LAS2peer network
 
-	registerUserAgent('UserA','userAPass')
+	registerUserAgent('anonymous','anonymous')
 
 registers a user at this node
 
