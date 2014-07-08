@@ -24,7 +24,7 @@ uploads the contents of the given directory to the global storage of the LAS2pee
 
 	registerUserAgent('anonymous','anonymous')
 
-registers a user at this node
+registers a user at this node (for details on how to generate additional user agents, consult the [[Agents-Users]] page in this wiki)
 
 	startHttpConnector / startWebConnector
 
