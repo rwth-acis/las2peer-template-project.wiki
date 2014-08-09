@@ -16,6 +16,8 @@ Currently, the following tutorials are available:
 
 * [[Use LAS2peer in a different context than this project|Using-A-Different-Build-System]]  
 
+* [[Connect your local node to an external network (firewall settings..)|Connect-To-External-Network]]  
+
 External Tutorials:
 
 * [A tutorial on how to use the Web-Connector (more advanced than the step-by-step tutorial)](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)  
