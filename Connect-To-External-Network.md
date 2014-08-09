@@ -34,3 +34,6 @@ nat_handler_class = rice.pastry.socket.nat.sbbi.SBBINatHandler
 This configuration should be sufficient for all commonly configured home networks. LAS2peer will automatically use this file, you don't have to
 point it to it somehow.  
 
+####4. Start your node and enjoy:
+This is it. You now can join an external network. As an reminder, if you want to join an existing network, you have to change
+```[..] -s 9011 - [..]``` to ```[..] -s 9011 myBootstrapNode:andItsPort [..]``` in your start script.  
