@@ -6,16 +6,31 @@ You need to open a UDP and TCP port at your router, since a LAS2peer node uses b
 manufacturer for more information on how this works for your router, but the result should look something like this:
 
 ![Exemplary Router Configuration](assets/img/open_ports.png "Exemplary Router Configuration")  
- This example shows the configuration for a node you want to start at port 9011. You can also just enable UPnP at your router, but please be
- aware of the (general) security threads this can cause.
- 
+This example shows the configuration for a node you want to start at port 9011. You can also just enable UPnP at your router, but please be
+aware of the (general) security threads this can cause.  
+
 ####2. Add the needed libraries to your project's "lib" folder:
- You need the following three libraries, which you can just download from some open source repository and then put them into the "lib" folder.
- Do not replace any existing libraries and please download the exact version as stated below, since the underlying FreePastry library that
- realizes LAS2peer's network functionality does not work with newer versions.  
+You need the following three libraries, which you can just download from some open source repository and then put them into the "lib" folder.
+Do not replace any existing libraries and please download the exact version as stated below, since the underlying FreePastry library that
+realizes LAS2peer's network functionality does not work with newer versions.  
  
 ```
 commons-jxpath-1.1.jar http://www.java2s.com/Code/JarDownload/commons-jxpath/commons-jxpath-1.1.jar.zip
 commons-logging-1.2.jar http://mirror.synyx.de/apache//commons/logging/binaries/commons-logging-1.2-bin.zip
 sbbi-upnplib-1.0.4.jar http://www.java2s.com/Code/JarDownload/sbbi/sbbi-upnplib-1.0.4.jar.zip
 ```  
+
+####3. Add a property file to your project:
+Please create a file called "pastry.properties" in your node's main directory. It should contain the following:  
+
+```
+nat_network_prefixes = 127.0.0.1;10.;192.168.
+nat_search_policy = prefix
+probe_for_external_address = true
+firewall_test_policy = always
+nat_handler_class = rice.pastry.socket.nat.sbbi.SBBINatHandler
+```  
+
+This configuration should be sufficient for all commonly configured home networks. LAS2peer will automatically use this file, you don't have to
+point it to it somehow.  
+
