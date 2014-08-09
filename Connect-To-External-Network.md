@@ -35,5 +35,6 @@ This configuration should be sufficient for all commonly configured home network
 point it to it somehow.  
 
 ####4. Start your node and enjoy:
-This is it. You now can join an external network. As an reminder, if you want to join an existing network, you have to change
-```[..] -s 9011 - [..]``` to ```[..] -s 9011 myBootstrapNode:andItsPort [..]``` in your start script.  
+This is it. You now can join an external network. As an reminder, if you want to join an existing network, you have to change the following
+ in your start script.  
+```[..] -s 9011 - [..]``` to ```[..] -s 9011 myBootstrapNode:andItsPort [..]```
