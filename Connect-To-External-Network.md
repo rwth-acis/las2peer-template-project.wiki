@@ -4,7 +4,7 @@ In this tutorial, you will learn how to setup your LAS2peer node to connect to a
 You need to open a UDP and TCP port at your router, since a LAS2peer node uses both at the same time. Please refer to the manual of your router manufacturer for more information on how this works for your router, but the result should look something like this:
 
 ![Exemplary Router Configuration](assets/img/open_ports.png "Exemplary Router Configuration")  
-This example shows the configuration for a node you want to start at port 9011. You can also just enable UPnP at your router, but please be aware of the (general) security threads this can cause.  
+This example shows the configuration for a node you want to start at port 9011. You can also just enable UPnP at your router, but please be aware of the (general) security threats this can cause.  
 
 ####2. Add the needed libraries to your project's "lib" folder:
 You need the following three libraries, which you can just download from some open source repository and then put them into the "lib" folder.
@@ -30,6 +30,6 @@ nat_handler_class = rice.pastry.socket.nat.sbbi.SBBINatHandler
 This configuration should be sufficient for all commonly configured home networks. LAS2peer will automatically use this file, you don't have to point it to it somehow.  
 
 ####4. Start your node and enjoy:
-This is it. You now can join an external network. As an reminder, if you want to join an existing network, you have to change the following in your start script.  
+This is it. You now can join an external network. As a reminder, if you want to join an existing network, you have to change the following in your start script.  
 ```[..] -s 9011 - [..]``` to ```[..] -s 9011 myBootstrapNode:andItsPort [..]```  
 Please be aware that if you have disabled UPnP, you will see an error at your node startup called "UPNPResponseException". This does not affect your node in any way, if you have configured your port forwarding correctly in step 1. Please also note that it can take a considerable amount of time until your node is fully started, up to 2 minutes are normal, so don't Ctrl+C it too fast;-).
