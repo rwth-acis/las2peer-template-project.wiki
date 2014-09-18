@@ -5,7 +5,7 @@ If you want to (only) learn about this, the [[tutorial on starting a LAS2peer ne
 is suggested. Otherwise, we recommend this tutorial as your starting point into LAS2peer service development.  
 
 *Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
-(see the project's ReadMe for additional information on this). Also, please note that this tutorial uses Windows 8
+(see the project's ReadMe for additional information on this). If you have multiple installations of Java, please make sure you are installing the Policy Files in the right one, especially take into consideration the different Java path on x86/x64 Windows systems. Also, please note that this tutorial uses Windows 8
 as OS and Eclipse as IDE. If you use another OS or IDE, some of the steps or screenshots
 might slightly differ from your experience, but you still should be able to follow this tutorial.*  
 
