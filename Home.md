@@ -18,6 +18,8 @@ Currently, the following tutorials are available:
 
 * [[Connect your local node to an external network (firewall settings..)|Connect-To-External-Network]]  
 
+* [[Learn how to debug your service by using the Eclipse debug functionalities|Debug-A-LAS2peer-Project]]  
+
 External Tutorials:
 
 * [A tutorial on how to use the Web-Connector (more advanced than the step-by-step tutorial)](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)  
