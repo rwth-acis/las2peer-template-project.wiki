@@ -3,7 +3,7 @@ to debug your LAS2peer services. We use the Ant build scripts that are provided
 with the LAS2peer-Sample-Service project to debug into the unit tests. If you want
 to execute your service on a running node directly, or use a modified build file,
 the steps to be taken should be still similar, just adjust the target in the first
-step accordingly.*
+step accordingly. An example for that is given in the last section of this tutorial.*
 
 Debugging a LAS2peer application is simple! In just three steps, you can
 debug your services like any other Java application developed with Eclipse.
@@ -42,3 +42,30 @@ Now you can launch your new configuration and at the first breakpoint, Eclipse s
 debug perspective, where you can view your debug information. Please note that Eclipse saves
 your new 'Remote Java Configuration', so the next time you want to debug your service, you can
 just use the existing one for that.
+
+
+#### How to debug a running LAS2peer Node
+
+The following ant target can be included in your build script to enable debugging a running LAS2peer node.
+Additionally, please check "Allow termination of remote VM" in the dialog of the debug configuration
+creation (see last step). Since LAS2peer uses its own command line, it is not possible to interact via the
+Eclipse console with the L2PNodeLauncher, so you will have to add every command that should be executed to the
+build target.
+
+```
+<target name="run" depends="jar">
+	<java classname="i5.las2peer.tools.L2pNodeLauncher"
+		classpathref="libraries"
+     	failonerror="true"
+     	fork="true">
+        <jvmarg value="-Xdebug" />
+        <jvmarg value="-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5432" />
+    	<arg value='-s'/>
+		<arg value='9011'/>
+    	<arg value='-'/>
+    	<arg value='uploadStartupDirectory(\"etc/startup\")'/>
+		<arg value='startService(\"i5.las2peer.services.servicePackage.ServiceClass\",\"SampleServicePass\")'/>
+		<arg value='startWebConnector'/>
+ 	</java>
+</target>
+```
