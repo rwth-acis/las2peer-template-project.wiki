@@ -93,10 +93,8 @@ we explain the 'Web-Connector' (or more specific, the 'RESTMapper', but this is 
 can be reached via the HTTP / HTTPS protocol. A LAS2peer 'Connector' realizes the communication from a LAS2peer node to the outside.
 So the Web-Connector is the Connector implementation used for RESTful access via HTTP/HTTPS. In our example we use the path 'example'.  
 
-Let's take a look at the classes' content. It contains three methods. The first one 'getRestMapping' is needed again for the RESTful
-access via the Web-Connector and you should just leave it as it is (since it is the same for every service).  
-The next method is called 'validateLogin()'. Notice the '@GET' annotation and again the '@Path'. This means, that the method can be reached
-via the HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).  
+Let's take a look at the classes' content. It contains seven methods.
+The first method is called 'validateLogin()'. Notice the '@GET' annotation and again the '@Path'. This means, that the method can be reached via HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).  
 
 So what does it do? It creates a String and returns it. Ok, that's clear. The new part is here:  
 	```((UserAgent) getActiveAgent()).getLoginName()```  
@@ -105,10 +103,16 @@ In LAS2peer, every acting entity is an agent. So a user that calls a services' m
 'active' (=calling) agent, then we cast it to a 'UserAgent' (since, as previously said, *all* acting entities are agents, so the caller
 could also have been for example a 'ServiceAgent', which has no login name) to be able to get his login name.  
 
- The last method again has two annotations, '@Post' and '@Path'. The path contains a value in curly brackets. This value is used in the methods'
+The next method again has two annotations, '@Post' and '@Path'. The path contains a value in curly brackets. This value is used in the methods'
  declaration in the annotation '@PathParam("input")'. Here you can see one way of passing values to a LAS2peer service via HTTP / HTTPS. In this
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
- The method itself just returns a String telling you what you have passed.  
+ The method itself just returns a String telling you what you have passed.
+
+The following methods 'getUserEmail' and 'setUserEmail' show you how to access a database with the included DatabaseManager class. The DatabaseManager uses connection pooling and supports all types of databases. You just have to provide a JDBC driver class. Included into our example is a driver for MySQL databases. When you look into the method you can see the basics steps to be taken. First you get a Connection object from the database connection pool. Easy by calling getConnection() from your DatabaseManager instance. Second you prepare a SQL statement and fill the spaceholder with actual values by calling setString() or setLong(). Last but not least you execute the statement with executeQuery() in case of SELECT and executeUpdate() in case of any other changing statement. The result for a SELECT query can be iterated by calling rs.next() and using rs.getString(1) or rs.getLong(2) to get the values from each row, where the number specifies the column. Other statements like UPDATE or DELETE return the number of affected rows immediately.
+
+The next method 'debugMapping' generates a xml file that shows how the WebConnector or in detail the RESTMapper handles method declarations. It can be used for debugging, when methods are not called or arguments are not interpreted correctly.
+
+The last one 'getRestMapping' is needed again for the RESTful access via the Web-Connector and you should just leave it as it is (since it is the same for every service).
 
 ##### The Service Configuration File
 
