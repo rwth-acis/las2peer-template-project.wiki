@@ -80,7 +80,6 @@ to run your first service. There exists an [additional tutorial](https://github.
 that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
 how RESTful architectures look like before you start with it, since it focuses more on the technical part.*  
  
-
 ##### The Service Class
 
 Let's take a look at our main service class ('MyNewServiceMainClass.java' in our example). It starts with the package declaration and
@@ -108,7 +107,25 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
  declaration in the annotation '@PathParam("input")'. Here you can see one way of passing values to a LAS2peer service via HTTP / HTTPS. In this
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.  
- 
+
+##### The Service Configuration File
+
+Each las2peer service can define an own configuration in an external configuration file. All of these files are expected in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config, which defines some configuration parameters to connect your service with a database backend. Syntax is simple: one parameter per line, <key>=<value>.  
+
+```
+jdbcDriverClassName=com.mysql.jdbc.Driver
+jdbcUrl=jdbc:mysql://localhost:3306/
+jdbcSchema=myschema
+jdbcLogin=service_login
+jdbcPass=service_pass
+```
+
+Parameter values in such a config files are then accessible as ready-to-use variables within Java code. Simply define field variables for the parameters in your Java code. las2peer will automatically add values from the configuration file at runtime.
+
+```
+private String jdbcDriverClassName, jdbcUrl, jdbcSchema, jdbcLogin, jdbcPass;
+```
+
 ##### The Test Class
  
  Now that we understood how our service looks like, let us take a look at the 'ServiceTest.java' which uses JUnit to test our service.  
