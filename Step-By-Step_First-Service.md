@@ -46,7 +46,9 @@ service.password=someNewPass
 Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave
 'service.name' (right-click on it -> Refactor -> Rename). A warning should pop up when you rename the second package, just continue there.  
 
-Next, please change the name of the 'ServiceClass.java' file to the value you gave your 'service.class' (your service name).  
+Next, please change the name of the 'ServiceClass.java' file to the value you gave your 'service.class' (your service name).
+
+Next, please change the name of the service's configuration file in the `./etc` folder to the canonical classname of your service with a `.properties` ending. So, if you refactored your service to class `i5.las2peer.services.myNewService.myNewServiceClass`, then rename the file `./etc/i5.las2peer.services.servicePackage.serviceClass.properties` accordingly.   
 
 The following screenshot shows the renaming, left is the imported project and right the project with the names adjusted to the values above:  
 ![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")  
@@ -110,7 +112,7 @@ could also have been for example a 'ServiceAgent', which has no login name) to b
 
 ##### The Service Configuration File
 
-Each las2peer service can define an own configuration in an external configuration file. All of these files are expected in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config, which defines some configuration parameters to connect your service with a database backend. Syntax is simple: one parameter per line, <key>=<value>.  
+Each las2peer service can define an own configuration in an external configuration file. All of these files are expected in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config, which defines some configuration parameters to connect your service with a database backend. Syntax is simple: one parameter per line, `key=value`.  
 
 ```
 jdbcDriverClassName=com.mysql.jdbc.Driver
