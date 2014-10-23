@@ -48,7 +48,7 @@ Now, we have to adjust our project's structure accordingly. Therefore, please re
 
 Next, please change the name of the 'ServiceClass.java' file to the value you gave your 'service.class' (your service name).
 
-Next, please change the name of the service's configuration file in the `./etc` folder to the canonical classname of your service with a `.properties` ending. So, if you refactored your service to class `i5.las2peer.services.myNewService.myNewServiceClass`, then rename the file `./etc/i5.las2peer.services.servicePackage.serviceClass.properties` accordingly.   
+Next, please change the name of the service's configuration file in the `./etc` folder to the canonical classname of your service with a `.properties` ending. In the template, rename the file `./etc/i5.las2peer.services.servicePackage.serviceClass.properties` accordingly.   
 
 The following screenshot shows the renaming, left is the imported project and right the project with the names adjusted to the values above:  
 ![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")  
