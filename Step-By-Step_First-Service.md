@@ -183,17 +183,17 @@ most of the test case is surrounded by a try-catch block that is responsible for
 fail and you will get information on the failure in your test report.  
 
 
-#### 5. Run Your Service
+#### 5. Build & Test Your Service
 
-So finally you made it through to the part where you can actually run and test your service:-).
-Right-click on the 'build.xml' and select 'Run as -> Ant built...', just as you have done when fetching the dependencies. 
-Then select (only) 'all' and click 'run'. If you have done everything correctly, the script should run without an error and you should
-be able to find a new 'log', 'service' and 'export' folder in your project. The 'export' folder contains a folder 'test_reports' where
-you can find the reports from your tests.  
+So finally you made it through to the part where you can actually run and test your service :-).
+In Ecplipse, right-click on the 'build.xml' and select 'Run as -> Ant build...', just as you have done when fetching the dependencies. Then select 'all' and click 'run'. If you have done everything correctly, the script should run without an error and you should be able to find a new 'log', 'service' and 'export' folder in your project. The 'export' folder contains a folder 'test_reports' where you can find the reports from your tests. 
+
+Alternatively, execute the following command on your shell (assuming you have ant and java executables on the path):
+
+```
+ant all
+``` 
 
 #### 6. Next Steps
 
-This concludes the first steps tutorial. You now should have a very basic idea about LAS2peer service development. Although we have
-not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service
-code and test it accordingly. The next tutorial on [[starting a LAS2peer network|Starting-A-LAS2peer-Network]] focuses more on how
-the structure of a LAS2peer node looks like and gives information on how a LAS2peer instance is set up (what to put in which folder and such things).  
+This concludes the first steps tutorial. You now should have a very basic idea about LAS2peer service development. Although we have not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service code and test it accordingly. The next tutorial on [[starting a LAS2peer network|Starting-A-LAS2peer-Network]] focuses more on how the structure of a LAS2peer node looks like and gives information on how a LAS2peer instance is set up (what to put in which folder and such things).  
