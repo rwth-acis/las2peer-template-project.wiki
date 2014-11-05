@@ -18,7 +18,9 @@ Currently, the following tutorials are available:
 
 * [[Connect your local node to an external network (firewall settings..)|Connect-To-External-Network]]  
 
-* [[Learn how to debug your service by using the Eclipse debug functionalities|Debug-A-LAS2peer-Project]]  
+* [[Learn how to debug your service by using the Eclipse debug functionalities|Debug-A-LAS2peer-Project]]
+
+* [[How to license your own las2peer service|license-a-las2peer-project]] 
 
 External Tutorials:
 
