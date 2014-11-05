@@ -20,7 +20,7 @@ Currently, the following tutorials are available:
 
 * [[Learn how to debug your service by using the Eclipse debug functionalities|Debug-A-LAS2peer-Project]]
 
-* [[How to license your own las2peer service|license-a-las2peer-project]] 
+* [[How to license your las2peer service project|How-to-license-your-las2peer-service-project]] 
 
 External Tutorials:
 
