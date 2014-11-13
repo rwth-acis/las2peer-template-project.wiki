@@ -61,6 +61,13 @@ with this one:
 
 	private static final String testServiceClass = "i5.las2peer.services.myNewService.MyNewServiceMainClass";
   
+After you changed the code, you will also have to adjust the startup scripts in root\bin. If you're on Windows, edit the start_network.bat, else edit the start_network.sh. If you're a team with mixed operating systems, I strongly advise you to adjust both at once or your colleagues will hate you. In any case, edit the command
+
+	startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')
+
+To 
+
+	startService('i5.las2peer.services.myNewService.MyNewServiceMainClass','someNewPass')
 
 #### 3. Fetching Dependencies
 
