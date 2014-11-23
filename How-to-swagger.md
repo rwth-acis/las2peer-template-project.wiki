@@ -1,4 +1,4 @@
-# Serving Swagger for las2peer Service
+# Serving Swagger for a las2peer Service
 
 Once you have created your RESTful las2peer service, you should provide good documentation for external developers. las2peer uses [Swagger](https://helloreverb.com/developers/swagger) for this purpose. With a couple of additional annotations to your service, las2peer (in particular the las2peer REST Mapper) can auto-generate Swagger documents, such that you can host them along with your service. This tutorial provides instructions on how to achieve this in two steps.
 
