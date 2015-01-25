@@ -30,6 +30,8 @@ Second step is to open the Envelope:
 
 `env.open(Agent owner);`
 
+**Please note that the owner instance has to be unlocked!**
+
 Next step is to update or set it's content by calling:
 
 `env.updateContent(yourSerializableInstance);`
@@ -41,3 +43,14 @@ Then you close the Envelope with:
 `env.store();`
 
 `env.close();`
+
+## Group access
+
+If you want several Agents to share an Envelope object, you can use a GroupAgent as owner of an Envelope.
+
+First you create a GroupAgent with:
+`GroupAgent group = GroupAgent.createGroupAgent(Agent[] members);
+
+Then you can use this Agent as owner for fetching and storing like shown above.
+
+**The GroupAgent has to be unlocked too, to open an Envelope object!**
