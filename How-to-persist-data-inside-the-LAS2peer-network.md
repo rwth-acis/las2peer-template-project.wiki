@@ -9,26 +9,35 @@ The content of envelopes is encrypted with it's owners (any Agent object) keys. 
 ## Fetching data from the network
 
 To fetch an object from the network you have to fetch it's covering Envelope object first by calling:
-Envelope env = getContext().getStoredObject(Class<?> YourSerializable.class, String identifier);
+
+`Envelope env = getContext().getStoredObject(Class<?> YourSerializable.class, String identifier);`
 
 Next step is to open the Envelope object by calling:
+
 `env.open(Agent owner);`
 
 Then you can extract your Serializable data object with:
+
 `YourSerializable data = env.getContent(YourSerializable.class);`
 
 ## Persisting data inside the network
 
 To upload data you start with creating the capsulating Envelope object by calling:
+
 `Envelope env = Envelope.createClassIdEnvelope(new YourSerializable(), String identifier, Agent owner);`
 
 Second step is to open the Envelope:
+
 `env.open(Agent owner);`
 
 Next step is to update or set it's content by calling:
+
 `env.updateContent(yourSerializableInstance);`
 
 Then you close the Envelope with:
+
 `env.addSignature(Agent owner);`
+
 `env.store();`
+
 `env.close();`
