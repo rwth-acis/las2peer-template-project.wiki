@@ -49,6 +49,7 @@ Then you close the Envelope with:
 If you want several Agents to share an Envelope object, you can use a GroupAgent as owner of an Envelope.
 
 First you create a GroupAgent with:
+
 `GroupAgent group = GroupAgent.createGroupAgent(Agent[] members);
 
 Then you can use this Agent as owner for fetching and storing like shown above.
