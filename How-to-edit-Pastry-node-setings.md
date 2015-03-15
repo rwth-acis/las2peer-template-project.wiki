@@ -1,4 +1,4 @@
-In order to edit Pastry node setings you have to create configuration file under one of the following paths:
+In order to edit Pastry node settings, you have to create a configuration file under one of the following paths:
 * ./pastry.properties
 * ./etc/pastry.properties
 * ./config/pastry.properties
@@ -14,11 +14,11 @@ This is the cache size used from your local memory. If you want to speed up your
 
 * pastReplicas = 3
 
-This is the number of copies created by the Pastry network for each stored object (Envelope). For very dynamic networks with frequently joins and leaves you may want to increase this value to ensure data persistency.
+This is the number of copies created by the Pastry network for each stored object (Envelope). For very dynamic networks with frequent joins and leaves you may want to increase this value to ensure data persistency.
 
 * pastry_socket_allow_loopback = false
 
-Default Pastry tries to bind to the local address returned by the system. This is usual the loopback address. In case u only want bind to this, you have to set pastry_socket_allow_loopback to true. Otherwise Pastry returns an error message and binds to your internet address.
+Per default, Pastry tries to bind to the local address returned by the system. This is usually the loopback address. In case you only want bind to this, you have to set pastry_socket_allow_loopback to true. Otherwise Pastry returns an error message and binds to your internet address.
 
 * socket_bindAddress = 0.0.0.0
 * socket_bindAddress = hostname.example.org
