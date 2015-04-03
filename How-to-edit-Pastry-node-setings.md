@@ -24,4 +24,6 @@ Per default, Pastry tries to bind to the local address returned by the system. T
 * socket_bindAddress = hostname.example.org
 * socket_bindAddress = 192.168.0.1
 
+**Warning: If you use the wildcard address 0.0.0.0 this node can't join any other network and no other node can connect to it either.**
+
 If you want your node to bind to the wildcard address you have to set ''socket_bindAddress = 0.0.0.0''. This will listen on all ip addresses assigned to your computer, including loopback (like 127.0.0.1), local (like 192.168.0.1) and public internet addresses. Otherwise the Pastry node will only listen to that specific ip address.
