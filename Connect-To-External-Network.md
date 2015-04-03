@@ -30,6 +30,5 @@ nat_handler_class = rice.pastry.socket.nat.sbbi.SBBINatHandler
 This configuration should be sufficient for all commonly configured home networks. LAS2peer will automatically use this file, you don't have to point it to it somehow.  
 
 ####4. Start your node and enjoy:
-This is it. You now can join an external network. As a reminder, if you want to join an existing network, you have to change the following in your start script.  
-```[..] -s 9011 - [..]``` to ```[..] -s 9011 myBootstrapNode:andItsPort [..]```  
+This is it. You now can join an external network. Therefore specify a bootstrap node at node startup.
 Please be aware that if you have disabled UPnP, you will see an error at your node startup called "UPNPResponseException". This does not affect your node in any way, if you have configured your port forwarding correctly in step 1. Please also note that it can take a considerable amount of time until your node is fully started, up to 2 minutes are normal, so don't Ctrl+C it too fast;-).
