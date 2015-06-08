@@ -1,32 +1,30 @@
 This is a list containing the most used commands in the L2pNodeLauncher class.
 
-##### At Startup
-These arguments are all optional but have to be the first after the call of the class name and have to be in this order:
+##### At Start-up
+These arguments are all optional (except --port or -p) but have to be the first after the call of the class name:
 
-	[--help] [windows_shell] [log-directory=path] [service-directory=path]
+	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--windows-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [interactive commands] [interactive]
 
---help: Prints a help message of the L2pNodeLauncher  
-windows_shell: Disables all colored output, since this feature only works on Unix-like terminals and leads to cryptic output in windows shells  
-log-directory=path: Sets directory folder for logging files, default is 'log'  
-service-directory=path: Sets the service directory folder, default is 'service'  
-  
+--help (-h): Prints a help message of the L2pNodeLauncher
+--windows-shell (-ws): Disables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells.
+--port 9010 (-p): Sets the port the LAS2peer node should listen to.
+--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085 (-b): Accepts a comma separated list of bootstrap nodes used to connect multiple nodes to networks.
+interactive commands: Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
+interactive: Leaves the L2pNodeLauncher in the interactive shell state after executing all auto commands.
+
 ##### Interactive
-These commands can be either executed when starting the node (in the start script) or after the node has been started:  
+These commands can be either executed when starting the node (in the start script) or after the node has been started by hand:
 
-	uploadStartupDirectory
+	uploadStartupDirectory(['path/to/startup/directory'])
 
-uploads the contents of the default startup directory ('etc/startup') to the global storage of the LAS2peer network  
+uploads the contents of the startup directory (default: 'etc/startup') to the network storage of the LAS2peer network
 (note, that for agents you have to provide the passphrases in the file 'passphrases.txt' stored in the same directory)
-
-	uploadStartupDirectory('C:\folder')
-
-uploads the contents of the given directory to the global storage of the LAS2peer network
 
 	registerUserAgent('anonymous','anonymous')
 
 registers a user at this node (for details on how to generate additional user agents, consult the [[Agents-Users]] page in this wiki)
 
-	startHttpConnector / startWebConnector
+	startWebConnector / startHttpConnector
 
 starts one of the two predefined connectors
 
@@ -44,7 +42,7 @@ starts a service and generates a new service agent for this service
 
 	invoke('i5.las2peer.services.servicePackage.ServiceClass','aMethod','parameter1-parameter2')
 
-first argument is the service class, second the service method and third are parameters  
+first argument is the service class, second the service method and third are parameters
 (use '-' as separator to pass multiple parameters in the last argument of this call)
 
 	unregisterCurrentAgent
@@ -59,7 +57,7 @@ looks for the service 'i5.las2peer.services.servicePackage.ServiceClass' in the 
 
 looks for the given agent with the given agent id in the LAS2peer network
 
-	shutdown
+	exit / shutdown
 
 closes the current node
 
