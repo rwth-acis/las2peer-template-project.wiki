@@ -5,19 +5,19 @@ These arguments are all optional (except --port or -p) but have to be the first 
 
 	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--windows-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [interactive commands] [interactive]
 
---help (-h): Prints a help message of the L2pNodeLauncher
---windows-shell (-ws): Disables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells.
---port 9010 (-p): Sets the port the LAS2peer node should listen to.
---bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085 (-b): Accepts a comma separated list of bootstrap nodes used to connect multiple nodes to networks.
-interactive commands: Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
-interactive: Leaves the L2pNodeLauncher in the interactive shell state after executing all auto commands.
+* --help (-h): Prints a help message of the L2pNodeLauncher
+* --windows-shell (-ws): Disables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells.
+* --port 9010 (-p): Sets the port the LAS2peer node should listen to.
+* --bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085 (-b): Accepts a comma separated list of bootstrap nodes used to connect multiple nodes to networks.
+* interactive commands: Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
+* interactive: Leaves the L2pNodeLauncher in the interactive shell state after executing all given interactive commands.
 
-##### Interactive
+##### Interactive commands
 These commands can be either executed when starting the node (in the start script) or after the node has been started by hand:
 
 	uploadStartupDirectory(['path/to/startup/directory'])
 
-uploads the contents of the startup directory (default: 'etc/startup') to the network storage of the LAS2peer network
+uploads the contents of the startup directory (default: 'etc/startup') to the network storage of a LAS2peer network
 (note, that for agents you have to provide the passphrases in the file 'passphrases.txt' stored in the same directory)
 
 	registerUserAgent('anonymous','anonymous')
