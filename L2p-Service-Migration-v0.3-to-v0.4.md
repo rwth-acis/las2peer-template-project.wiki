@@ -3,6 +3,8 @@
 ### Swagger 2.0 and RESTMapper
 With LAS2peer v0.4 we upgraded to Swagger 2.0. In order to make development easier and less confusing we removed the old Swagger 1.2 implementation and (REST-)annotations.
 
+First you have to check and update your build file. Otherwise Ivy will not retrieve all dependencies. Check your build.xml for the line **\<ivy:retrieve type="jar" /\>** usually located in the get dependencies build target and replace it with **\<ivy:retrieve type="jar, bundle" /\>**.
+
 This means you have to remove old imports from _i5.las2peer.restMapper.annotations.*_ and replace them with imports from the _javax.ws.rs.*_ package. The annotation names basically stay the same, but the annotation field is **'name'** now called **'value'**.
 
 Furthermore you have to replace imports from _i5.las2peer.restMapper.annotations.swagger.*_ with imports from _io.swagger.annotations.*_. Here the @Summary and @Notes method annotations merged into @ApiOperation. This means **@Summary("summary text")** and **@Notes("very large notes text")** become **[@ApiOperation](https://github.com/swagger-api/swagger-core/wiki/Annotations-1.5.X#apioperation)(value = "summary text", notes = "very large notes text")**. Migration like this can be done with a regex.
