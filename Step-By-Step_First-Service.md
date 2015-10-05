@@ -55,12 +55,12 @@ The following screenshot shows the renaming, left is the imported project and ri
  
 Your last step for adjusting the service name will be to open the 'ServiceTest.java' and change the line:
 
-	private static final String testServiceClass = "i5.las2peer.services.servicePackage.ServiceClass";
+	private static final String testTemplateService = TemplateService.class.getCanonicalName();
 	
 with this one:
 
-	private static final String testServiceClass = "i5.las2peer.services.myNewService.MyNewServiceMainClass";
-  
+        private static final String testTemplateService = MyNewServiceMainClass.class.getCanonicalName();
+
 After you changed the code, you will also have to adjust the startup scripts in root\bin. If you're on Windows, edit the start_network.bat, else edit the start_network.sh. If you're a team with mixed operating systems, I strongly advise you to adjust both at once or your colleagues will hate you. In any case, edit the command
 
 	startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')
