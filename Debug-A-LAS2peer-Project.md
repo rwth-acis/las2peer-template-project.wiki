@@ -60,11 +60,10 @@ build target.
      	fork="true">
         <jvmarg value="-Xdebug" />
         <jvmarg value="-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5432" />
-    	<arg value='-s'/>
+    	<arg value='-p'/>
 		<arg value='9011'/>
-    	<arg value='-'/>
-    	<arg value='uploadStartupDirectory(\"etc/startup\")'/>
-		<arg value='startService(\"i5.las2peer.services.servicePackage.ServiceClass\",\"SampleServicePass\")'/>
+    	<arg value='uploadStartupDirectory("etc/startup")'/>
+		<arg value='startService("i5.las2peer.services.servicePackage.ServiceClass","SampleServicePass")'/>
 		<arg value='startWebConnector'/>
  	</java>
 </target>
