@@ -6,7 +6,7 @@ These arguments are all optional (except --port or -p) but have to be the first 
 	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--windows-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [interactive commands] [interactive]
 
 * --help (-h): Prints a help message of the L2pNodeLauncher
-* --windows-shell (-ws): Disables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells.
+* --colored-shell (-c): Enables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells, it's disabled by default.
 * --port 9010 (-p): Sets the port the LAS2peer node should listen to.
 * --bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085 (-b): Accepts a comma separated list of bootstrap nodes used to connect multiple nodes to networks.
 * interactive commands: Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
