@@ -26,6 +26,10 @@ To upload data you start with creating the capsulating Envelope object by callin
 
 `Envelope env = Envelope.createClassIdEnvelope(new YourSerializable(), String identifier, Agent owner);`
 
+The last parameter adds the Agent `owner` as reader. You can add more readers by calling:
+
+`env.addReader(Agent reader);`
+
 Second step is to open the Envelope:
 
 `env.open(Agent owner);`
@@ -36,9 +40,11 @@ Next step is to update or set it's content by calling:
 
 `env.updateContent(yourSerializableInstance);`
 
-Then you close the Envelope with:
+Add a signature to the Envelope. This will grant exclusive writing access to the `owner`. If no signature is provided, all readers can overwrite the Envelope.
 
 `env.addSignature(Agent owner);`
+
+Then you close the Envelope with:
 
 `env.store();`
 
