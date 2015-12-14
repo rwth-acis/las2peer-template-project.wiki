@@ -1,16 +1,30 @@
 This is a list containing the most used commands in the L2pNodeLauncher class.
 
 ##### At Start-up
-These arguments are all optional (except --port or -p) but have to be the first after the call of the class name:
+These arguments are all optional (except `--port` or `-p`) but have to be the first after the call of the class name:
 
-	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--windows-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [interactive commands] [interactive]
+	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--colored-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [optional arguments] [interactive commands] [interactive]
 
-* --help (-h): Prints a help message of the L2pNodeLauncher
-* --colored-shell (-c): Enables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells, it's disabled by default.
-* --port 9010 (-p): Sets the port the LAS2peer node should listen to.
-* --bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085 (-b): Accepts a comma separated list of bootstrap nodes used to connect multiple nodes to networks.
-* interactive commands: Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
-* interactive: Leaves the L2pNodeLauncher in the interactive shell state after executing all given interactive commands.
+###### Optional arguments
+`--help (-h)` Prints a help message of the L2pNodeLauncher
+
+`--colored-shell|-c` Enables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells, it's disabled by default.
+
+`--port|-p [port]` Sets the port the LAS2peer node should listen to. Example: `--port 9010`
+
+`--bootstrap|-b [host-list]` requires a comma seperated list of [address:ip] pairs of bootstrap nodes used connect multiple nodes to a network. If no bootstrap argument is provided, a new las2peer network is started. This argument can occur multiple times. Example: `--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085`
+
+`--log-directory|-l [directory]` lets you choose the directory for log files (default: `log/`)
+
+`--service-directory|-s [directory]` adds the directory you added your services to (default: `./service/`) to the class loader. This argument can occur multiple times.
+
+`--observer|-o` starts a monitoring observer at this node
+
+`--node-id-seed|-n [long]` generates the node id by using this seed to provide persistence. Set this parameter to keep stored across node restarts. Example: `--node-id-seed 123456789`
+
+`interactive commands` Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
+
+`interactive` Leaves the L2pNodeLauncher in the interactive shell state after executing all given interactive commands.
 
 ##### Interactive commands
 These commands can be either executed when starting the node (in the start script) or after the node has been started by hand:
