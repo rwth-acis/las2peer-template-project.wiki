@@ -10,3 +10,20 @@ An example for an Swagger annotated service is the [TemplateService](https://git
 
 ## 2. Get Swagger API Listing
 The Swagger API listing's endpoint is Swagger compliant under http(s)://ROOT_URL/swagger.json and serves all Swagger documentations known to this WebConnector instance. For your local running instance this is usually: [http://localhost:8080/swagger.json](http://localhost:8080/swagger.json)
+
+## 3. Integrate Swagger with OpenID Connect
+The WebConnector sets up the default OIDC provider (hardcoded to `https://api.learning-layers.eu/o/oauth2`) as security definition and tells Swagger to use Authentication for each method.
+To use OpenID Connect in Swagger-UI, you need to register a client at the default provider (see https://github.com/learning-layers/openid-connect-button for instructions). Then download [Swagger UI](https://github.com/swagger-api/swagger-ui), open `dist/index.html`, find these lines in the code and fill in `clientId`, `clientSecret` and `appName`:
+
+    if(typeof initOAuth == "function") {
+        initOAuth({
+            clientId: "your-client-id",
+            clientSecret: "your-client-secret-if-required",
+            realm: "your-realms",
+            appName: "your-app-name", 
+            scopeSeparator: ",",
+            additionalQueryStringParams: {}
+        });
+    }
+
+Done!
