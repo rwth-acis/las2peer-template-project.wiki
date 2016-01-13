@@ -6,12 +6,11 @@ There are two types of agent generators. One is the 'UserAgentGenerator' and the
 
 #### Generating a user agent
 
-To generate a user agent, you need to adjust the last three parameters of the last line of your 'start_UserAgentGenerator' script:
+To generate a user agent, start the 'bin/start_UserAgentGenerator.[sh|bat]' script:
   
-	[..] i5.las2peer.tools.UserAgentGenerator [desired pass phrase] [desired user (login) name] [desired mail address]
+	start_UserAgentGenerator [desired pass phrase] [desired user (login) name] [desired mail address]
 	
-While the last two parameters are optional, you have to provide a pass phrase. Please note, that you have to put your parameters in
-quotes, if you use blanks in them.
+Please note, that you have to put your parameters in quotes, if you use blanks in them.
 
 The output looks something like this:  
 
@@ -29,14 +28,14 @@ The output looks something like this:
 </las2peer:agent>
 ```
 
-This needs to be stored in an '.xml' file and given a name that starts with 'agent-'.  
+This needs to be stored in an '.xml' file and given a name that starts with 'agent-'. This file should be located at the startup directory (`etc/startup`) in order to be uploaded using the [L2pNodeLauncher](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher)'s `uploadStartupDirectory` command.
 
 
 #### Generating a service agent
 
-To generate a service agent, you need to adjust the last two parameters of the last line of your 'start_ServiceAgentGenerator' script:
+To generate a service agent, start the 'bin/start_ServiceAgentGenerator.[sh|bat]' script:
   
-	[..] i5.las2peer.tools.ServiceAgentGenerator [your service class] [your service pass phrase]
+	start_ServiceAgentGenerator [your service class] [your service pass phrase]
 	
 Please note, that the service class must exactly match your service's main class (e.g. the one that extends 'service').  
 
@@ -55,4 +54,4 @@ The output looks something like this:
 
 ```
 
-This needs to be stored in an `.xml` file and given a name that starts with `agent-`.
+This needs to be stored in an `.xml` file and given a name that starts with `agent-`. This file should be located at the startup directory (`etc/startup`) in order to be uploaded using the [L2pNodeLauncher](https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/L2pNodeLauncher)'s `uploadStartupDirectory` command.
