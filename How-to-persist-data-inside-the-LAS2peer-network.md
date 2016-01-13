@@ -56,8 +56,16 @@ If you want several Agents to share an Envelope object, you can use a GroupAgent
 
 First you create a GroupAgent with:
 
-`GroupAgent group = GroupAgent.createGroupAgent(Agent[] members);
+`GroupAgent group = GroupAgent.createGroupAgent(Agent[] members);`
+
+Unlock it using an unlocked member:
+
+`group.unlockPrivateKey(Agent member);`
+
+Store it in the node:
+
+`getContext().getLocalNode().storeAgent(group);`
 
 Then you can use this Agent as owner for fetching and storing like shown above.
 
-**The GroupAgent has to be unlocked too, to open an Envelope object!**
+**The GroupAgent has to be unlocked to open an Envelope!**
