@@ -22,6 +22,8 @@ These arguments are all optional (except `--port` or `-p`) but have to be the fi
 
 `--node-id-seed|-n [long]` generates the node id by using this seed to provide persistence. Set this parameter to keep stored across node restarts. Example: `--node-id-seed 123456789`
 
+`--storage-mode|-m filesystem|memory` set Pastry's storage mode. If no storage mode is specified, `filesystem` will be used.
+
 `interactive commands` Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
 
 `interactive` Leaves the L2pNodeLauncher in the interactive shell state after executing all given interactive commands.
