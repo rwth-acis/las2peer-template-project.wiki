@@ -1,5 +1,7 @@
-Las2peer provides a decentralized permission system by using [Agents]. There are three different types of Agents: ServiceAgents, UserAgents and GroupAgents. ServiceAgents execute a service on a node. UserAgents represent the user calling the service.
+Las2peer provides a decentralized permission system by using [[Agents|Agents]]. There are three different types of Agents: ServiceAgents, UserAgents and GroupAgents. ServiceAgents execute a service on a node. UserAgents represent the user calling the service.
+
 You can give rights to users using UserAgents and executing serivces using ServiceAgents. To handle user-related access and data, always use the UserAgent. To provide group access, you can use GroupAgents. GroupAgents can contain any other agent (including other GroupAgents) but can be used in the same manner as other agent types.
+
 When executing a service, the service has access to the user through the Context, which holds the UserAgents and provides methods for checking group memberships and permissions.
 
 To learn more about Agents, read the [[Agent tutorial|Agents]].
