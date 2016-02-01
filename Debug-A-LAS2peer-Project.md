@@ -71,4 +71,4 @@ build target.
 
 #### Note on Class Loading
 
-las2peer has its own class loader implementation to provide dynamic deployment of services and service isolation. When debugging a project (for example using Eclipse), las2peer's class loader is not use; the default class loader is used instead. This may lead to unexpected behaviour when using 3rd party libraries of different versions in multiple services. Also, the jUnit tests of las2peer core will not pass in Eclipse, you have to run `ant junit` instead. For more information read about [Class Loading|Class-Loading-for-Service-Devs].
+las2peer has its own class loader implementation to provide dynamic deployment of services and service isolation. When debugging a project (for example using Eclipse), las2peer's class loader is not used; the default class loader is used instead. This may lead to unexpected behavior when using 3rd party libraries of different versions in multiple services. Also, the jUnit tests of las2peer core will not pass in Eclipse, you have to run `ant junit` instead. For more information read about [[Class Loading|Class-Loading-for-Service-Devs]].
