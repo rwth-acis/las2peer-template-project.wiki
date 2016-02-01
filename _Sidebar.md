@@ -11,6 +11,7 @@
 * [[Logging|Logging]]
 * [[Swagger|How-to-Swagger]]
 * [[Agents|Agents]]
+* [[Class Loading|Class-Loading-for-Service-Devs]]
 
 ## Node administration
 * [[Launcher Tool|L2pNodeLauncher]]  
