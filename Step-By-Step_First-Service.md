@@ -30,7 +30,7 @@ you basically don't have LAS2peer at this point yet;-)*
 
 We continue by changing the service name according to your desired choice.
 Please open the 'service.properties' file ('etc' -> 'ant_configuration').
-You now see five parameters, which you can adjust to your needs. (You could just leave everything as it is,
+You now see four parameters, which you can adjust to your needs. (You could just leave everything as it is,
 of course, then you will create a service called 'servicePackage' with its main class 'ServiceClass'.)
 In this example, we changed the values to some alternative ones, just so you can see where else you have to adjust the
 projects settings if you change those. The alternative values are:  
@@ -40,7 +40,6 @@ service.version=0.1
 service.name=i5.las2peer.services.myNewService
 service.path=i5/las2peer/services/myNewService
 service.class=MyNewServiceMainClass
-service.password=someNewPass
 ```  
 
 Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave
