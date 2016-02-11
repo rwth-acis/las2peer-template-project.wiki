@@ -3,7 +3,7 @@ This is a list containing the most used commands in the L2pNodeLauncher class.
 ##### At Start-up
 These arguments are all optional (except `--port` or `-p`) but have to be the first after the call of the class name:
 
-	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--colored-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [optional arguments] [interactive commands] [interactive]
+	java -cp "lib/* " i5.las2peer.tools.L2pNodeLauncher [--help] [--colored-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [optional arguments] [interactive commands] [interactive]
 
 ###### Optional arguments
 `--help (-h)` Prints a help message of the L2pNodeLauncher
@@ -48,26 +48,26 @@ starts one of the two predefined connectors
 
 starts an arbitrary connector given by its class name
 
-	startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')
+	startService('i5.las2peer.services.servicePackage.ServiceClass@1.0','SampleServicePass')
 
-starts a service with a known agent
+starts a service by name and exact version with a known agent
 
-	startService('i5.las2peer.services.servicePackage.ServiceClass')
+	startService('i5.las2peer.services.servicePackage.ServiceClass@1.0')
 
-starts a service and generates a new service agent for this service
+starts a service and generates a new service agent for this service (version must match exactly)
 
-	invoke('i5.las2peer.services.servicePackage.ServiceClass','aMethod','parameter1-parameter2')
+	invoke('i5.las2peer.services.servicePackage.ServiceClass@1.0','aMethod','parameter1-parameter2')
 
-first argument is the service class, second the service method and third are parameters
+first argument is the service class and version (no exact match needed, for specifying versions see [[Remote-Method-Invocation]]), second the service method and third are parameters
 (use '-' as separator to pass multiple parameters in the last argument of this call)
 
 	unregisterCurrentAgent
 
 unregisters the currently active agent (registered by the registerUserAgent method) to register another one to be used with this launcher
 
-	findService('i5.las2peer.services.servicePackage.ServiceClass')
+	findService('i5.las2peer.services.servicePackage.ServiceClass@1.0')
 
-looks for the service 'i5.las2peer.services.servicePackage.ServiceClass' in the LAS2peer network and determines whether it exists
+looks for the service 'i5.las2peer.services.servicePackage.ServiceClass' in the LAS2peer network and determines whether it exists (version must match exactly)
 
 	findAgent('agent ID')
 
@@ -77,9 +77,9 @@ looks for the given agent with the given agent id in the LAS2peer network
 
 closes the current node
 
-	getServiceMethods('i5.las2peer.services.servicePackage.ServiceClass')
+	getServiceMethods('i5.las2peer.services.servicePackage.ServiceClass@1.0')
 
-returns all services methods' signatures of the specified service
+returns all services methods' signatures of the specified service (version must match exactly)
 
 	interactive
 

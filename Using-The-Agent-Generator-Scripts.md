@@ -7,9 +7,9 @@ There are two types of agent generators. One is the 'UserAgentGenerator' and the
 #### Generating a user agent
 
 To generate a user agent, start the 'bin/start_UserAgentGenerator.[sh|bat]' script:
-  
+
 	start_UserAgentGenerator [desired pass phrase] [desired user (login) name] [desired mail address]
-	
+
 Please note, that you have to put your parameters in quotes, if you use blanks in them.
 
 The output looks something like this:  
@@ -34,16 +34,16 @@ This needs to be stored in an '.xml' file and given a name that starts with 'age
 #### Generating a service agent
 
 To generate a service agent, start the 'bin/start_ServiceAgentGenerator.[sh|bat]' script:
-  
-	start_ServiceAgentGenerator [your service class] [your service pass phrase]
-	
+
+	start_ServiceAgentGenerator [your service class]@[your service version] [your service pass phrase]
+
 Please note, that the service class must exactly match your service's main class (e.g. the one that extends 'service').  
 
 The output looks something like this:  
 
 
 ```
-<las2peer:agent type="service" serviceclass="[..]">
+<las2peer:agent type="service" serviceclass="[..]@[..]">
    <id>[..]</id>
         <publickey encoding="base64">[..]</publickey>
         <privatekey encrypted="AES" keygen="[..]">
