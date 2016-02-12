@@ -14,6 +14,6 @@ Now, the service is available in the whole network. If the capacity of one node 
 
 # Versioning
 
-Please use the [[Semantic Versioning|http://semver.org/] scheme to version your service. Increase the version number each time you update your service and follow the steps above to deploy it.
+Please use the [[Semantic Versioning|http://semver.org/]] scheme to version your service. Increase the version number each time you update your service and follow the steps above to deploy it.
 
 This has the advantage that services and frontends using your service will not break if your service changes its API.
