@@ -51,22 +51,16 @@ Next, please change the name of the service's configuration file in the `./etc` 
 
 The following screenshot shows the renaming, left is the imported project and right the project with the names adjusted to the values above:  
 ![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")  
- 
+
 Your last step for adjusting the service name will be to open the 'ServiceTest.java' and change the line:
 
 	private static final String testTemplateService = TemplateService.class.getCanonicalName();
-	
+
 with this one:
 
         private static final String testTemplateService = MyNewServiceMainClass.class.getCanonicalName();
 
-After you changed the code, you will also have to adjust the startup scripts in root\bin. If you're on Windows, edit the start_network.bat, else edit the start_network.sh. If you're a team with mixed operating systems, I strongly advise you to adjust both at once or your colleagues will hate you. In any case, edit the command
-
-	startService('i5.las2peer.services.servicePackage.ServiceClass','SampleServicePass')
-
-To 
-
-	startService('i5.las2peer.services.myNewService.MyNewServiceMainClass','someNewPass')
+The start script `bin/start_network.[sh|bat]` will be generated automatically according to the information given in the 'service.properties' file.
 
 #### 3. Fetching Dependencies
 
@@ -77,7 +71,7 @@ A window should open and you should check (only) 'get_deps' according to the fol
 
 You might need to refresh your view (right-click on project -> refresh) and all project errors should be gone now.
 Notice the new folder 'lib' containing all your LAS2peer dependencies. If not, Eclipse might have deleted some imports
-during your renaming process (since those could not be resolved during that time). Just go over each marked error and you 
+during your renaming process (since those could not be resolved during that time). Just go over each marked error and you
 should see some correction suggestion like 'import some.class', which you can click and the error should be gone.  
 
 
@@ -87,7 +81,7 @@ should see some correction suggestion like 'import some.class', which you can cl
 to run your first service. There exists an [additional tutorial](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/home)
 that covers RESTful development with LAS2peer in more detail, but it is recommended that you first gain a bit of knowledge of
 how RESTful architectures look like before you start with it, since it focuses more on the technical part.*  
- 
+
 ##### The Service Class
 
 Let's take a look at our main service class ('MyNewServiceMainClass.java' in our example). It starts with the package declaration and
@@ -114,7 +108,7 @@ The next method again has two annotations, '@Post' and '@Path'. The path contain
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.
 
-Since most RESTful APIs nedd some database backend, we introduced a helper class DatabaseManager, which is initialized in the service's constructor, using database connection details from the service configuration file (see next section). Default connection details in the template configuration file demonstrate the use of a mySQL database. However, all JDBC-compliant database drivers are possible. 
+Since most RESTful APIs nedd some database backend, we introduced a helper class DatabaseManager, which is initialized in the service's constructor, using database connection details from the service configuration file (see next section). Default connection details in the template configuration file demonstrate the use of a mySQL database. However, all JDBC-compliant database drivers are possible.
 
 The following methods 'getUserEmail' and 'setUserEmail' show you how to access a database with the included DatabaseManager class. First you get a Connection object from the database connection pool. Easy by calling getConnection() from your DatabaseManager instance. Second you prepare a SQL statement and fill placeholders with actual values. Last but not least you execute the statement with executeQuery() in case of SELECT and executeUpdate() in case of any other changing statement. The result for a SELECT query can be iterated by calling rs.next() and using rs.getString(1) or rs.getLong(2) to get the values from each row, where the number specifies the column. Other statements like UPDATE or DELETE return the number of affected rows immediately.
 
@@ -141,20 +135,20 @@ private String jdbcDriverClassName, jdbcUrl, jdbcSchema, jdbcLogin, jdbcPass;
 ```
 
 ##### The Test Class
- 
+
  Now that we understood how our service looks like, let us take a look at the 'ServiceTest.java' which uses JUnit to test our service.  
- 
+
  Usually, LAS2peer a test cases tries to simulate a service call. This means that you need the following components setup before running your test:
- 
+
  * a LAS2peer node
  * your service running at this node
  * a connector running at this node that supports your chosen communication method
  * a user agent that makes the service calls
- 
+
 These are the global variables declared at the beginning of our test class:
 
 * HTTP_ADDRESS
-* HTTP_PORT 
+* HTTP_PORT
 * node
 * connector
 * logStream
@@ -192,13 +186,13 @@ fail and you will get information on the failure in your test report.
 #### 5. Build & Test Your Service
 
 So finally you made it through to the part where you can actually run and test your service :-).
-In Ecplipse, right-click on the 'build.xml' and select 'Run as -> Ant build...', just as you have done when fetching the dependencies. Then select 'all' and click 'run'. If you have done everything correctly, the script should run without an error and you should be able to find a new 'log', 'service' and 'export' folder in your project. The 'export' folder contains a folder 'test_reports' where you can find the reports from your tests. 
+In Ecplipse, right-click on the 'build.xml' and select 'Run as -> Ant build...', just as you have done when fetching the dependencies. Then select 'all' and click 'run'. If you have done everything correctly, the script should run without an error and you should be able to find a new 'log', 'service' and 'export' folder in your project. The 'export' folder contains a folder 'test_reports' where you can find the reports from your tests.
 
 Alternatively, execute the following command on your shell (assuming you have ant and java executables on the path):
 
 ```
 ant all
-``` 
+```
 
 #### 6. Next Steps
 

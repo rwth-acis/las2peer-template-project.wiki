@@ -1,15 +1,15 @@
-In this tutorial, you will learn how to setup your LAS2peer node to connect to an external LAS2peer network (that is, connecting to a node that might reside behind some firewall in another network than the one your node belongs to).  
+In this tutorial, you will learn how to setup your las2peer node to connect to an external las2peer network (that is, connecting to a node that might reside behind some firewall in another network than the one your node belongs to).  
 
 ####1. Configure your router to open the ports for your node:
-You need to open a UDP and TCP port at your router, since a LAS2peer node uses both at the same time. Please refer to the manual of your router manufacturer for more information on how this works for your router, but the result should look something like this:
+You need to open a UDP and TCP port at your router, since a las2peer node uses both at the same time. Please refer to the manual of your router manufacturer for more information on how this works for your router, but the result should look something like this:
 
 ![Exemplary Router Configuration](assets/img/open_ports.png "Exemplary Router Configuration")  
 This example shows the configuration for a node you want to start at port 9011. You can also just enable UPnP at your router, but please be aware of the (general) security threats this can cause.  
 
 ####2. Add the needed libraries to your project's "lib" folder:
 You need the following three libraries, which you can just download from some open source repository and then put them into the "lib" folder.
-Do not replace any existing libraries and please download the exact version as stated below, since the underlying FreePastry library that realizes LAS2peer's network functionality does not work with newer versions.  
- 
+Do not replace any existing libraries and please download the exact version as stated below, since the underlying FreePastry library that realizes las2peer's network functionality does not work with newer versions.  
+
 ```
 commons-jxpath-1.1.jar http://www.java2s.com/Code/JarDownload/commons-jxpath/commons-jxpath-1.1.jar.zip
 commons-logging-1.2.jar http://mirror.synyx.de/apache//commons/logging/binaries/commons-logging-1.2-bin.zip
@@ -27,7 +27,7 @@ firewall_test_policy = always
 nat_handler_class = rice.pastry.socket.nat.sbbi.SBBINatHandler
 ```  
 
-This configuration should be sufficient for all commonly configured home networks. LAS2peer will automatically use this file, you don't have to point it to it somehow.  
+This configuration should be sufficient for all commonly configured home networks. las2peer will automatically use this file, you don't have to point it to it somehow.  
 
 ####4. Start your node and enjoy:
 This is it. You now can join an external network. Therefore specify a bootstrap node at node startup.

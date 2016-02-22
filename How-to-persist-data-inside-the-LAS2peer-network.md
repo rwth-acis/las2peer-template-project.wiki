@@ -1,4 +1,4 @@
-The p2p infrastructure of LAS2peer provides a distributed data storage architecture. To ensure data consistency when nodes add or leave the network, all data are reproduced and stored redundant on multiple nodes.
+The p2p infrastructure of las2peer provides a distributed data storage architecture. To ensure data consistency when nodes add or leave the network, all data are reproduced and stored redundant on multiple nodes.
 
 **To keep data across node restarts, a node must not change it's id! This is guaranteed by setting the node id launch paramter `--node-id-seed` . Otherwise a node will generate a random node id per start. See [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]]**
 
