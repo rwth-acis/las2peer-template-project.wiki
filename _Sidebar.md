@@ -19,6 +19,7 @@
 * [[Pastry node settings|How-to-edit-Pastry-node-setings]]
 * [[Troubleshooting Connection Problems|Troubleshooting-Connection-Problems]]
 * [[Agent Generator Scripts|Using-The-Agent-Generator-Scripts]]
+* [[Service Deployment|Publish-your-Service]]
 
 ## Misc
 * [[Debugging A las2peer Project|Debug-A-LAS2peer-Project]]
