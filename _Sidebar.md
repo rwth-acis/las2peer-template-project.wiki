@@ -20,6 +20,7 @@
 * [[Troubleshooting Connection Problems|Troubleshooting-Connection-Problems]]
 * [[Agent Generator Scripts|Using-The-Agent-Generator-Scripts]]
 * [[Service Deployment|Publish-your-Service]]
+* [[Run las2peer on VMs|Run-las2peer-on-VMs]]
 
 ## Misc
 * [[Debugging A las2peer Project|Debug-A-LAS2peer-Project]]
