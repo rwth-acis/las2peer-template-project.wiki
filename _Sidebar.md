@@ -27,3 +27,7 @@
 * [[Packaging multiple services into a single jar |How-to-package-multiple-services-into-a-single-jar]]
 * [[Using a different build system|Using-A-Different-Build-System]]
 * [[Licensing a Service|How-to-license-your-las2peer-service-project]]
+
+## Migration guides
+* [[0.4 to 0.5|L2p-Service-Migration-v0.4-to-v0.5]]
+* [[0.3 to 0.4|L2p-Service-Migration-v0.3-to-v0.4]]
