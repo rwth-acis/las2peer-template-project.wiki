@@ -31,3 +31,9 @@
 ## Migration guides
 * [[0.4 to 0.5|L2p-Service-Migration-v0.4-to-v0.5]]
 * [[0.3 to 0.4|L2p-Service-Migration-v0.3-to-v0.4]]
+
+## WebConnector and RESTMapper (external)
+* [Create RESTful service](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/Create-RESTful-Service)
+* [Authentication](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/Request-Authentication)
+* [SSL](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/Enable-SSL)
+* [All about REST mapping](https://github.com/rwth-acis/LAS2peer-RESTMapper/wiki)
