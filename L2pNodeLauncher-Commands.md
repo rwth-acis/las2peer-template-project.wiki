@@ -12,7 +12,7 @@ These arguments are all optional (except `--port` or `-p`) but have to be the fi
 
 `--port|-p [port]` Sets the port the LAS2peer node should listen to. Example: `--port 9010`
 
-`--bootstrap|-b [host-list]` requires a comma seperated list of [address:ip] pairs of bootstrap nodes used connect multiple nodes to a network. If no bootstrap argument is provided, a new las2peer network is started. This argument can occur multiple times. Example: `--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085`
+`--bootstrap|-b [host-list]` requires a comma seperated list of [address:ip] pairs of bootstrap nodes used connect multiple nodes to a network. If no bootstrap argument is provided, a new las2peer network is started. This argument can occur multiple times. Example: `--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085`. *Attention: `127.0.0.1` or `localhost` does not work here! You need to use your actual IP.*
 
 `--log-directory|-l [directory]` lets you choose the directory for log files (default: `log/`)
 
