@@ -69,6 +69,12 @@ build target.
 </target>
 ```
 
+If you prefer running las2peer from the console, you can start it without modifying the buildscript starting the Node using the following commend:
+
+```
+java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5432 -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher -p 9011 
+```
+
 #### Note on Class Loading
 
 las2peer has its own class loader implementation to provide dynamic deployment of services and service isolation. When debugging a project (for example using Eclipse), las2peer's class loader is not used; the default class loader is used instead. This may lead to unexpected behavior when using 3rd party libraries of different versions in multiple services. Also, the jUnit tests of las2peer core will not pass in Eclipse, you have to run `ant junit` instead. For more information read about [[Class Loading|Class-Loading-for-Service-Devs]].
