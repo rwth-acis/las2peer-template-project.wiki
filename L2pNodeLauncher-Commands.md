@@ -29,12 +29,11 @@ These arguments are all optional (except `--port` or `-p`) but have to be the fi
 `interactive` Leaves the L2pNodeLauncher in the interactive shell state after executing all given interactive commands.
 
 ##### Interactive commands
-These commands can be either executed when starting the node (in the start script) or after the node has been started by hand:
+*These commands can be either executed when starting the node (in the start script) or after the node has been started by hand:*
 
 	uploadStartupDirectory(['path/to/startup/directory'])
 
-uploads the contents of the startup directory (default: 'etc/startup') to the network storage of a LAS2peer network
-(note, that for agents you have to provide the passphrases in the file 'passphrases.txt' stored in the same directory)
+uploads the contents of the startup directory (default: 'etc/startup') to the network storage of a LAS2peer network (note, that for agents you have to provide the passphrases in the file 'passphrases.txt' stored in the same directory)
 
 	registerUserAgent('anonymous','anonymous')
 
@@ -93,3 +92,7 @@ returns some node information specified in the 'nodeInfo.xml' (located in the 'e
 	getInfoOfKnownNodes
 
 returns the node information about all known nodes
+
+	getNetworkServices
+
+returns a list of all known services in the network
