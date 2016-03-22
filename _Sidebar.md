@@ -11,7 +11,7 @@
 * [[Logging|Logging]]
 * [[Swagger|How-to-Swagger]]
 * [[Agents|Agents]]
-* [[Class Loading|Class-Loading-for-Service-Devs]]
+* [[Class Loading and Dependencies|Class-Loading-for-Service-Devs]]
 
 ## Development and Tools
 * [[Debugging|Debug-A-LAS2peer-Project]]
