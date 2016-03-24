@@ -2,7 +2,7 @@ Please note that las2peer v0.5 is not released yet, so this guide may be incompl
 
 ## Service API changes
 
-Some methods have been added and some methods have been deprecated. These changes may not break your service, but it is good practise to use the new higher level features for permissions checking as described [[here]|https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Permissions-Tutorial]] and [[here|How-to-persist-data-inside-the-LAS2peer-network]].
+Some methods have been added and some methods have been deprecated. These changes may not break your service, but it is good practise to use the new higher level features for permissions checking as described [[here|https://github.com/rwth-acis/LAS2peer-Template-Project/wiki/Permissions-Tutorial]] and [[here|How-to-persist-data-inside-the-LAS2peer-network]].
 
 ## Logging
 
@@ -23,4 +23,3 @@ Some methods have been added and some methods have been deprecated. These change
 ## Misc
 
 * **BREAKING CHANGE** UserAgents passed to Node.storeAgent must be unlocked now! Before storing an agent, it has to be unlocked using Agent.unlockPrivateKey(..). This is not the case in many service's jUnit test (as the Template Service).  
- 
