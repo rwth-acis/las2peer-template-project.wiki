@@ -16,17 +16,19 @@ Stores a user agent with the pass phrase 'Pass' in a variable 'usr':
 
     usr = i5.las2peer.security.UserAgent.createUserAgent('Pass')
 
-The following two commands are _optional_. The second command gives the user agent a login name.
-Users are not required to have a login name and hence this step is optional.
+The following two commands are _optional_. The second command gives the user agent a login name, the third one sets an email address.
+Users are not required to have a login name or email and hence this step is optional.
 Before changing an agents name, its private key needs to be unlocked.
+After that, the user
 
     usr.unlockPrivateKey('Pass')
     usr.setLoginName('OptionalUserName')
+    usr.setEmail('user@example.com')
 
 The following command registers the user agent at the node. Here the `unlockPrivateKey` method gets executed internally, if it was not yet called.
 
 	registerUserAgent(usr,'Pass')
-	  
+
 
 #### Adding user agents in a service method
 In order to create a user agent in your service, you need to call the same methods that were invoked on the command line.
@@ -34,6 +36,7 @@ In order to create a user agent in your service, you need to call the same metho
     UserAgent userAgent = UserAgent.createUserAgent("Pass");
     userAgent.unlockPrivateKey("Pass");
     userAgent.setLoginName("Name");
+    userAgent.setEmail(user@example.com");
 
 After the user agent is successfully created, one needs to add it to the currently running node.  
 
@@ -42,10 +45,16 @@ After the user agent is successfully created, one needs to add it to the current
 Finally, the function `storeAgent(Agent)` is called to upload the user agent to the LAS2peer network.
 Note, that this function does not register the user agent to this node.  
 
-    node.storeAgent(userAgent);
+    try {
+      node.storeAgent(usr); // or node.updateAgent(usr) if an already stored agent should be updated
+    }
+    catch(DuplicateEmailException | DuplicateLoginNameException e) {
+      // thrown on duplicate
+      // in this case, the agent has been stored, but login name and email were not set
+      // simply change login name and email and call updateAgent(usr)
+    }
 
 In order to register the user agent at the current node, a call to the function `registerReceiver(MessageReciever)` has to take place.  
 Calling this function registers the user agent at this node.  
 
     node.registerReceiver(userAgent);
-    
