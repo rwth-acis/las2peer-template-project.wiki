@@ -5,13 +5,15 @@
 * [[Starting A las2peer Network|Starting-A-LAS2peer-Network]]  
 
 ## Service API
-* [[Distributed Storage|How-to-persist-data-inside-the-LAS2peer-network]]
-* [[Permissions|Permissions-Tutorial]]
+* [[Distributed Storage|Distributed-Storage]]
+* [[Permissions|Permissions]]
 * [[Remote Method Invocation|Remote-Method-Invocation]]
 * [[Logging|Logging]]
-* [[Swagger|How-to-Swagger]]
 * [[Agents|Agents]]
-* [[Class Loading and Dependencies|Class-Loading-for-Service-Devs]]
+* [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]]
+### REST &amp; Web Integration
+* [[Swagger|How-to-Swagger]]
+* [[REST Mapping|WebConnector_REST-Mapping]]
 
 ## Development and Tools
 * [[Debugging|Debug-A-LAS2peer-Project]]
@@ -19,21 +21,22 @@
 * [[Using a different build system|Using-A-Different-Build-System]]
 * [[Licensing a Service|How-to-license-your-las2peer-service-project]]
 
-## Node administration
+## Node Administration
 * [[Launcher Tool|L2pNodeLauncher]]  
 * [[Agent Generator Scripts|Using-The-Agent-Generator-Scripts]]
 * [[Service Deployment|Publish-your-Service]]
 * [[Connect To External Network|Connect-To-External-Network]]
-* [[Pastry node settings|How-to-edit-Pastry-node-setings]]
+* [[Pastry node settings|Pastry-Node-Settings]]
 * [[Troubleshooting Connection Problems|Troubleshooting-Connection-Problems]]
 * [[Run las2peer on VMs|Run-las2peer-on-VMs]]
+### WebConnector
+* [[Request Authentication|WebConnector_Request-Authentication]]
+* [[Enable SSL|WebConnector_Enable-SSL]]
+
 
 ## Migration guides
 * [[0.4 to 0.5|L2p-Service-Migration-v0.4-to-v0.5]]
 * [[0.3 to 0.4|L2p-Service-Migration-v0.3-to-v0.4]]
 
-## WebConnector and RESTMapper (external)
-* [Create RESTful service](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/Create-RESTful-Service)
-* [Authentication](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/Request-Authentication)
-* [SSL](https://github.com/rwth-acis/LAS2peer-WebConnector/wiki/Enable-SSL)
+## RESTMapper (external)
 * [All about REST mapping](https://github.com/rwth-acis/LAS2peer-RESTMapper/wiki)
