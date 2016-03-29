@@ -6,7 +6,7 @@ This is the central place for all las2peer related information, like tutorials a
 
 Currently, the following tutorials are available:  
 
-* [[The 'First Service' tutorial teaches basic LAS2peer (RESTful) service development step by step|Step-By-Step_First-Service]]  
+* [[The 'First Service' tutorial teaches basic LAS2peer (RESTful) service development step by step|Step-By-Step:-First-Service]]  
 
 * [[Read about how to start a las2peer network|Starting-A-LAS2peer-Network]]  
 
@@ -22,9 +22,9 @@ Currently, the following tutorials are available:
 
 * [[How to license your las2peer service project|How-to-license-your-las2peer-service-project]]
 
-* [[How to serve Swagger resource listings and API declarations along with your las2peer service|How-to-swagger]] 
+* [[How to serve Swagger resource listings and API declarations along with your las2peer service|How-to-swagger]]
 
-* [[How to use las2peer's logging facilities |Logging]] 
+* [[How to use las2peer's logging facilities |Logging]]
 
 External Tutorials:
 
