@@ -1,7 +1,7 @@
 [[Home|home]]  
 
 ## Getting started
-* [[First Service|Step-By-Step_First-Service]]  
+* [[First Service|Step-By-Step:-First-Service]]  
 * [[Starting A las2peer Network|Starting-A-LAS2peer-Network]]  
 
 
@@ -15,7 +15,7 @@
 
 ### REST &amp; Web Integration
 * [[Swagger|How-to-Swagger]]
-* [[REST Mapping|WebConnector_REST-Mapping]]
+* [[REST Mapping|WebConnector:-REST-Mapping]]
 
 
 ## Development and Tools
@@ -35,8 +35,8 @@
 * [[Run las2peer on VMs|Run-las2peer-on-VMs]]
 
 ### WebConnector
-* [[Request Authentication|WebConnector_Request-Authentication]]
-* [[Enable SSL|WebConnector_Enable-SSL]]
+* [[Request Authentication|WebConnector:-Request-Authentication]]
+* [[Enable SSL|WebConnector:-Enable-SSL]]
 
 
 ## Migration guides
