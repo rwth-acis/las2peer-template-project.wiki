@@ -2,7 +2,7 @@ Please note that las2peer v0.5 is not released yet, so this guide may be incompl
 
 ## Service API changes
 
-Some methods have been added and some methods have been deprecated. These changes may not break your service, but it is good practise to use the new higher level features for permissions checking as described [[here|Permissions-Tutorial]] and [[here|How-to-persist-data-inside-the-LAS2peer-network]].
+Some methods have been added and some methods have been deprecated. These changes may not break your service, but it is good practise to use the new higher level features for permissions checking as described [[here|Permissions]] and [[here|Distributed-Storage]].
 
 ## Logging
 
