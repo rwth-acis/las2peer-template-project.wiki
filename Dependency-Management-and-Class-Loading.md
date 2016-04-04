@@ -9,6 +9,8 @@ To make service bundles 100% compatible with the core, classes are first loaded 
 
 Service classes are always overridden by the Platform. As consequence, make sure that no service class is contained in the platform's classpath as this will bypass las2peer's class loading mechanism.
 
+_Please note that service bundles are completely isolated from each other. A service cannot access another service bundle's class. In particular static classes cannot be shared between bundles, because each bundle loads each class using the bundle's class loader._
+
 
 ## Maintaining the file system repository
 
