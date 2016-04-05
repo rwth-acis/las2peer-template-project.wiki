@@ -1,6 +1,6 @@
 The WebConnector uses the REST Mapper to map service method to a REST api. As a service developer you have basically two ways of specifying a mapping for REST requests:
 
-1. Use [[Annotations|Annotations]]
+1. Use [[Annotations|REST-Mapper:-Service-API]]
 2. Create a [[XML|REST-Mapper:-XML]] file manually
 
 The former is usually recommended, since it allows you to design the services in a RESTful way right ahead.

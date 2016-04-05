@@ -15,10 +15,11 @@
 
 ### REST &amp; Web Integration
 * [[REST Mapping|WebConnector:-REST-Mapping]]
-* [[REST Mapper API and Annotations|REST-Mapper:-Service-API]]
+  * [[REST Mapper API and Annotations|REST-Mapper:-Service-API]]
+  * [[XML|REST-Mapper:-XML]]
+  * [[Debugging|REST-Mapper:-Debugging]]
 * [[Swagger|How-to-Swagger]]
-* [[XML|REST-Mapper:-XML]]
-* [[Debugging|REST-Mapper:-Debugging]]
+
 
 
 ## Development and Tools
