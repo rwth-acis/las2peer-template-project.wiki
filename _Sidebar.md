@@ -14,8 +14,11 @@
 * [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]]
 
 ### REST &amp; Web Integration
-* [[Swagger|How-to-Swagger]]
 * [[REST Mapping|WebConnector:-REST-Mapping]]
+* [[REST Mapper API and Annotations|REST-Mapper:-Service-API]]
+* [[Swagger|How-to-Swagger]]
+* [[XML|REST-Mapper:-XML]]
+* [[Debugging|REST-Mapper:-Debugging]]
 
 
 ## Development and Tools
@@ -42,7 +45,3 @@
 ## Migration guides
 * [[0.4 to 0.5|L2p-Service-Migration-v0.4-to-v0.5]]
 * [[0.3 to 0.4|L2p-Service-Migration-v0.3-to-v0.4]]
-
-
-## RESTMapper (external)
-* [All about REST mapping](https://github.com/rwth-acis/LAS2peer-RESTMapper/wiki)

@@ -1,11 +1,11 @@
 *This tutorial shortly explains how to use the Eclipse debug functionalities
-to debug your LAS2peer services. We use the Ant build scripts that are provided
-with the LAS2peer-Sample-Service project to debug into the unit tests. If you want
+to debug your las2peer services. We use the Ant build scripts that are provided
+with the LAS2peer-Template-Service project to debug into the unit tests. If you want
 to execute your service on a running node directly, or use a modified build file,
 the steps to be taken should be still similar, just adjust the target in the first
 step accordingly. An example for that is given in the last section of this tutorial.*
 
-Debugging a LAS2peer application is simple! In just three steps, you can
+Debugging a las2peer application is simple! In just three steps, you can
 debug your services like any other Java application developed with Eclipse.
 
 
@@ -46,9 +46,9 @@ just use the existing one for that.
 
 #### How to debug a running LAS2peer Node
 
-The following ant target can be included in your build script to enable debugging a running LAS2peer node.
+The following ant target can be included in your build script to enable debugging a running las2peer node.
 Additionally, please check "Allow termination of remote VM" in the dialog of the debug configuration
-creation (see last step). Since LAS2peer uses its own command line, it is not possible to interact via the
+creation (see last step). Since las2peer uses its own command line, it is not possible to interact via the
 Eclipse console with the L2PNodeLauncher, so you will have to add every command that should be executed to the
 build target.
 
@@ -72,9 +72,9 @@ build target.
 If you prefer running las2peer from the console, you can start it without modifying the buildscript starting the Node using the following commend:
 
 ```
-java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5432 -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher -p 9011 
+java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5432 -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher -p 9011
 ```
 
 #### Note on Class Loading
 
-las2peer has its own class loader implementation to provide dynamic deployment of services and service isolation. When debugging a project (for example using Eclipse), las2peer's class loader is not used; the default class loader is used instead. This may lead to unexpected behavior when using 3rd party libraries of different versions in multiple services. Also, the jUnit tests of las2peer core will not pass in Eclipse, you have to run `ant junit` instead. For more information read about [[Class Loading|Class-Loading-for-Service-Devs]].
+las2peer has its own class loader implementation to provide dynamic deployment of services and service isolation. When debugging a project (for example using Eclipse), las2peer's class loader is not used; the default class loader is used instead. This may lead to unexpected behavior when using 3rd party libraries of different versions in multiple services. Also, the jUnit tests of las2peer core will not pass in Eclipse, you have to run `ant junit` instead. For more information read about [[Class Loading|Dependency-Management-and-Class-Loading]].
