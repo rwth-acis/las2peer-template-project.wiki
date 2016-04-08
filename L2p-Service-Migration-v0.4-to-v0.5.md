@@ -1,5 +1,3 @@
-Please note that las2peer v0.5 is not released yet, so this guide may be incomplete. Please also check [fixed issues in JIRA](http://layers.dbis.rwth-aachen.de/jira/issues/?jql=project%20%3D%20LAS%20AND%20resolution%20%3D%20Fixed%20AND%20fixVersion%20in%20%28EMPTY%2C%20unreleasedVersions%28%29%29%20AND%20status%20%3D%20Resolved) (and add information here).
-
 ## Service API changes
 
 Some methods have been added and some methods have been deprecated. These changes may not break your service, but it is good practise to use the new higher level features for permissions checking as described [[here|Permissions]] and [[here|Distributed-Storage]].
