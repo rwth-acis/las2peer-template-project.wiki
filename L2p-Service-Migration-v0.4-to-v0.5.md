@@ -16,10 +16,14 @@ Some methods have been added and some methods have been deprecated. These change
 
 * **BREAKING CHANGE** las2peer now can run multiple versions of the same service at the same time. That means that you need to specify the exact service version in your start scripts since ServiceAgents are now mapped to a specific service version. E.g. you need to start a service using `startService('package.serviceClass@1.2.1-123')`. See [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]] for details.
 
-* It is recommended that you put your service jar and all service dependencies that do not belong to the las2peer platform in the "services" folder of the node. A complete tutorial about services and versioning is available here: [[Class Loading for Service Devs|Class-Loading-for-Service-Devs]]
+* It is recommended that you put your service jar and all service dependencies that do not belong to the las2peer platform in the "services" folder of the node. A complete tutorial about services and versioning is available here: [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]]
 
 * For more information read also [[Publish your Service|Publish-your-Service]]
 
 ## Misc
 
 * **BREAKING CHANGE** UserAgents passed to Node.storeAgent must be unlocked now! Before storing an agent, it has to be unlocked using Agent.unlockPrivateKey(..). This is not the case in many service's jUnit test (as the Template Service).  
+
+## Build Script
+
+* **RECOMMENDED** The Template Project now features a new build script seperating platform and service dependencies. For more information see [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]].
