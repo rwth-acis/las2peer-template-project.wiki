@@ -15,7 +15,7 @@ For more tutorials, please refer to the sidebar!
 
 * The [Website](https://las2peer.org) hosts more information and examples
 * [Javadoc](https://rwth-acis.github.io/LAS2peer/javadoc/latest/) of the latest release
-  * releases: [v0.4](https://rwth-acis.github.io/LAS2peer/javadoc/v0.4/), [v0.3.1](https://rwth-acis.github.io/LAS2peer/javadoc/v0.3/)
+  * releases: [v0.5/v0.5.0](https://rwth-acis.github.io/LAS2peer/javadoc/v0.5/), [v0.4](https://rwth-acis.github.io/LAS2peer/javadoc/v0.4/), [v0.3/v0.3.1](https://rwth-acis.github.io/LAS2peer/javadoc/v0.3/)
 * [Releases and Changelog](https://github.com/rwth-acis/LAS2peer/releases) on GitHub
 * more useful links can be found on the [Getting Started](https://las2peer.org/getting-started/) page
 * Information for core developers is stored in the [Core Wiki](https://github.com/rwth-acis/LAS2peer/wiki).
