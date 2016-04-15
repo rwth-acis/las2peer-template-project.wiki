@@ -80,4 +80,4 @@ It is recommended to use these methods as they are simple to use and avoid wrong
 
 ##Storage
 
-There is another tutorial on how to set up permissions for the [[storage|How-to-persist-data-inside-the-LAS2peer-network]].
+There is another tutorial on how to set up permissions for the [[storage|Distributed-Storage]].
