@@ -1,7 +1,7 @@
 Feel free to share your questions which came up using las2peer and help others with your solution.
 
-* [Why does Ant get-deps not download the required dependencies?](#Why-does-Ant-get-deps-not-download-the-required-dependencies?)
-* [I started my service, why does the Webconnector not find my service methods?](#I-started-my-service,-why-does the-Webconnector-not-find-my-service-methods?)
+* [Why does Ant get-deps not download the required dependencies?](#why-does-ant-get-deps-not-download-the-required-dependencies)
+* [I started my service, why does the Webconnector not find my service methods?](#i-started-my-service-why-does-the-webconnector-not-find-my-service-methods)
 
 ## Why does Ant get-deps not download the required dependencies? 
 First of all check if you have the latest buildscript. Maybe the bundle argument is missing.
