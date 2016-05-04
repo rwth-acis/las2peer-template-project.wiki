@@ -11,6 +11,8 @@ Read these tutorials first:
 
 For more tutorials, please refer to the sidebar!
 
+**Before reporting any bugs, please have a look on the [[FAQ|FAQ]] page!**
+
 ### Links
 
 * The [Website](https://las2peer.org) hosts more information and examples
