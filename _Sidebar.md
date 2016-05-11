@@ -3,6 +3,7 @@
 ## Getting started
 * [[First Service|Step-By-Step:-First-Service]]  
 * [[Starting A las2peer Network|Starting-A-LAS2peer-Network]]  
+* [[Command Line|Command-Line-Tutorial]]  
 * [[FAQ|FAQ]]  
 
 
