@@ -9,7 +9,7 @@ Read these tutorials first:
 * [[The 'First Service' tutorial teaches basic LAS2peer (RESTful) service development step by step|Step-By-Step:-First-Service]]  
 * [[Read about how to start a las2peer network|Starting-A-LAS2peer-Network]]  
 * [[If you have any issues with the command line, read this tutorial|Command-Line-Tutorial]]
-* [[Commen questions and mistakes are covered in the FAQ|FAQ]]
+* [[Common questions and mistakes are covered in the FAQ|FAQ]]
 
 For more information, please refer to the sidebar!
 
