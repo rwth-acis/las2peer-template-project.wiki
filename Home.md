@@ -18,6 +18,8 @@ For more information, please refer to the sidebar!
 
 ### Links
 
+* [las2peer Examples](https://github.com/rwth-acis/las2peer-Examples) shows how to use the main features of las2peer
+* [las2peer Template](https://github.com/rwth-acis/las2peer-Template-Project) is a minimal template for your service
 * The [Website](https://las2peer.org) hosts more information and examples
 * [Javadoc](https://rwth-acis.github.io/LAS2peer/javadoc/latest/) of the latest release
   * releases: [v0.5/v0.5.0](https://rwth-acis.github.io/LAS2peer/javadoc/v0.5/), [v0.4](https://rwth-acis.github.io/LAS2peer/javadoc/v0.4/), [v0.3/v0.3.1](https://rwth-acis.github.io/LAS2peer/javadoc/v0.3/)
