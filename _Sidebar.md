@@ -39,6 +39,7 @@
 * [[Pastry node settings|Pastry-Node-Settings]]
 * [[Troubleshooting Connection Problems|Troubleshooting-Connection-Problems]]
 * [[Run las2peer on VMs|Run-las2peer-on-VMs]]
+* [[Sandbox|How-to-secure-a-deployment-with-las2peer-sandbox]]
 
 ### WebConnector
 * [[Request Authentication|WebConnector:-Request-Authentication]]
