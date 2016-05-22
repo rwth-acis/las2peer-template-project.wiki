@@ -6,17 +6,15 @@ First of all the sandbox will block file access to system files and user data on
 
 If your project doesn’t have a policy file, las2peer will automatically create a copy from the policy file shipped within las2peers jar on the first start.
 
-Furthermore the sandbox can limit network access. This gives the node maintainer the possibility to restrict whether a port is used for las2peer or not. Especially a malicious service can’t block other system services like HTTP or IMAP, by opening those ports without permission.
+Furthermore the sandbox can limit network access. This gives the node maintainer the option to restrict whether a port is used for las2peer or not. Especially a malicious service can’t block other system services like HTTP or IMAP, by opening those ports without permission.
 
 Last but not least the security manager performs some checks to protect itself. First of with restriction to overwrite the security manager during runtime. Additionally file access to the policy file during runtime is blocked too. And finally changing the classpath e.g. adding further directories is not allowed during runtime.
 
-For integration all functions are covered by a Junit test and checked with each test run.
-
 ## Enable sandboxing
 
-We decided to disable the sandbox by default. Nevertheless we strongly recommend to use the sandbox for permanent deployments. Please adapt the policy file to your system and make use of the Junit sandbox test in src/test/java/i5/las2peer/security/SandboxTest.java If you experience issues with the sandbox, please search the log and output for blocked permissions.
+To simplify developement, we decided to disable the sandbox by default. Nevertheless we strongly recommend to activate the sandbox for permanent deployments. To enable the sandbox please adapt the policy file (see below) and use the Junit test in src/test/java/i5/las2peer/security/SandboxTest.java to check it. If you experience issues while using the sandbox, please take a look at the log file and console output for blocked permissions.
 
-On top in the policy file comment out the following lines to enable the sandbox:
+To enable the sandbox comment out the following lines on top in the **etc/las2peer.policy** file:
 
 `grant {`  
 `permission java.security.AllPermission;`  
