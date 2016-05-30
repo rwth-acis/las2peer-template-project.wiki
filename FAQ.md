@@ -22,6 +22,10 @@ If it is still not working check your swagger annotations and your getRESTMappin
 
 That's an Eclipse bug. Simply run `ant clean` / `ant clean_deps`, refresh your project in Eclipse (F5), run `ant get_deps` and refresh again.
 
+## Ivy fetches old versions of dependencies
+
+You need to clear your ivy cache. On Linux, run `rm -r ~/.ivy2/cache`.
+
 ## Common mistakes
 
 ### Java 8
