@@ -3,6 +3,7 @@ Feel free to share your questions which came up using las2peer and help others w
 * [Why does Ant get-deps not download the required dependencies?](#why-does-ant-get-deps-not-download-the-required-dependencies)
 * [I started my service, why does the Webconnector not find my service methods?](#i-started-my-service-why-does-the-webconnector-not-find-my-service-methods)
 * [Eclipse says that some classes are missing, but I fetched dependencies.](#eclipse-says-that-some-classes-are-missing-but-i-fetched-dependencies)
+* [Ivy fetches old versions of dependencies](#ivy-fetches-old-versions-of-dependencies)
 * [Common mistakes](#common-mistakes)
 
 
