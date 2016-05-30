@@ -13,7 +13,7 @@ Read these tutorials first:
 
 For more information, please refer to the sidebar!
 
-**!!! Before reporting any bugs, read these tutorials. In most cases, you will find the solution there. !!!**
+**Before reporting any bugs, read these tutorials. In most cases, you will find the solution there. When reporting a bug, always append the console output and the steps to reproduce the error.**
 
 
 ### Links
