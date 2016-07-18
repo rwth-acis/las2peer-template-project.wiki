@@ -47,3 +47,10 @@ The policy files can be downloaded via Oracle: [JCE for Java 8](http://www.oracl
 Windows: Please put the files to 'jre-1.8.x_x/lib/security/' and 'jdk-1.8.x_x/jre/lib/security/' of your java runtime installation (replacing the existing files).
 
 If you run OpenJDK under Linux, strong encryption should be enabled by default.
+
+
+## Git
+
+### Why does everyone hate me?
+
+Perhaps you did a ``git push --force``. This is never a good idea since it messes up the git tree. The neccessarity of using this command means that you altered (and not extended) the git tree, resulting in lost commits and/or unmergeable branches.
