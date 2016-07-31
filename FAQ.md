@@ -27,6 +27,10 @@ That's an Eclipse bug. Simply run `ant clean` / `ant clean_deps`, refresh your p
 
 You need to clear your ivy cache. On Linux, run `rm -r ~/.ivy2/cache`.
 
+## Data is lost after node restart
+
+Make sure that you start the node setting the ``--node-id-seed`` parameter. Also, always specify a passphrase when starting a service.
+
 ## Common mistakes
 
 ### Java 8
