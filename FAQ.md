@@ -4,6 +4,7 @@ Feel free to share your questions which came up using las2peer and help others w
 * [I started my service, why does the Webconnector not find my service methods?](#i-started-my-service-why-does-the-webconnector-not-find-my-service-methods)
 * [Eclipse says that some classes are missing, but I fetched dependencies.](#eclipse-says-that-some-classes-are-missing-but-i-fetched-dependencies)
 * [Ivy fetches old versions of dependencies](#ivy-fetches-old-versions-of-dependencies)
+* [Data is lost after node restart](#data-is-lost-after-node-restart)
 * [Common mistakes](#common-mistakes)
 
 
