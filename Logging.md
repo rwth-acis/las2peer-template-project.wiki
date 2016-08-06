@@ -1,4 +1,4 @@
-LAS2peer provides a global static logging class **i5.las2peer.logging.L2pLogger**. This logger extends the java.util.logging.Logger class and can be configured through it's interface. The actual static object is kept private to preserve inconsistent or unintended modifications. The L2pLogger class does not provide a constructor, but a factory method. It's recommended to instantiate a L2pLogger for each of your class by inserting the following code at the beginning of your class.
+las2peer provides a global static logging class **i5.las2peer.logging.L2pLogger**. This logger extends the java.util.logging.Logger class and can be configured through it's interface. The actual static object is kept private to preserve inconsistent or unintended modifications. The L2pLogger class does not provide a constructor, but a factory method. It's recommended to instantiate a L2pLogger for each of your class by inserting the following code at the beginning of your class.
 ```java
     private final L2pLogger logger = L2pLogger.getInstance(YourClassName.class.getName());
 ```
@@ -6,10 +6,10 @@ LAS2peer provides a global static logging class **i5.las2peer.logging.L2pLogger*
 * By default the logger creates a log directory "./log/" and logs with log level FINEST to the default log file "**log/las2peer.log**".
 * As mentioned the logger supports the Java native Log Levels. Please see [Level](http://docs.oracle.com/javase/8/docs/api/java/util/logging/Level.html).
 * Log rotation is done. Currently it uses up to 10 files with max 1 MB each.
-* Furthermore all logging output with INFO or higher is written to console (stderr). This way stdout is clean for developer defined output and the logging output may be filtered by system or external programs. Last but not least this is in compliance with the LAS2peer shell interactive mode.
+* Furthermore all logging output with INFO or higher is written to console (stderr). This way stdout is clean for developer defined output and the logging output may be filtered by system or external programs. Last but not least this is in compliance with the las2peer shell interactive mode.
 
 ## Monitoring
-Special Events can be [logged](https://github.com/rwth-acis/LAS2peer-Monitoring-Data-Processing-Service) and later analysed with the [monitoring service](https://github.com/rwth-acis/LAS2peer-Monitoring-Data-Provision-Service). To publish a monitoring event please use the static **L2pLogger.logEvent(...)** methods. These special events are also written to the log file with log level FINER. This way they don't appear on the console with default levels. Since monitoring requires a LAS2peer context, it's only possible to log events from inside a L2pThread, which should be usually the case for a LAS2peer service.
+Special Events can be [logged](https://github.com/rwth-acis/mobsos-data-processing) and later analysed with the [monitoring service](https://github.com/rwth-acis/mobsos-success-modeling). To publish a monitoring event please use the static **L2pLogger.logEvent(...)** methods. These special events are also written to the log file with log level FINER. This way they don't appear on the console with default levels. Since monitoring requires a las2peer context, it's only possible to log events from inside a L2pThread, which should be usually the case for a las2peer service.
 You can use the following line as a template:
 ```java
 L2pLogger.logEvent(Event.SERVICE_CUSTOM_MESSAGE_X, getContext().getMainAgent(), "Provide here some information that can be evaluated");
