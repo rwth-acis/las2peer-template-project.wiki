@@ -5,6 +5,7 @@
 * [[Starting A las2peer Network|Starting-A-LAS2peer-Network]]  
 * [[Command Line|Command-Line-Tutorial]]  
 * [[FAQ|FAQ]]  
+* [[Bug Reporting|Bug-Reporting]]  
 
 
 ## Service API
