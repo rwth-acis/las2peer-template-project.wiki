@@ -18,9 +18,7 @@
 
 ### REST &amp; Web Integration
 * [[REST Mapping|WebConnector:-REST-Mapping]]
-  * [[REST Mapper API and Annotations|REST-Mapper:-Service-API]]
-  * [[XML|REST-Mapper:-XML]]
-  * [[Debugging|REST-Mapper:-Debugging]]
+* [[REST Mapper API and Annotations|REST-Mapper:-Service-API]]
 * [[Swagger|How-to-Swagger]]
 
 
@@ -48,5 +46,6 @@
 
 
 ## Migration guides
+* [[0.5 to 0.6|L2p-Service-Migration-v0.5-to-v0.6]]
 * [[0.4 to 0.5|L2p-Service-Migration-v0.4-to-v0.5]]
 * [[0.3 to 0.4|L2p-Service-Migration-v0.3-to-v0.4]]

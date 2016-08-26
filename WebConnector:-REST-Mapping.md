@@ -1,52 +1,14 @@
-The WebConnector uses the REST Mapper to map service method to a REST api. As a service developer you have basically two ways of specifying a mapping for REST requests:
+The WebConnector uses the REST Mapper to map service method to a REST API. As a service developer you have to do the following steps:
 
-1. Use [[Annotations|REST-Mapper:-Service-API]]
-2. Create a [[XML|REST-Mapper:-XML]] file manually
-
-The former is usually recommended, since it allows you to design the services in a RESTful way right ahead.
-But sometimes the code of a service is not accessible or cannot be changed, so it must be made into a RESTful service (or at least the needed parts of it).
-
-The Web Connector regularly checks on a shared service list, where las2peer services can register itself.
-It then looks for unknown services (from which no mapping data is already stored) and tries to invoke their **getRESTMapping** method, which is expected to return a [[XML|REST-Mapper:-XML]] containing all mapping information. If no such method exists, the service is not processed further.
+* Inherit from the ``RESTService`` class instead from the ``Service`` class
+* Annotate your service using [[annotations|REST-Mapper:-Service-API]]
 
 ## Annotations
-If you create the service by yourself using annotations, you can make the method look like this:
-```java
-public String getRESTMapping()
-{
-    String result="";
-    try
-    {
-        result= RESTMapper.getMethodsAsXML(this.getClass());
-    }
-    catch (Exception e)
-    {
-        e.printStackTrace();
-    }
-    return result;
-}
-```
 
-## XML
-If you want to make another service compatible, you can provide the mapping data by a compatibility service.
-This service does not return its own mapping, but instead some other service's mapping, whenever **getRESTMapping** is invoked.
+Services are identified by the first path segment. That means, services paths cannot share a common path prefix. Also, a ``@Path`` annotation at class level is now required.
 
-```java
-public String getRESTMapping()
-{
-    String result="";
-    try
-    {
-        result= RESTMapper.mergeXMLs(RESTMapper.readAllXMLFromDir("./XMLCompatibility2"));
-    }
-    catch (Exception e)
-    {
+## Versioned endpoints
 
-        e.printStackTrace();
-    }
-    return result;
-}
-```
+All service methods are available at paths beginning with ``/service/...``. In this case, any service version can be called (probably a newer one). You can also specify a version using ``/service/v{serviceIdentifier}/...``, where ``{serviceIdentifier}`` is replaced by a version as described [[here|Remote-Method-Invocation]].
 
-In this case the service loads all XML files inside a local directory and uploads them to the Web Connector.
-You can upload multiple XMLs at once, if needed. The Web Connector does not care, where the mappings come from.
+Also, the version determined using the same algorithm used for remote method invocations. That means that you should specify the version so that all service versions provide the same REST API. To make this manageable, we encourage every service to use semantic versioning.

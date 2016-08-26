@@ -19,31 +19,15 @@ The following class represents a small service.
 #### Starting a service by generating a new service agent
 
 One way to create a service agent is to call the method `startService(String serviceNameVersion)` on a running node.
-This method takes a class name of the service to start and generates a new agent with a random pass phrase.
-Calling the example service from above on a running LAS2peer node using the method `start(String serviceNameVersion)` looks like this:
+This method takes a class name and version of the service to start and generates a new agent with a random pass phrase:
 
     1 : Node -1 > startService('i5.las2peer.services.myService.MyService@1.0')
 
 Note that an exact match with the service jar's version is required.
 
-#### Starting a service using a service XML description file
+If no agent for this service is present locally, a new agent will be generated and stored to ``etc/startup/i5.las2peer.services.myService.MyService@1.0.xml`` by default, the passphrase will be added to ``etc/startup/passphrases.txt``. When starting the service in future, the agent is loaded from there.
 
-Using a XML description file is another way to start a service. The difference of starting a service using its XML description file is,
-that you only compute the encryption keys once and store them (encrypted) in a XML file.  Here, a pass phrase must also be set for the service.  
-
-Refer to [[Using the Agent Generator Scripts|Using-The-Agent-Generator-Scripts]] to understand how the agents are persisted.
-
-If the methods `uploadStartupDirectory` or `uploadStartupDirectory(String directory)` (see [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]])
-were already called and the XML description file was uploaded to the global storage of the LAS2peer network, a call to the method `startService (String serviceNameVersion, String agentPass)`
-on a running LAS2peer node starts the service.  For example a call to this method could look like this:
-
-    1 : Node -1 > startService('i5.las2peer.services.myService.MyService@1.0.3-123','ServicePassphrase')
-
-If the XML description file is not yet uploaded to the global storage of the LAS2Peer network, a call to the method
-`startServiceXml (String file, String passphrase)` has to take place on a running LAS2peer node. For example a call to this method could look like this:
-
-    1 : Node -1 > startServiceXml('C:\Documents\agent-myService.xml','ServicePassphrase')
-
+If you have an existing agent as XML file, you can put it into the startup folder, name it after the same scheme and add the pass phrase to the file. Your agent will be picked up when starting the service next time.
 
 #### Starting a service from within a service
 
