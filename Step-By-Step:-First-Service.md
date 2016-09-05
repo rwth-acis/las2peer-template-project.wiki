@@ -1,7 +1,7 @@
-In this tutorial, you get an introduction into LAS2peer development. After this tutorial,
+In this tutorial, you get an introduction into las2peer development. After this tutorial,
 you will know the basics about las2peer service development and testing. It does not include information
-on how to start a LAS2peer node via the L2pNodeLauncher tool to use it in a 'productive' environment.
-If you want to (only) learn about this, the [[tutorial on starting a las2peer network|Starting-A-LAS2peer-Network]]
+on how to start a las2peer node via the L2pNodeLauncher tool to use it in a 'productive' environment.
+If you want to (only) learn about this, the [[tutorial on starting a las2peer network|Starting-A-las2peer-Network]]
 is suggested. Otherwise, we recommend this tutorial as your starting point into las2peer service development.  
 
 *Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
@@ -13,13 +13,13 @@ might slightly differ from your experience, but you still should be able to foll
 #### 1. Project Checkout and Import
 
 So let's begin. First, we have to checkout the template project from GitHub.
-On the [project's main GitHub page](https://github.com/rwth-acis/LAS2peer-Template-Project),
+On the [project's main GitHub page](https://github.com/rwth-acis/las2peer-Template-Project),
 on the right side you can find a "Download ZIP" button. Click this and extract the content to your chosen workspace.
 (You can delete the '-master' extension from the folder name):  
 ![project main folder](assets/img/step-by-step_first-service/project-folder.png "project main folder")  
 
 Now, open Eclipse and goto 'File->Import' and select 'General/Existing Projects into Workspace'.
-A window opens and you should select your workspace as the root directory. You then check the 'LAS2peer-Template-Project' and click on finish:  
+A window opens and you should select your workspace as the root directory. You then check the 'las2peer-Template-Project' and click on finish:  
 ![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
 
 
@@ -52,14 +52,6 @@ Next, please change the name of the service's configuration file in the `./etc` 
 The following screenshot shows the renaming, left is the imported project and right the project with the names adjusted to the values above:  
 ![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")  
 
-Your last step for adjusting the service name will be to open the 'ServiceTest.java' and change the line:
-
-	private static final String testTemplateService = TemplateService.class.getCanonicalName();
-
-with this one:
-
-        private static final String testTemplateService = MyNewServiceMainClass.class.getCanonicalName();
-
 The start script `bin/start_network.[sh|bat]` will be generated automatically according to the information given in the 'service.properties' file.
 
 #### 3. Fetching Dependencies
@@ -87,19 +79,22 @@ how RESTful architectures look like before you start with it, since it focuses m
 Let's take a look at our main service class ('MyNewServiceMainClass.java' in our example). It starts with the package declaration and
 then there are some imports. Nothing fancy here, just plain old Java stuff. So next comes the class definition.  
 
-You might notice two annotations, '@Path' and '@Version'. While the latter should be clear by itself (hint: If you changed the version
-in your 'service.properties' file, guess what you should do here;-)), the first one might be not so intuitive. With this argument,
+You might notice some annotations, such as '@Path', which might be not intuitive. With this argument,
 we explain the 'Web-Connector' (or more specific, the 'RESTMapper', but this is not important at the moment) on which path our service
-can be reached via the HTTP / HTTPS protocol. A LAS2peer 'Connector' realizes the communication from a las2peer node to the outside.
+can be reached via the HTTP / HTTPS protocol. A las2peer 'Connector' realizes the communication from a las2peer node to the outside.
 So the Web-Connector is the Connector implementation used for RESTful access via HTTP/HTTPS. In our example we use the path 'example'.  
+
+REST services should extend the ``RESTService`` class to be invocable from the WebConnector. There also exist other services extending the ``Service`` class, which do not provide a RESTful interface.
 
 Let's take a look at the classes' content. It contains seven methods.
 The first method is called 'validateLogin()'. Notice the '@GET' annotation and again the '@Path'. This means, that the method can be reached via HTTP 'GET' under the path 'example/validate' (main class path and then the path of the individual method).  
 
 So what does it do? It creates a String and returns it. Ok, that's clear. The new part is here:  
-	```((UserAgent) getActiveAgent()).getLoginName()```  
+
+``((UserAgent) getActiveAgent()).getLoginName()``  
+
 While it might be somehow clear what the result of this might be, let's shortly try to understand what exactly is happening.
-In LAS2peer, every acting entity is an agent. So a user that calls a services' method is also an agent. So we tell the service to get the
+In las2peer, every acting entity is an agent. So a user that calls a services' method is also an agent. So we tell the service to get the
 'active' (=calling) agent, then we cast it to a 'UserAgent' (since, as previously said, *all* acting entities are agents, so the caller
 could also have been for example a 'ServiceAgent', which has no login name) to be able to get his login name.  
 
@@ -138,7 +133,7 @@ private String jdbcDriverClassName, jdbcUrl, jdbcSchema, jdbcLogin, jdbcPass;
 
  Now that we understood how our service looks like, let us take a look at the 'ServiceTest.java' which uses JUnit to test our service.  
 
- Usually, LAS2peer a test cases tries to simulate a service call. This means that you need the following components setup before running your test:
+ Usually, las2peer a test cases tries to simulate a service call. This means that you need the following components setup before running your test:
 
  * a las2peer node
  * your service running at this node
@@ -160,11 +155,11 @@ These are the global variables declared at the beginning of our test class:
 The first two define the address and port on which the Web-Connector is started. Node and connector are self explaining and the
 log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling
 the methods and is unlocked by a pass-phrase. In this case, we use the agent 'adam' from the so called 'MockAgentFactory' that ships with
-LAS2peer for exactly those testing cases. The test service class is your service and the main path is the service path we defined at the
+las2peer for exactly those testing cases. The test service class is your service and the main path is the service path we defined at the
 beginning of our main service class.  
 
 Next, we got the startServer and shutdownServer methods. Since those are annotated with '@BeforeClass' / '@AfterClass', they are executed
-once before the first test and after the last one. Their implementation is a pretty straight forward LAS2peer node setup / shutdown and
+once before the first test and after the last one. Their implementation is a pretty straight forward las2peer node setup / shutdown and
 will not be discussed in detail here.  
 
 Now we focus on the actual tests. The class contains two tests for the two example methods of our service. We will explain the first one
@@ -196,4 +191,4 @@ ant all
 
 #### 6. Next Steps
 
-This concludes the first steps tutorial. You now should have a very basic idea about LAS2peer service development. Although we have not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service code and test it accordingly. The next tutorial on [[starting a las2peer network|Starting-A-LAS2peer-Network]] focuses more on how the structure of a LAS2peer node looks like and gives information on how a LAS2peer instance is set up (what to put in which folder and such things). If you intend to share any of the services you created with the Open Source community, then be sure to properly license your code, following our [[guidelines|How-to-license-your-las2peer-service-project]]. You might also want to consider having your service host its own developer documentation with Swagger, following our [[guidelines|How-to-swagger]].
+This concludes the first steps tutorial. You now should have a very basic idea about las2peer service development. Although we have not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service code and test it accordingly. The next tutorial on [[starting a las2peer network|Starting-A-las2peer-Network]] focuses more on how the structure of a las2peer node looks like and gives information on how a las2peer instance is set up (what to put in which folder and such things). If you intend to share any of the services you created with the Open Source community, then be sure to properly license your code, following our [[guidelines|How-to-license-your-las2peer-service-project]]. You might also want to consider having your service host its own developer documentation with Swagger, following our [[guidelines|How-to-swagger]].
