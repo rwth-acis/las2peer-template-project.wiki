@@ -2,6 +2,10 @@ At some time you may want to run las2peer on a virtual machine. There are some i
 
 I used QEMU on Ubuntu to set up a las2peer VM, but some points can easily be transferred to other set ups. Feel free to add more tutorials for other VM solutions.
 
+## Virtual Box
+
+**Running las2peer in VirtualBox is not recommended as it can not provide enough random numbers (see below for details) for key generation (unless you move your mouse and keyboard). You should expect that key generation will take minutes!**
+
 ## QEMU and Virtual Machine Manager
 
 ### Install the software on the host machine
