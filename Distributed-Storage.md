@@ -4,55 +4,55 @@ The p2p infrastructure of las2peer provides a distributed data storage architect
 
 Any Java object with the Serializable interface can be stored inside the network. Each object (called Envelope) is identified by an unique id. The developer is free to use any String as identifier. A good practice is to start with the service or application name and attach a finer grained application internal id.
 
-The content of envelopes is encrypted with it's owners (any Agent object) keys. In most cases the ServiceAgent should be used as owner.
+The content of envelopes is encrypted with it's readers (any Agent object) keys. In most cases the acting UserAgent or main agent should be used as only reader.
 
 ## Fetching data from the network
 
 To fetch an object from the network you have to fetch it's covering Envelope object first by calling:
 
-`Envelope env = getContext().getStoredObject(Class<?> YourSerializable.class, String identifier);`
-
-Next step is to open the Envelope object by calling:
-
-`env.open(Agent owner);`
+`Envelope env = getContext().fetchEnvelope(YourIdentifier);`
 
 Then you can extract your Serializable data object with:
 
-`YourSerializable data = env.getContent(YourSerializable.class);`
+`YourSerializable data = env.getContent(SomeReaderAgent);`
+
+or using the contexts main agent with:
+
+`YourSerializable data = env.getContent();`
 
 ## Persisting data inside the network
 
-To upload data you start with creating the capsulating Envelope object by calling:
+The following code shows how the usual storage procedure works. This code uses the contexts main agent as only reader and author (recommended). If you want to use some other agents than that, see below.
 
-`Envelope env = Envelope.createClassIdEnvelope(new YourSerializable(), String identifier, Agent owner);`
-
-The last parameter adds the Agent `owner` as reader. You can add more readers by calling:
-
-`env.addReader(Agent reader);`
-
-Second step is to open the Envelope:
-
-`env.open(Agent owner);`
-
-**Please note that the owner instance has to be unlocked!**
-
-Next step is to update or set it's content by calling:
-
-`env.updateContent(yourSerializableInstance);`
-
-Add a signature to the Envelope. This will grant exclusive writing access to the `owner`. If no signature is provided, all readers can overwrite the Envelope.
-
-`env.addSignature(Agent owner);`
-
-Then you close the Envelope with:
-
-`env.store();`
-
-`env.close();`
+	Envelope env = null;
+	try {
+		// first check if a previous version for the given identifier exists
+		env = getContext().fetchEnvelope(YourIdentifier);
+		// create a subsequent envelope with the new content
+		env = getContext().createEnvelope(env, YourNewContent);
+	} catch (ArtifactNotFoundException e) {
+		env = getContext().createEnvelope(YourIdentifier, YourNewContent);
+	}
+	// store the new version in the network
+	getContext().storeEnvelope(env);
 
 ## Group access
 
-If you want several Agents to share an Envelope object, you can use a GroupAgent as owner of an Envelope.
+### multiple readers
+
+If you want multiple agents to have read access on an envelope, you have to use one of the following methods:
+
+Either providing a list of agents:
+
+`env = getContext().createEnvelope(env, YourNewContent, YourAgentList);`
+
+or listing them as arguments:
+
+`env = getContext().createEnvelope(env, YourNewContent, YourFirstReader, YourSecondReader, ...);`
+
+### multiple authors
+
+If you want several Agents to write to an Envelope object, you can use a GroupAgent as author of an Envelope.
 
 First you create a GroupAgent with:
 
@@ -66,6 +66,6 @@ Store it in the node:
 
 `getContext().getLocalNode().storeAgent(group);`
 
-Then you can use this Agent as owner for fetching and storing like shown above.
+Then you can use this Agent as author for storing like shown above.
 
-**The GroupAgent has to be unlocked to open an Envelope!**
+**The GroupAgent has to be unlocked to read content from an Envelope!**
