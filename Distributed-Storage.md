@@ -1,14 +1,14 @@
-The p2p infrastructure of las2peer provides a distributed data storage architecture. To ensure data consistency when nodes add or leave the network, all data are reproduced and stored redundant on multiple nodes.
+The P2P infrastructure of las2peer provides a distributed data storage architecture. To ensure data consistency when nodes add or leave the network, all data are reproduced and stored redundantly on multiple nodes.
 
-**To keep data across node restarts, a node must not change it's id! This is guaranteed by setting the node id launch paramter `--node-id-seed` . Otherwise a node will generate a random node id per start. See [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]]**
+**To keep data across node restarts, a node must not change its id! This is guaranteed by setting the node id launch paramter `--node-id-seed` . Otherwise, a node will generate a random node id per start. See [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]]**
 
-Any Java object with the Serializable interface can be stored inside the network. Each object (called Envelope) is identified by an unique id. The developer is free to use any String as identifier. A good practice is to start with the service or application name and attach a finer grained application internal id.
+Any Java object with the Serializable interface can be stored inside the network. Each object (called _Envelope_) is identified by a unique id. The developer is free to use any String as identifier. A good practice is to start with the service or application name and attach a finer grained application internal id.
 
-The content of envelopes is encrypted with it's readers (any Agent object) keys. In most cases the acting UserAgent or main agent should be used as only reader.
+The content of envelopes is encrypted with its readers' (any Agent object) keys. In most cases the acting UserAgent or main agent should be used as only reader.
 
 ## Fetching data from the network
 
-To fetch an object from the network you have to fetch it's covering Envelope object first by calling:
+To fetch an object from the network you have to fetch its covering Envelope object first by calling:
 
 `Envelope env = getContext().fetchEnvelope(YourIdentifier);`
 
@@ -22,7 +22,7 @@ or using the contexts main agent with:
 
 ## Persisting data inside the network
 
-The following code shows how the usual storage procedure works. This code uses the contexts main agent as only reader and author (recommended). If you want to use some other agents than that, see below.
+The following code shows how the usual storage procedure works. This code uses the context's main agent as only reader and author (recommended). If you want to use some other agents than that, see below.
 
 	Envelope env = null;
 	try {
