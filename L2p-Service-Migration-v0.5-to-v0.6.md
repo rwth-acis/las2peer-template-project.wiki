@@ -31,7 +31,7 @@ If you have two services running at ``/my/service1`` and ``/my/service2``, this 
 
 ### Moved Swagger endpoint
 
-The Swagger endpoint runs now at ``/service/swagger.json`` instead of ``/swagger.sjon`` and serves documentation for only one service.
+The Swagger endpoint runs now at ``/service/swagger.json`` instead of ``/swagger.json`` and serves documentation for only one service.
 
 ### Service versions in URIs
 
