@@ -1,4 +1,4 @@
-Since all acting entities in Llas2peer are represented as agents, a service is no different.
+Since all acting entities in las2peer are represented as agents, a service is no different.
 For a basic understanding, think of a service agent as the recipient of a (service) method invocation,
 called by a user agent for example (see also the tutorial on [[Users|Agents-Users]]).  
 
