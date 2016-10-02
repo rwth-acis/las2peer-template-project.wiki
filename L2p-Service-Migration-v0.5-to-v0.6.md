@@ -23,6 +23,58 @@ Furthermore, the following lines can be safely removed:
 
 * The ``@Version`` annotation is deprecated and will be removed in future, since it's not used anymore (and was never used).
 
+#### v0.6.1 changes
+
+The current REST mapper implementation has been replaced. Jersey is used for REST APIs, read more about it here: [[RESTful services|RESTful-services]]
+
+The simplest way to migrate a service:
+
+* define a resource as static inner class
+
+  ``` java
+  @ServicePath("myService") // change Path to ServicePath
+  public class MyService extends RESTService {
+    @Override
+    protected void initResources() {
+      getResourceConfig().register(Resource.class);
+    }
+
+    @Path("/") // this is the root resource
+    public static class Resource {
+      // put here all your service methods
+    }
+  }
+  ```
+
+  Please note that you cannot access the service class directly anymore. See below for a solution.
+
+* replace `HttpResponse`
+
+  ``` java
+  @GET
+  public Response getMethod() {
+    return Response.status(HttpURLConnection.HTTP_OK).entity("Response body").build();
+  }
+  ```
+
+* remove `@ContentParam`
+
+  ``` java
+  @POST
+  @Consumes(MediaType.TEXT_PLAIN)
+  public void postMethod(String requestBody) {
+    ...
+  }
+  ```
+
+* How to access the service API
+
+  The `Context` is now a interface defined in `i5.las2peer.api` and is backwards compatible to the old Context (and will be refactored successively). You can get the context from everywhere in your code using `Context.getCurrent()` (as before).
+
+  The Context has a `getService()` method that returns the current service.
+
+  This step was neccessary to allow full access to the service API from JAX-RS Resources. The Context will be refactored gradually while supporting the existing API until it can be replaced.
+
 ### Service paths
 
 From now on, services are **determined by the first path segment**. That means, that services cannot share a common path prefix.
@@ -40,3 +92,7 @@ A service version can optionally be specified in the URI. Read more about it [[h
 ## Service Agents
 
 Starting a service has been made easier, read more about it [[here|Agents-Services]].
+
+## Storage
+
+las2peer has a new distributed storage as described [[here|Distributed-Storage]].

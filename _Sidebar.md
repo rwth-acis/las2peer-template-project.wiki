@@ -17,6 +17,9 @@
 * [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]]
 
 ### REST &amp; Web Integration
+* [[RESTful services|RESTful-services]] (since v0.6.1)
+
+Old docs (prior to v0.6.1):
 * [[REST Mapping|WebConnector:-REST-Mapping]]
 * [[REST Mapper API and Annotations|REST-Mapper:-Service-API]]
 * [[Swagger|How-to-Swagger]]
