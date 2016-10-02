@@ -103,17 +103,9 @@ The next method again has two annotations, '@Post' and '@Path'. The path contain
  case, we can address the method via 'example/myMethodPath/' and then add the value we want to pass to it, so for example 'example/myMethodPath/aValue'.
  The method itself just returns a String telling you what you have passed.
 
-Since most RESTful APIs nedd some database backend, we introduced a helper class DatabaseManager, which is initialized in the service's constructor, using database connection details from the service configuration file (see next section). Default connection details in the template configuration file demonstrate the use of a mySQL database. However, all JDBC-compliant database drivers are possible.
-
-The following methods 'getUserEmail' and 'setUserEmail' show you how to access a database with the included DatabaseManager class. First you get a Connection object from the database connection pool. Easy by calling getConnection() from your DatabaseManager instance. Second you prepare a SQL statement and fill placeholders with actual values. Last but not least you execute the statement with executeQuery() in case of SELECT and executeUpdate() in case of any other changing statement. The result for a SELECT query can be iterated by calling rs.next() and using rs.getString(1) or rs.getLong(2) to get the values from each row, where the number specifies the column. Other statements like UPDATE or DELETE return the number of affected rows immediately.
-
-The next method 'debugMapping' generates a xml file that shows how the WebConnector or in detail the RESTMapper handles method declarations. It can be used for debugging, when methods are not called or arguments are not interpreted correctly.
-
-The last one 'getRestMapping' is needed again for the RESTful access via the Web-Connector and you should just leave it as it is (since it is the same for every service).
-
 ##### The Service Configuration File
 
-Each las2peer service can define an own configuration in an external configuration file. All of these files are expected in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config, which defines some configuration parameters to connect your service with a database backend. Syntax is simple: one parameter per line, `key=value`.  
+Each las2peer service can define an own configuration in an external configuration file. All of these files are expected in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config, which defines some configuration parameters to connect your service with a database backend. Syntax is simple: one parameter per line, `key=value`.
 
 ```
 jdbcDriverClassName=com.mysql.jdbc.Driver

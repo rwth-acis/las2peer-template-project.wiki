@@ -44,6 +44,7 @@ Old docs (prior to v0.6.1):
 * [[Sandbox|How-to-secure-a-deployment-with-las2peer-sandbox]]
 
 ### WebConnector
+* [[Configuration|WebConnector-Configuration]]
 * [[Request Authentication|WebConnector:-Request-Authentication]]
 * [[Enable SSL|WebConnector:-Enable-SSL]]
 

@@ -30,11 +30,6 @@ Furthermore, all **Swagger** annotations are supported, since Swagger itself is 
 
 Additionally, the following annotations are introduced by the REST Mapper:
 
-#### Class Annotations
-
-##### @Version
-Sets the version number for this service class. Should be the same as in the `@SwaggerDefinition` annotation.
-
 #### Parameter Annotations
 
 ##### @ContentParam
