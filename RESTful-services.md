@@ -1,4 +1,4 @@
-**ATTENTION: This page refers to unreleased features. Unless you are using a development version, refer to the tutorials linked in the sidebar.**
+**This page refers to las2peer 0.6.1 and up.**
 
 
 The las2peer WebConnector and REST Mapper allow easy implementation of las2peer services with a RESTful interface. The REST Mapper is the library that services use for implementing a REST interface. The WebConnector communicates with the REST Mapper using las2peer's RMI calls.
