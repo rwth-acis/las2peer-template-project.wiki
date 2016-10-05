@@ -1,3 +1,5 @@
+**This page refers to las2peer versions older than 0.6.1!**
+
 # Serving Swagger for a las2peer Service
 
 Once you have created your restful las2peer service, you should provide good documentation for external developers. las2peer uses [Swagger](http://swagger.io/) for this purpose. With a couple of additional annotations to your service, las2peer (in particular the las2peer Web Connector) auto-generates Swagger documents and hosts them along with your service. This tutorial provides instructions on how to achieve this in two steps.

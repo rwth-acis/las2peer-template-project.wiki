@@ -67,13 +67,24 @@ The simplest way to migrate a service:
   }
   ```
 
-* How to access the service API
+* How to access the service API from a resource class
 
-  The `Context` is now a interface defined in `i5.las2peer.api` and is backwards compatible to the old Context (and will be refactored successively). You can get the context from everywhere in your code using `Context.getCurrent()` (as before).
+  See the next section for details.
 
-  The Context has a `getService()` method that returns the current service.
+### Service API
 
-  This step was neccessary to allow full access to the service API from JAX-RS Resources. The Context will be refactored gradually while supporting the existing API until it can be replaced.
+The `Context` is now a interface defined in `i5.las2peer.api` and is backwards compatible to the old Context (and will be refactored successively). You can get the context from everywhere in your code using `Context.getCurrent()` (as before).
+
+The Context has a `getService()` method that returns the current service.
+
+This step was neccessary to allow full access to the service API from JAX-RS Resources. The Context will be refactored gradually while supporting the existing API until it can be replaced.
+
+Additionally, the following methods have been added to the context for easier access:
+
+* `Context.invoke`: same as `Service.invokeServiceMethod`
+* `Context.invokeInternally`: same as `Service.invokeInternally`
+
+The old context object is still available as `AgentContext` (same package as before), but should be avoided.
 
 ### Service paths
 

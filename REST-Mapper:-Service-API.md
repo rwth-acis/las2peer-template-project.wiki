@@ -1,3 +1,5 @@
+**This page refers to las2peer versions older than 0.6.1!**
+
 ## Annotations
 
 las2peer uses [JAX-RS](https://jax-rs-spec.java.net/), [Swagger](http://swagger.io/) and some custom annotations defined in the REST Mapper submodule to handle REST calls and [[generate API documentations|How-to-Swagger]].

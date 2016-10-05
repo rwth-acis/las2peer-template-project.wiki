@@ -12,10 +12,10 @@ las2peer provides a global static logging class **i5.las2peer.logging.L2pLogger*
 Special Events can be [logged](https://github.com/rwth-acis/mobsos-data-processing) and later analysed with the [monitoring service](https://github.com/rwth-acis/mobsos-success-modeling). To publish a monitoring event please use the static **L2pLogger.logEvent(...)** methods. These special events are also written to the log file with log level FINER. This way they don't appear on the console with default levels. Since monitoring requires a las2peer context, it's only possible to log events from inside a L2pThread, which should be usually the case for a las2peer service.
 You can use the following line as a template:
 ```java
-L2pLogger.logEvent(Event.SERVICE_CUSTOM_MESSAGE_X, getContext().getMainAgent(), "Provide here some information that can be evaluated");
-``` 
-For different events just replace X with a different number. 
-The logged data can be evaluated by the Monitoring Service by an _xml file_ containing the specified success_model. These models contain of six different categories (**System Quality**, **Information Quality**, **Use**, **User Satisfaction**, **Individual Impact** and **Community Impact**). 
+L2pLogger.logEvent(Event.SERVICE_CUSTOM_MESSAGE_X, Context.getCurrent().getMainAgent(), "Provide here some information that can be evaluated");
+```
+For different events just replace X with a different number.
+The logged data can be evaluated by the Monitoring Service by an _xml file_ containing the specified success_model. These models contain of six different categories (**System Quality**, **Information Quality**, **Use**, **User Satisfaction**, **Individual Impact** and **Community Impact**).
 
 Template of a success_model;
 ```xml
@@ -34,12 +34,12 @@ Template of a success_model;
 		<factor name="No Factors or Measures yet">
 		</factor>
 	</dimension>
-	
+
 	<dimension name="User Satisfaction">
 		<factor name="No Factors or Measures yet">
 		</factor>
 	</dimension>
-	
+
 	<dimension name="Individual Impact">
 		<factor name="No Factors or Measures yet">
 		</factor>
@@ -52,13 +52,13 @@ Template of a success_model;
 </SuccessModel>
 ```
 
-A factor can be specified by a measure. 
+A factor can be specified by a measure.
 ```xml
 <factor name="Factorname">
     <measure name="Your measurement"/>
 </factor>
 ```
-The Monitoring Service needs a SQL statement for that measurement. 
+The Monitoring Service needs a SQL statement for that measurement.
 ```xml
 <measure name="Your measurement">
 	<query name="countOfMessageX">
@@ -70,7 +70,7 @@ The Monitoring Service needs a SQL statement for that measurement.
 	</visualization>
 </measure>
 ```
-You can use multiple queries. For the visualization just increase the index of the operand and match the name of the operand with the associated query. The queries are stored in the measurement catalog. 
+You can use multiple queries. For the visualization just increase the index of the operand and match the name of the operand with the associated query. The queries are stored in the measurement catalog.
 
 ## Customizing
 A Node, Service or Connector may want to use it's own log file. Therefore it has to instantiate the L2pLogger and define a log file. To do so one just calls **setLogfilePrefix(String)** on its logger instance. The static L2pLogger instance still keeps logging to default file and console. This can be changed using **L2pLogger.setGlobalLogfilePrefix()** and **L2pLogger.setGlobalLogfileDirectory()** methods.

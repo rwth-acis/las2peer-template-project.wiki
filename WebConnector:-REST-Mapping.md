@@ -1,3 +1,5 @@
+**This page refers to las2peer versions older than 0.6.1!**
+
 The WebConnector uses the REST Mapper to map service method to a REST API. As a service developer you have to do the following steps:
 
 * Inherit from the ``RESTService`` class instead from the ``Service`` class

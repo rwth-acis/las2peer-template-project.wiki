@@ -1,14 +1,22 @@
 Services in las2peer should reuse code and communicate with each other. This is done by method invocations.
 
-If possible, the method will be executed on the local node. Otherwise, another node in the network will be employed to handle the call.
+The service may be executed on any node in the network, depending on availability of resources.
 
 If you want to call the method with the current context's main agent as calling agent, use
 
-`Object invokeServiceMethod("i5.las2peer.services.exampleService.ServiceClass@2.3", "myMethod", (int) param1, (String) param2, ...)`
+``` java
+Serializable Context.getCurrent().invoke("i5.las2peer.services.exampleService.ServiceClass@2.3", "myMethod", (int) param1, (String) param2, ...)
+```
 
-The current service agent can also be used as executing entity to handle service-related requests:
+(in older versions than 0.6.1, you have to use `Service.invokeServiceMethod()`)
 
-`Object invokeInternally(String serviceIdentifier, String method, Serializable... parameters)`
+The current service agent can also be used as executing entity to handle service-related requests (e.g. metadata):
+
+``` java
+Serializable Context.getCurrent().invokeInternally(String serviceIdentifier, String method, Serializable... parameters)
+```
+
+(in older versions than 0.6.1, you have to use `Service.invokeInternally()`)
 
 Do not use `invokeInternally` for user-related actions as this will bypass las2peer's permission system.
 

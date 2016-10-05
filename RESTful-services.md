@@ -169,7 +169,11 @@ public class TestService extends RESTService {
 }
 ```
 
-### Swagger Annotations
+### Swagger
+
+Once you have created your RESTful las2peer service, you should provide good documentation for external developers. las2peer uses [Swagger](http://swagger.io/) for this purpose. With a couple of additional annotations to your service, las2peer auto-generates Swagger documents and hosts them along with your service.
+
+#### Annotations
 
 In addition to the JAX-RS annotations, Swagger provides some own annotations for documentation. Please refer to our examples and to [Swagger's documentation](https://github.com/swagger-api/swagger-core/wiki/Annotations-1.5.X) for more information.
 
