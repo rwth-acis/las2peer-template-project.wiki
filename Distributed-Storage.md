@@ -69,3 +69,7 @@ Store it in the node:
 Then you can use this Agent as author for storing like shown above.
 
 **The GroupAgent has to be unlocked to read content from an Envelope!**
+
+## Unencrypted Content Envelopes
+
+An envelope can be created as unencrypted entity. This means the content is readable to everyone. However the content is still signed by an author agent and changes are only permitted to this author.
