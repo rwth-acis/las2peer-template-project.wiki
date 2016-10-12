@@ -1,9 +1,9 @@
-*This tutorial will guide you through the process of starting your first LAS2peer network. It is highly recommended that you read the step by
+*This tutorial will guide you through the process of starting your first las2peer network. It is highly recommended that you read the step by
 step [[First Service|Step-By-Step:-First-Service]] tutorial first to have an idea of how to build your service. This tutorial builds up on it.
-It is split into two parts: The first part explains the build up of a LAS2peer instance, giving you some insight into how you can configure
-your node. The second part deals with starting a LAS2peer node with the [[L2pNodeLauncher]].*  
+It is split into two parts: The first part explains the build up of a las2peer instance, giving you some insight into how you can configure
+your node. The second part deals with starting a las2peer node with the [[L2pNodeLauncher]].*  
 
-### Build-Up of a LAS2peer Instance  
+### Build-Up of a las2peer Instance  
 
 After having successfully completed the first tutorial, you should have a las2peer instance that is ready to run.
 It should look something like this:  
