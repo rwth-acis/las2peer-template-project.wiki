@@ -14,11 +14,11 @@ To fetch an object from the network you have to fetch its covering Envelope obje
 
 Then you can extract your Serializable data object with:
 
-`YourSerializable data = env.getContent(SomeReaderAgent);`
+`YourSerializable data = (YourSerializable) env.getContent(SomeReaderAgent);`
 
 or using the contexts main agent with:
 
-`YourSerializable data = env.getContent();`
+`YourSerializable data = (YourSerializable) env.getContent();`
 
 ## Persisting data inside the network
 
@@ -73,3 +73,7 @@ Then you can use this Agent as author for storing like shown above.
 ## Unencrypted Content Envelopes
 
 An envelope can be created as unencrypted entity. This means the content is readable to everyone. However the content is still signed by an author agent and changes are only permitted to this author.
+
+The content of an unencrypted envelope is readable to everyone with:
+
+`YourSerializable data = (YourSerializable) env.getContent();`
