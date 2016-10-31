@@ -175,20 +175,24 @@ Once you have created your RESTful las2peer service, you should provide good doc
 
 #### Annotations
 
-In addition to the JAX-RS annotations, Swagger provides some own annotations for documentation. Please refer to our examples and to [Swagger's documentation](https://github.com/swagger-api/swagger-core/wiki/Annotations-1.5.X) for more information.
+In addition to the JAX-RS annotations, Swagger provides some own annotations for documentation. Please refer to our [examples](https://github.com/rwth-acis/las2peer-Examples) and to [Swagger's documentation](https://github.com/swagger-api/swagger-core/wiki/Annotations-1.5.X) for more information.
 
 Please notice that only resources annotated with `@Api` are listed in the output.
 
 ### Deployment
 
+**Note: In las2peer 0.6.0/0.6.1, the service path must not contain `/`. This section refers to las2peer 0.6.2.**
+
 The last step is to specify where your service should be accessible through the WebConnector.
 
-In las2peer, services can define an alias. The alias is the first part of the path: `https://my.web.connector/[alias]/`. The service is determined by this alias, the rest of the request URI is processed by Jersey. All paths in the service are relative to this path.
+Services can define a base path where the service is deployed. For example, if the service is deployed at `my/service/`, the service methods will be available at `https://my.web.connector/my/service/`.
+
+The service is determined by the service's base path, the rest of the request URI is processed by Jersey. All paths in the service are relative to this path.
 
 The alias can be set by annotating the `RESTService` class with `@ServicePath(String)`:
 
 ``` java
-@ServicePath("service")
+@ServicePath("path/to/my/service")
 public class ExampleService extends RESTService {
   @Override
   protected void initResources() {
@@ -198,21 +202,23 @@ public class ExampleService extends RESTService {
 }
 ```
 
-The alias must not contain `/` or `?` or any character not allowed in URIs.
+But there are some restrictions on the base paths:
 
-**Note: It is planned to deploy REST services at deeper paths.**
+* The alias must not contain any character not allowed in URIs.
+* No `PathParam`s are possible in the service's base path.
+* A service path cannot be a prefix of another service path. For example, services at `service` and `service/sub` are invalid. In this case, only the first service registered would be available via the WebConnector.
 
 ## Using a RESTful service
 
-All service methods are available at paths beginning with `/[alias]/...`. In this case, any service version can be called (probably a newer one). You can also specify a version using `/[alias]/v[version]/...`, where `[version]` is replaced by a version as described [[here|Remote-Method-Invocation]].
+All service methods are available at paths beginning with `/service/path/...`. In this case, any service version could be choosen by the WebConnector (probably a newer one). You can also specify a version using `/service/path/v[version]/...`, where `[version]` is replaced by a version as described [[here|Remote-Method-Invocation]].
 
 The version is determined using the same algorithm used for remote method invocations, it is not guaranteed that the called service version is always the same. You should specify the version to make sure to get a consistent API. For this purpose, we encourage every service to use semantic versioning.
 
 ### Swagger
 
-The swagger definitions are available at `/[alias]/swagger.json` respecively `/[alias]/v[version]/swagger.json`. For example: `http://localhost:8080/service/swagger.json`
+The swagger definitions are available at `/service/path/swagger.json` respecively `/service/path/v[version]/swagger.json`. For example: `http://localhost:8080/service/swagger.json`
 
-You can directly use this definition in [Swagger UI](http://swagger.io/swagger-ui/).
+You can use this definition in [Swagger UI](http://swagger.io/swagger-ui/).
 
 #### Authenticated Requests
 
