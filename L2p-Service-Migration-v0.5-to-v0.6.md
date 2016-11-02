@@ -92,6 +92,8 @@ From now on, services are **determined by the first path segment**. That means, 
 
 If you have two services running at ``/my/service1`` and ``/my/service2``, this is not possible anymore.
 
+**This has been changed in las2peer 0.6.2. From this version on, deep service paths are possible again (with the limitation that service paths must be prefix free). Read [[RESTful services|RESTful-services]] for details.**
+
 ### Moved Swagger endpoint
 
 The Swagger endpoint runs now at ``/service/swagger.json`` instead of ``/swagger.json`` and serves documentation for only one service.
