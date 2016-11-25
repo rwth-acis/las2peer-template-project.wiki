@@ -92,7 +92,3 @@ returns some node information specified in the 'nodeInfo.xml' (located in the 'e
 	getInfoOfKnownNodes
 
 returns the node information about all known nodes
-
-	getNetworkServices
-
-returns a list of all known services in the network
