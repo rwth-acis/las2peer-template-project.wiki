@@ -6,7 +6,9 @@ These arguments are all optional (except `--port` or `-p`) but have to be the fi
 	java -cp "lib/* " i5.las2peer.tools.L2pNodeLauncher [--help] [--colored-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [optional arguments] [interactive commands] [interactive]
 
 ###### Optional arguments
-`--help (-h)` Prints a help message of the L2pNodeLauncher
+`--help|-h` Prints a help message of the L2pNodeLauncher.
+
+`--version|-v` Prints the las2peer version.
 
 `--colored-shell|-c` Enables coloured output, since this feature only works on Unix-like terminals and leads to cryptic output in Windows command shells, it's disabled by default.
 
@@ -71,6 +73,10 @@ looks for the service 'i5.las2peer.services.servicePackage.ServiceClass' in the 
 	findAgent('agent ID')
 
 looks for the given agent with the given agent id in the LAS2peer network
+
+	v / version
+
+prints the las2peer version
 
 	exit / shutdown
 
