@@ -28,7 +28,7 @@ If you want to unlock additional UserAgents or ServiceAgents, you can unlock the
 
 and forget the passphrase using
 
-`agent.lockPrivateKey(Strin passphrase`
+`agent.lockPrivateKey(String passphrase)`
 
 However, dealing with lock/unlock is not recommended as more secure higher level features are available (see below)
 
