@@ -1,6 +1,6 @@
 # Deploy
 
-To publish your service in a network, you need to have access to at least one node in the network; we assume that they are properly set up (with an node id seed specified), see [[Starting A LAS2peer Network|Starting-A-LAS2peer-Network]] and [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]]. On the first node that should run your service, follow these steps:
+To publish your service in a network, you need to have access to at least one node in the network; we assume that they are properly set up (with an node id seed specified), see [[Starting A las2peer Network|Starting-A-las2peer-Network]] and [[L2pNodeLauncher Commands|L2pNodeLauncher-Commands]]. On the first node that should run your service, follow these steps:
 
 * Copy the service jar and its dependencies to the node's `services` folder.
 * If your service uses a `.properties` file, copy it into the `etc` folder.
