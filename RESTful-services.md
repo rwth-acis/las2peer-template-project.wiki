@@ -30,7 +30,7 @@ For a complete guide please refer to the [Jersey documentation](https://jersey.j
 
 A service consists of resources that need to be defined and then registered in the service.
 
-#### Definig Resources
+#### Defining Resources
 
 A resource is a plain Java object and may be look like this:
 
