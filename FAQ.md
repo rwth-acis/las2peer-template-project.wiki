@@ -1,7 +1,6 @@
 Feel free to share your questions which came up using las2peer and help others with your solution.
 
 * [Why does Ant get-deps not download the required dependencies?](#why-does-ant-get-deps-not-download-the-required-dependencies)
-* [I started my service, why does the Webconnector not find my service methods?](#i-started-my-service-why-does-the-webconnector-not-find-my-service-methods)
 * [Eclipse says that some classes are missing, but I fetched dependencies.](#eclipse-says-that-some-classes-are-missing-but-i-fetched-dependencies)
 * [Ivy fetches old versions of dependencies](#ivy-fetches-old-versions-of-dependencies)
 * [Data is lost after node restart](#data-is-lost-after-node-restart)
@@ -16,10 +15,6 @@ First of all check if you have the latest buildscript. Maybe the bundle argument
 </target>
 ```
 
-## I started my service, why does the Webconnector not find my service methods?
-Just wait a little bit. The Webconnector checks every 5 minutes for new service methods.
-If it is still not working check your swagger annotations and your getRESTMapping.
-
 ## Eclipse says that some classes are missing, but I fetched dependencies.
 
 That's an Eclipse bug. Simply run `ant clean` / `ant clean_deps`, refresh your project in Eclipse (F5), run `ant get_deps` and refresh again.
@@ -30,7 +25,7 @@ You need to clear your ivy cache. On Linux, run `rm -r ~/.ivy2/cache`.
 
 ## Data is lost after node restart
 
-Make sure that you start the node setting the ``--node-id-seed`` parameter. Also, always specify a passphrase when starting a service.
+Make sure that you start the node setting the ``--node-id-seed`` parameter.
 
 ## Common mistakes
 
