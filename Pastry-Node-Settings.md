@@ -1,5 +1,4 @@
 In order to edit Pastry node settings, you have to create a configuration file under one of the following paths:
-* ./pastry.properties
 * ./etc/pastry.properties
 * ./config/pastry.properties
 * ./properties/pastry.properties
