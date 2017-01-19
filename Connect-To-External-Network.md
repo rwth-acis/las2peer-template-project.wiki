@@ -17,7 +17,7 @@ sbbi-upnplib-1.0.4.jar http://www.java2s.com/Code/JarDownload/sbbi/sbbi-upnplib-
 ```  
 
 ####3. Add a property file to your project:
-Please create a file called "pastry.properties" in your node's main directory. It should contain the following:  
+Please add the following parameters to your pastry nodes properties file or create a new one as described [here](https://github.com/rwth-acis/las2peer-Template-Project/wiki/Pastry-Node-Settings).
 
 ```
 nat_network_prefixes = 127.0.0.1;10.;192.168.
