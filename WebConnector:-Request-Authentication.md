@@ -8,7 +8,7 @@ Currently, two forms of access are supported:
 HTTP Basic Authentication uses a user agent's numeric identifier or the agent's login name and passphrase as credentials:
 
 ```
-Authentication: Basic BASE64([id or login name]:[passphrase])
+Authorization: Basic BASE64([id or login name]:[passphrase])
 ```
 
 To use this method, the agent has to already be stored in the network.
