@@ -53,8 +53,3 @@ Note, that this function does not register the user agent to this node.
       // in this case, the agent has been stored, but login name and email were not set
       // simply change login name and email and call updateAgent(usr)
     }
-
-In order to register the user agent at the current node, a call to the function `registerReceiver(MessageReciever)` has to take place.  
-Calling this function registers the user agent at this node.  
-
-    node.registerReceiver(userAgent);
