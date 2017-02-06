@@ -5,8 +5,11 @@ Currently, two forms of access are supported:
 
 ## Basic Authentication
 
-HTTP Basic Authentication uses a user agent's numeric identifier and password as credentials.
+HTTP Basic Authentication uses a user agent's numeric identifier or the agent's login name and passphrase as credentials:
 
+  Authentication: Basic BASE64([id or login name]:[passphrase])
+
+To use this method, the agent has to already be stored in the network.
 
 ## Anonymous
 
@@ -26,3 +29,5 @@ The OIDC provider defaults to `https://api.learning-layers.eu/o/oauth2`. The def
 * as `oidc_provider` query parameter (not encouraged)
 
 See https://github.com/learning-layers/openid-connect-button how to configure a new OIDC client.
+
+This method will automatically create an agent for the OIDC login if it does not yet exist.
