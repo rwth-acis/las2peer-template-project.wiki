@@ -1,1 +1,1 @@
-* **Time needed to reconnect to a node increases rapidly.** There is a bug in the overlay network that causes reconnecting to a network (after disconnecting) taking up to several minutes. Currently, the only solution is to restart the whole network.
+* **Time needed to reconnect to a node increases rapidly.** There is a bug in the overlay network that causes reconnecting to a network (after disconnecting) taking up to several minutes. Currently, the only solution is to restart the whole network. See also http://layers.dbis.rwth-aachen.de/jira/browse/LAS-359.
