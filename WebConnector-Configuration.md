@@ -47,3 +47,7 @@ Any of these options can be set in the ``/etc/i5.las2peer.webConnector.WebConnec
 ``int maxThreads`` maximum number of executing threads
 
 ``int maxRequestBodySize`` the maximum body size of a request
+
+### Favicon (since v0.7.0)
+
+To use your own favicon for the WebConnector, place an Icon (.ico) file with the name _favicon.ico_ in the _etc_ directory, like **etc/favicon.ico**
