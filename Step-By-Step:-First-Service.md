@@ -37,9 +37,9 @@ projects settings if you change those. The alternative values are:
 
 ```
 service.version=0.1
-service.name=i5.las2peer.services.myNewService
-service.path=i5/las2peer/services/myNewService
-service.class=MyNewServiceMainClass
+service.name=i5.las2peer.services.servicePackage
+service.path=i5/las2peer/services/servicePackage
+service.class=ServiceClass
 ```  
 
 Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave
