@@ -19,7 +19,9 @@ Currently, these libraries are used:
 
 ## Implementing a RESTful service
 
-The service should extend the abstract `RESTService` class, which requires the `initResources()` method to be implemented.
+**Note that this section refers to las2peer 0.7. Prior to this version, the implementation of the `initResources()` method was enforced.**
+
+The service should extend the abstract `RESTService` class. Starting with las2peer 0.7, the service class itself is registered as RESTful resource at the root path `/` of the service. However, this behaviour can be customized by overriding the `initResources()` method.
 
 The `initResources()` method should be used for setting up JAX-RS Resources. The resource configuration cannot be updated at any later point. For more details see below.
 
@@ -76,6 +78,19 @@ public class ExampleService extends RESTService {
 }
 ```
 
+Or the service itself can be used as resource (default):
+
+``` java
+@ServicePath("service")
+public class ExampleService extends RESTService {
+  @GET
+  @Path("/hello")
+  public String getOk() {
+    return "Hello";
+  }
+}
+```
+
 It is also possible to get the plain request body:
 
 ``` java
@@ -91,7 +106,9 @@ However, Jersey has more advanced features for deserializing request bodys.
 
 #### Registering Resources
 
-Resources have to be registered in `initResources()`.
+By default, the service class itself is registered as a RESTful resource at the root path `/` relative to the service path (see below). Internally, it is a singleton resource, which means that the lifecycle is not handled by Jersey.
+
+This behaviour can be overridden using `initResources()`.
 
 ``` java
 @Override
@@ -126,7 +143,7 @@ protected void initResources() {
 }
 ```
 
-Please note that you only can use either `setApplication(Application)` or `setApplication()`. Also, one of these methods must be used to set up the resources.
+Please note that you only can use either `setApplication(Application)` or `getResourceConfig()`. Also, one of these methods must be used to set up the resources.
 
 
 #### SecurityContext
@@ -224,7 +241,7 @@ You can use this definition in [Swagger UI](http://swagger.io/swagger-ui/).
 
 The WebConnector sets up the default OIDC provider (`https://api.learning-layers.eu/o/oauth2`) as security definition and sets up Swagger to provide authentication for each method.
 
-To use OpenID Connect in Swagger UI, you need to register a client at the default provider (see https://github.com/learning-layers/openid-connect-button for instructions). Then download [Swagger UI](https://github.com/swagger-api/swagger-ui), open `dist/index.html`, find these lines in the code and fill in `clientId`, `clientSecret` and `appName`:
+To use OpenID Connect in Swagger UI, you need to register a client at the default provider (see https://github.com/learning-layers/openid-connect-button for instructions). Then download [Swagger UI](https://github.com/swagger-api/swagger-ui) (version `2.2.x`, `3.0.0` does not support OIDC anymore), open `dist/index.html`, find these lines in the code and fill in `clientId`, `clientSecret` and `appName`:
 
 ```javascript
 if(typeof initOAuth == "function") {
