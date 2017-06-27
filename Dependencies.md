@@ -35,6 +35,8 @@ Each dependency having `bundle->default` as configuration attribute will be down
 
 The Templace Project's build script contains a target `TODO` bundling all dependencies from the `service` folder into one single jar.
 
+Please note that las2peer allows only one service per jar file.
+
 
 ### Adding dependencies in Eclipse
 
