@@ -18,11 +18,11 @@ Current docs (prior to 0.7):
 
 las2peer 0.7
 * [[Concepts]]
-* [[API overview||API]]
-* [[Agents||API:-Agents]]
-* [[Storage||API:-Storage]]
-* [[RMI||API:-RMI]]
-* [[Logging||API:-Logging]]
+* [[API overview|API]]
+* [[Agents|API:-Agents]]
+* [[Storage|API:-Storage]]
+* [[RMI|API:-RMI]]
+* [[Logging|API:-Logging]]
 
 ### REST &amp; Web Integration
 * [[RESTful services|RESTful-services]]
