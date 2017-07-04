@@ -33,11 +33,11 @@ Each dependency having `bundle->default` as configuration attribute will be down
 
 ## Building a fat jar
 
-The Templace Project's build script contains a target `TODO` bundling all dependencies from the `service` folder into one single jar.
+The Templace Project's build script will build the service and bundle all dependencies specified as `bundle` dependency into the jar.
 
 Please note that las2peer allows only one service per jar file.
 
 
 ### Adding dependencies in Eclipse
 
-After running `ant get_deps`, refresh your project in Eclipse and go to the `lib`/`service` folder right click on a library and choose `Build Path -> Add to Build Path`. Only add the platform and service dependencies here, do not add other services!
+After running `ant get_deps`, refresh your project in Eclipse and go to the `lib`/`servicebundle` folder right click on a library and choose `Build Path -> Add to Build Path`. Only add the platform and service dependencies here, do not add other services!
