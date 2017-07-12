@@ -42,6 +42,7 @@ Current docs (prior to v0.7):
 las2peer 0.7
 * [[Dependencies]]
 * [[Deployment]]
+* [[Debug-Mode]]
 
 
 ## Development and Tools
