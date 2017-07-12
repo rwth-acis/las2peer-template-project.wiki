@@ -26,6 +26,10 @@ These arguments are all optional (except `--port` or `-p`) but have to be the fi
 
 `--storage-mode|-m filesystem|memory` set Pastry's storage mode. If no storage mode is specified, `filesystem` will be used.
 
+`--sandbox|-sb` enables the las2peer [sandbox](Sandbox)
+
+`--debug|-debug` starts the node in [debugging mode](Debug-Mode)
+
 `interactive commands` Accepts a list of space separated commands executed automatically after startup in the interactive shell (see below) of the L2pNodeLauncher.
 
 `interactive` Leaves the L2pNodeLauncher in the interactive shell state after executing all given interactive commands.

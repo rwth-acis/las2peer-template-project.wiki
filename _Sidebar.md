@@ -52,12 +52,12 @@ las2peer 0.7
 
 ## Node Administration
 * [[Launcher Tool|L2pNodeLauncher]]  
+* [[Sandbox|Sandbox]]
 * [[Agent Generator Scripts|Using-The-Agent-Generator-Scripts]]
 * [[Connect To External Network|Connect-To-External-Network]]
 * [[Pastry node settings|Pastry-Node-Settings]]
 * [[Troubleshooting Connection Problems|Troubleshooting-Connection-Problems]]
 * [[Run las2peer on VMs|Run-las2peer-on-VMs]]
-* [[Sandbox|How-to-secure-a-deployment-with-las2peer-sandbox]]
 
 ### WebConnector
 * [[Configuration|WebConnector-Configuration]]
