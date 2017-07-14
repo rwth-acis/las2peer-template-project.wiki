@@ -67,6 +67,7 @@ las2peer 0.7
 
 
 ## Migration guides
+* [[0.6 to 0.7|L2p-Service-Migration-v0.6-to-v0.7]]
 * [[0.5 to 0.6|L2p-Service-Migration-v0.5-to-v0.6]]
 * [[0.4 to 0.5|L2p-Service-Migration-v0.4-to-v0.5]]
 * [[0.3 to 0.4|L2p-Service-Migration-v0.3-to-v0.4]]

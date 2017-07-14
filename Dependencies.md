@@ -24,7 +24,7 @@ All services in the `service` folder should follow the naming scheme `service.pa
 
 ### Configuring the build script
 
-The Template Project's build script puts the platform into the `lib` folder and additional service dependencies into the `service` folder. To add new service dependencies, open the `etc/ivy/ivy.xml` and add a dependency as follows:
+The Template Project's build script puts the platform into the `lib` folder and additional service dependencies into the `servicebundle` folder. To add new service dependencies, open the `etc/ivy/ivy.xml` and add a dependency as follows:
 
     <dependency org="org.apache.commons" name="commons-dbcp2" rev="2.0" conf="bundle->default" />
 
