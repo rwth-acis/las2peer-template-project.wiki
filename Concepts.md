@@ -1,7 +1,5 @@
 # las2peer concepts for service developers
 
-BLABLA
-
 This is a very brief description of las2peer concepts to give an insight of the ideas behind las2peer service development. For a more formal and extensive introduction, please refer to the technical paper.
 
 ## The P2P network and Nodes
