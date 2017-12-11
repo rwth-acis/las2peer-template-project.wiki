@@ -4,11 +4,7 @@ on how to start a las2peer node via the L2pNodeLauncher tool to use it in a 'pro
 If you want to (only) learn about this, the [[tutorial on starting a las2peer network|Starting-A-las2peer-Network]]
 is suggested. Otherwise, we recommend this tutorial as your starting point into las2peer service development.  
 
-*Please make sure that you have installed the 'Strong Encryption Policy Files' before starting this tutorial
-(see the project's ReadMe for additional information on this). If you have multiple installations of Java, please make sure you are installing the Policy Files in the right one, especially take into consideration the different Java path on x86/x64 Windows systems. Also, please note that this tutorial uses Windows 8
-as OS and Eclipse as IDE. If you use another OS or IDE, some of the steps or screenshots
-might slightly differ from your experience, but you still should be able to follow this tutorial.*  
-
+*Please note that this tutorial uses Windows 8 as OS and Eclipse as IDE. If you use another OS or IDE, some of the steps or screenshots might slightly differ from your experience, but you still should be able to follow this tutorial.*
 
 #### 1. Project Checkout and Import
 
