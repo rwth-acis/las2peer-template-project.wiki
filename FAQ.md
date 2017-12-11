@@ -38,17 +38,6 @@ las2peer is only compatible with Java 8. To check your Java version, run
 and make sure that the version number `1.8` appears somewhere in the output.
 
 
-### Enable Strong Encryption / JCE Policy files (`java.security.InvalidKeyException`)
-
-If you use an Oracle Java version, you have to enable strong encryption for this software.
-
-The policy files can be downloaded via Oracle: [JCE for Java 8](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html)
-
-Windows: Please put the files to 'jre-1.8.x_x/lib/security/' and 'jdk-1.8.x_x/jre/lib/security/' of your java runtime installation (replacing the existing files).
-
-If you run OpenJDK under Linux, strong encryption should be enabled by default.
-
-
 ## Git
 
 ### Why does everyone hate me?
