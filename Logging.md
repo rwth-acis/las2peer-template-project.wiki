@@ -9,10 +9,10 @@ las2peer provides a global static logging class **i5.las2peer.logging.L2pLogger*
 * Furthermore all logging output with INFO or higher is written to console (stderr). This way stdout is clean for developer defined output and the logging output may be filtered by system or external programs. Last but not least this is in compliance with the las2peer shell interactive mode.
 
 ## Monitoring
-Special Events can be [logged](https://github.com/rwth-acis/mobsos-data-processing) and later analysed with the [monitoring service](https://github.com/rwth-acis/mobsos-success-modeling). To publish a monitoring event please use the static **Context.get().monitorEvent(...)** methods. These special events are also written to the log file with log level FINER. This way they don't appear on the console with default levels. Since monitoring requires a las2peer context, it's only possible to log events from inside a L2pThread, which should be usually the case for a las2peer service method.
+Special Events can be [logged](https://github.com/rwth-acis/mobsos-data-processing) and later analysed with the [monitoring service](https://github.com/rwth-acis/mobsos-success-modeling). To publish a monitoring event please use the static **L2pLogger.logEvent(...)** methods. These special events are also written to the log file with log level FINER. This way they don't appear on the console with default levels. Since monitoring requires a las2peer context, it's only possible to log events from inside a L2pThread, which should be usually the case for a las2peer service.
 You can use the following line as a template:
 ```java
-Context.get().monitorEvent(MonitoringEvent.SERVICE_CUSTOM_MESSAGE_X, "Provide here some information that can be evaluated");
+L2pLogger.logEvent(Event.SERVICE_CUSTOM_MESSAGE_X, Context.getCurrent().getMainAgent(), "Provide here some information that can be evaluated");
 ```
 For different events just replace X with a different number.
 The logged data can be evaluated by the Monitoring Service by an _xml file_ containing the specified success_model. These models contain of six different categories (**System Quality**, **Information Quality**, **Use**, **User Satisfaction**, **Individual Impact** and **Community Impact**).
