@@ -8,21 +8,22 @@
 * [[Bug Reporting|Bug-Reporting]]  
 
 
-## Service API
-Current docs (prior to 0.7):
-* [[Distributed Storage|Distributed-Storage]]
-* [[Permissions|Permissions]]
-* [[Remote Method Invocation|Remote-Method-Invocation]]
-* [[Logging|Logging]]
-* [[Agents|Agents]]
-
-las2peer 0.7
+## API and Environment
+### Current Docs (las2peer v0.7)
 * [[Concepts]]
 * [[API overview|API]]
 * [[Agents|API:-Agents]]
 * [[Storage|API:-Storage]]
 * [[RMI|API:-RMI]]
 * [[Logging|API:-Logging]]
+
+### Old Docs (prior to v0.7)
+* [[Distributed Storage|Distributed-Storage]]
+* [[Permissions|Permissions]]
+* [[Remote Method Invocation|Remote-Method-Invocation]]
+* [[Logging|Logging]]
+* [[Agents|Agents]]
+
 
 ### REST &amp; Web Integration
 * [[RESTful services|RESTful-services]]
@@ -34,16 +35,15 @@ Old docs (prior to v0.6.1):
 
 
 ## Service maintenance and deployment
-Current docs (prior to v0.7):
-* [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]]
-* [[Service Deployment|Publish-your-Service]]
-* [[Packaging multiple services into a single jar|How-to-package-multiple-services-into-a-single-jar]]
-
-las2peer 0.7
+### Current docs (las2peer v0.7)
 * [[Dependencies]]
 * [[Deployment]]
 * [[Debug Mode]]
 
+### Old docs (prior to v0.7):
+* [[Dependency Management and Class Loading|Dependency-Management-and-Class-Loading]]
+* [[Service Deployment|Publish-your-Service]]
+* [[Packaging multiple services into a single jar|How-to-package-multiple-services-into-a-single-jar]]
 
 ## Development and Tools
 * [[Debugging|Debug-A-LAS2peer-Project]]
