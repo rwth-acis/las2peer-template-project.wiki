@@ -1,4 +1,4 @@
-Las2peer provides a decentralized permission system by using [[Agents|Agents]]. There are three different types of Agents: ServiceAgents, UserAgents and GroupAgents. ServiceAgents execute a service on a node. UserAgents represent the user calling the service.
+las2peer provides a decentralized permission system by using [[Agents|Agents]]. There are three different types of Agents: ServiceAgents, UserAgents and GroupAgents. ServiceAgents execute a service on a node. UserAgents represent the user calling the service.
 
 You can give rights to users using UserAgents and executing serivces using ServiceAgents. To handle user-related access and data, always use the UserAgent. To provide group access, you can use GroupAgents. GroupAgents can contain any other agent (including other GroupAgents) but can be used in the same manner as other agent types.
 
@@ -7,7 +7,7 @@ When executing a service, the service has access to the user through the Context
 To learn more about Agents, read the [[Agent tutorial|Agents]].
 
 
-##Retrieve Agents from Storage
+## Retrieve Agents from Storage
 
 If you need to get an agent by id, you can use
 
@@ -16,7 +16,7 @@ If you need to get an agent by id, you can use
 This will return a locked copy of the agent. Please note that each method call returns a new instance.
 
 
-##Lock and Unlock Agents
+## Lock and Unlock Agents
 
 When a service is called, the Context holds an unlocked main agent, representing the calling agent.
 
@@ -33,9 +33,9 @@ and forget the passphrase using
 However, dealing with lock/unlock is not recommended as more secure higher level features are available (see below)
 
 
-##GroupAgents
+## GroupAgents
 
-###Creation
+### Creation
 
 First you create a GroupAgent with:
 
@@ -51,7 +51,7 @@ Store it in the node:
 
 Now, you can use it as any other agent.
 
-###Managing members
+### Managing members
 
 To add or remove members, you first have to unlock the agent as shown above. Then, you can use
 
@@ -59,13 +59,13 @@ To add or remove members, you first have to unlock the agent as shown above. The
 
 to add or remove members. Then, you have to store the agent in the node as shown above.
 
-###Check group memberships
+### Check group memberships
 
 If you want to check group membership of an agent, you can use `group.isMember([Agent agent|long id])`. Recursive memberships can be checked by calling `group.isMemberRecursive([Agent agent|long id])`.
 
 These methods do not require neither an unlocked GroupAgent nor an unlocked Agent as parameter.
 
-##Higher level features
+## Higher level features
 
 The Context provides methods to hide lock/unlock logic from the service developer. The following methods are related to the Context's main agent, that means they check if the main agent is able to unlock a GroupAgent. Moreover, these methods only return unlocked agents or throw an `SecurityException` if this is not possible; unlocked agents are cached in the Context. All methods support recursive group unlocking.
 
@@ -78,6 +78,6 @@ It is recommended to use these methods as they are simple to use and avoid wrong
 *Do not lock these agents, this will be done automatically. Never lock the Context's main agent as this may lead to `SecurityExceptions`.*
 
 
-##Storage
+## Storage
 
 There is another tutorial on how to set up permissions for the [[storage|Distributed-Storage]].
