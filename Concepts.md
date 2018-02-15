@@ -1,6 +1,6 @@
 # las2peer concepts for service developers
 
-This is a very brief description of las2peer concepts to give an insight of the ideas behind las2peer service development. For a more formal and extensive introduction, please refer to the technical paper.
+This is a very brief description of las2peer concepts to give an insight into the ideas behind las2peer service development. For a more formal and extensive introduction, please refer to the technical paper.
 
 ## The P2P network and Nodes
 
@@ -10,7 +10,7 @@ For the basic functionality, we use **FreePastry** as an overlay network. Howeve
 
 ## Agents
 
-Each action in a las2peer network is performed by an **agent** (see [Actor–network theory](https://en.wikipedia.org/wiki/Actor%E2%80%93network_theory)). An agent can represent an user, a service, groups of agents, ... . Nodes host these agents passively. Agents can
+Each action in a las2peer network is performed by an **agent** (see [Actor–network theory](https://en.wikipedia.org/wiki/Actor%E2%80%93network_theory)). An agent can represent a user, a service, groups of agents, ... . Nodes host these agents passively. Agents can
 * **send messages** to other agents and
 * encrypt and store **data to the network**.
 
@@ -18,7 +18,7 @@ Most agents have a public and private key for encryption. Agents are stored to t
 
 ## Envelopes
 
-Envelopes are pieces of data stored to the network. This content is encrypted and signed using agents. The signing agent is owns the envelope and is the only one who can edit or delete the envelope. Furthermore, additional agents with **read-only access** can be defined.
+Envelopes are pieces of data stored to the network. This content is encrypted and signed using agents. The signing agent owns the envelope and is the only one who can edit or delete the envelope. Furthermore, additional agents with **read-only access** can be defined.
 
 ## Services
 
@@ -30,7 +30,7 @@ las2peer services are **uploaded to the network** and stored decentrally as enve
 
 A service can define public **service methods** available to the network. These methods can be called. A **service call** is **stateless**, meaning that no data is shared between these calls on the service side. It is even possible that two service calls to the same service are executed on different machines, which allows las2peer to balance load across the network. However, the service developer does not need to know about this, service calls are completely **transparent**, as long as user-related information is stored decentrally in the network.
 
-When calling a service, a **service version** can be specified. las2peer choses the best fitting  service version available in the network. To increase API compatibility, a sufficient precise definition of the version should be given.
+When calling a service, a **service version** can be specified. las2peer choses the best fitting  service version available in the network. To increase API compatibility, a sufficiently precise definition of the version should be given.
 
 On the service side, each RMI call has an execution **context** allowing the service to **act as the calling (main) agent**.
 
