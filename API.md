@@ -2,7 +2,7 @@
 
 las2peer defines an own API package (`i5.las2peer.api`) that services can use to communicate with the las2peer network. This allows preventing services from illegal access to some data. While these pages introduce the concepts, the Javadoc contains a detailed description of all methods.
 
-**As of las2peer 0.7, the service does not have full access to the core anymore for security reasons.**
+**As of las2peer 0.7, a service does not have full access to the core anymore for security reasons.**
 
 ## Concepts overview
 
@@ -23,11 +23,11 @@ The service class has two **abstract hooks** that can be implemented to start an
 * `onStart() throws ServiceException`
 * `onStop()`
 
-These should be used set up the service initially, such as setting up connections. Note that you never should store any user specific data in the service class. Sicne these hooks are not executed in the service's execution environment, access to the p2p system is limited. `Service.getAgent()` and `Service.getLogger()` are available for logging purposes.
+These should be used set up the service initially, such as setting up connections. Note that you should never store any user specific data in the service class. Since these hooks are not executed in the service's execution environment, access to the p2p system is limited. `Service.getAgent()` and `Service.getLogger()` are available for logging purposes.
 
 #### Configuration files
 
-If you need a configuration file for your service (e.g. a database connection or other passphrases), you can create a `./etc/your.package.YourServiceClass.properties` file and store properties line by line in the format `key=value`. When `setFieldValues()` is called, these properties will be parsed to Java types and the corresponding class attirbutes of your service class will be set to these values. For example, if you have the attribute `int myProperty` and the property file entry `myProperty=5`, this value will properly be parsed and made available via the `myProperty` member.
+If you need a configuration file for your service (e.g. a database connection or other passphrases), you can create a `./etc/your.package.YourServiceClass.properties` file and store properties line by line in the format `key=value`. When `setFieldValues()` is called, these properties will be parsed to Java types and the corresponding class attributes of your service class will be set to these values. For example, if you have the attribute `int myProperty` and the property file entry `myProperty=5`, this value will properly be parsed and made available via the `myProperty` member.
 
 However, using configuration files makes it impossible to automatically distribute the service over the network (see next section) and thus its use is not recommended.
 
