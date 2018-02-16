@@ -8,15 +8,16 @@ The las2peer sandbox concept currently consists of two parts: A custom SecurityM
 
 First of all the sandbox will block file access to system files and user data on the system. Most files inside a las2peer folder are readable to the (service-)code executed on the local node. In detail the file access can be configured in the etc/las2peer.policy file.
 
-If your project doesn’t have a policy file, las2peer will automatically create a copy from the policy file shipped within las2peers jar on the first start.
+If your project doesn’t have a policy file, las2peer will automatically create a copy from the policy file shipped within las2peer’s jar on the first start.
 
-Furthermore the sandbox can limit network access. This gives the node maintainer the option to restrict whether a port is used for las2peer or not. Especially a malicious service can’t block other system services like HTTP or IMAP, by opening those ports without permission.
+Furthermore the sandbox can limit network access. This gives the node maintainer the option to restrict whether a port is used for las2peer or not. In particular, a malicious service can’t block other system services like HTTP or IMAP by opening those ports without permission.
 
-Last but not least the security manager performs some checks to protect itself. First of with restriction to overwrite the security manager during runtime. Additionally file access to the policy file during runtime is blocked too. And finally changing the classpath e.g. adding further directories is not allowed during runtime.
+Last but not least the security manager performs some checks to protect itself: First off, by preventing the security manager from being overwritten during runtime. Additionally, file access to the policy file during runtime is blocked too. And finally changing the classpath (e.g., adding further directories) is not allowed during runtime.
 
 ### Class Loader
 
-las2peer loads each service using a seperate class loader. Services cannot access other services. Additionally, when enabling the sandbox, the access to classes outside the service package is limited to the API package, the RESTMapper (and needed depnendencies) and some JDK classes. The service may not:
+las2peer loads each service using a seperate class loader. Services cannot access other services. Additionally, when enabling the sandbox, the access to classes outside the service package is limited to the API package, the RESTMapper (and needed dependencies) and some JDK classes. The service may not:
+
 * access sensible information on or about the node
 * create threads, access information about the JVM or start processes
 * ...
@@ -35,4 +36,4 @@ To simplify developement, we decided to disable the sandbox by default. Neverthe
 
 * **If you are using las2peer 0.7:**
 
- Start the node with the `--sandbox` parameter, see [node lanucher](L2pNodeLauncher).
+ Start the node with the `--sandbox` parameter, see [node launcher](L2pNodeLauncher).
