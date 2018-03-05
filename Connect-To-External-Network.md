@@ -22,7 +22,7 @@ commons-logging-1.2.jar http://mirror.synyx.de/apache//commons/logging/binaries/
 sbbi-upnplib-1.0.4.jar http://www.java2s.com/Code/JarDownload/sbbi/sbbi-upnplib-1.0.4.jar.zip
 ```  
 
-##2. Add a property file to your project
+## 2. Add a property file to your project
 Please add the following parameters to your pastry nodes properties file or create a new one as described [here](https://github.com/rwth-acis/las2peer-Template-Project/wiki/Pastry-Node-Settings).
 
 ```
