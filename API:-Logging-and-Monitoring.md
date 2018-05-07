@@ -32,6 +32,8 @@ For different events just replace X with a different number.
 
 For other variants of the method, please refer to the Java docs.
 
+If you explicitly want to disable monitoring for your service, use the **@DoNotMonitor** annotation on your service's main class.
+
 ### Success models
 The logged data can be evaluated by the Monitoring Service by an _xml file_ containing the specified success_model. These models contain of six different categories (**System Quality**, **Information Quality**, **Use**, **User Satisfaction**, **Individual Impact** and **Community Impact**).
 
