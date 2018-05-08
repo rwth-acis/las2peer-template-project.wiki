@@ -15,7 +15,7 @@
 * [[Agents|API:-Agents]]
 * [[Storage|API:-Storage]]
 * [[RMI|API:-RMI]]
-* [[Logging|API:-Logging]]
+* [[Logging and Monitoring|API:-Logging-and-Monitoring]]
 
 ### Old Docs (prior to v0.7)
 * [[Distributed Storage|Distributed-Storage]]
