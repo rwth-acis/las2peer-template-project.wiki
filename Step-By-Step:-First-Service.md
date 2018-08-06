@@ -153,7 +153,7 @@ After the call, we can check the result for expected values. In this case, we ch
 #### 5. Build & Test Your Service
 
 So finally you made it through to the part where you can actually run and test your service :-).
-In Eclipse, right-click on the `build.xml` and select _Run as_ → _Ant build …_, just as you did when fetching the dependencies. Then select `allc`' and click _Run_. If you have done everything correctly, the script should run without an error and you should be able to find new `log`, `service` and `export` folders in your project. The `export` folder contains a folder `test_reports` where you can find the reports from your tests.
+In Eclipse, right-click on the `build.xml` and select _Run as_ → _Ant build …_, just as you did when fetching the dependencies. Then select `all` and click _Run_. If you have done everything correctly, the script should run without an error and you should be able to find new `log`, `service` and `export` folders in your project. The `export` folder contains a folder `test_reports` where you can find the reports from your tests.
 
 Alternatively, execute the following command on your shell (assuming you have `ant` and `java` executables on the path):
 
