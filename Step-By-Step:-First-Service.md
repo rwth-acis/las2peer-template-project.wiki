@@ -37,6 +37,7 @@ service.version=0.1
 service.name=i5.las2peer.services.servicePackage
 service.path=i5/las2peer/services/servicePackage
 service.class=ServiceClass 
+core.version=0.7.6  
 ```
 
 Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave `service.name` (right-click on it → _Refactor_ → _Rename_). A warning should pop up when you rename the second package, just continue there.
@@ -68,8 +69,7 @@ should see some correction suggestion like `import some.class`, which you can cl
 #### 4. Going through the Code
 
 *Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
-to run your first service. There exists an [[additional tutorial|WebConnector:-REST-Mapping]]
-that covers RESTful development with las2peer in more detail, but it is recommended that you first gain a bit of knowledge of how RESTful architectures look like before you start with it, since it focuses more on the technical part.*  
+to run your first service. There exist a lot of tutorials that cover RESTful development in more detail, and we strongly encourage you to first gain a bit of knowledge of how RESTful architectures look like before continue with this tutorial, since it focuses more on the technical part.*  
 
 ##### The Service Class
 
@@ -77,7 +77,7 @@ Let's take a look at our main service class (`MyNewServiceMainClass.java` in our
 
 You might notice some annotations, such as `@Path`, which might be not intuitive. With this argument, we explain the `WebConnector` (or more specifically the `RESTMapper`, but this is not important at the moment) at which path our service
 can be reached via the HTTP / HTTPS protocol. A las2peer _Connector_ realizes the communication from a las2peer node to the outside.
-So the `WebConnector` is the Connector implementation used for RESTful access via HTTP/HTTPS. In our example we use the path `example`.  
+So the `WebConnector` is the Connector implementation used for RESTful access via HTTP/HTTPS. In our example we use the path `template`.  
 
 REST services should extend the `RESTService` class to be invocable from the WebConnector. There also exist other services extending the `Service` class, which do not provide a RESTful interface.
 
