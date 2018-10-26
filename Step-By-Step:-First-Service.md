@@ -97,20 +97,16 @@ The next method again has two annotations, `@Post` and `@Path`. The path contain
 
 ##### The Service Configuration File
 
-Each las2peer service can define its own configuration in an external configuration file. All of these files are expected to be in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config, which defines some configuration parameters to connect your service with a database backend. Syntax is simple: one parameter per line, `key=value`.
+Each las2peer service can define its own configuration in an external configuration file. All of these files are expected to be in the `./etc` folder. The file name of a service's configuration file must be the canonical service class name followed by a `.properties` suffix. In our example, such a configuration file would be expected at  `./etc/i5.las2peer.services.myNewService.myNewService.properties`. In the example below, you find a sample configuration, as also contained in the bundled service config. Syntax is simple: one parameter per line, `key=value`.
 
 ```ini
-jdbcDriverClassName=com.mysql.jdbc.Driver
-jdbcUrl=jdbc:mysql://localhost:3306/
-jdbcSchema=myschema
-jdbcLogin=service_login
-jdbcPass=service_pass
+templateProperty="Insert your properties here"
 ```
 
 Parameter values in such a config files are then accessible as ready-to-use variables within Java code. Simply define field variables for the parameters in your Java code. las2peer will automatically add values from the configuration file at runtime.
 
 ```java
-private String jdbcDriverClassName, jdbcUrl, jdbcSchema, jdbcLogin, jdbcPass;
+private String templateProperty;
 ```
 
 ##### The Test Class
