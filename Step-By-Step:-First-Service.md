@@ -87,10 +87,10 @@ The first method is called `validateLogin()`. Notice the `@GET` annotation and a
 So what does it do? It creates a String and returns it. Ok, that's clear. The new part is here:  
 
 ```java
-((UserAgent) getActiveAgent()).getLoginName()
+UserAgent userAgent = (UserAgent) Context.getCurrent().getMainAgent();
 ```
 
-While it might be somehow clear what the result of this might be, let's shortly try to understand what exactly is happening.
+While it might be somehow clear what the result of this might be, let's try to understand what exactly is happening.
 In las2peer, every acting entity is an agent. So a user that calls a service's method is also an agent. So we tell the service to get the _active_ (= calling) agent, then we cast it to a `UserAgent` (since, as previously said, *all* acting entities are agents, so the caller could also have been for example a `ServiceAgent`, which has no login name) to be able to get his login name.
 
 The next method again has two annotations, `@Post` and `@Path`. The path contains a value in curly brackets. This value is used in the methods' declaration in the annotation `@PathParam("input")`. Here you can see one way of passing values to a las2peer service via HTTP / HTTPS. In this case, we can address the method via `example/myMethodPath/` and then add the value we want to pass to it, so for example `example/myMethodPath/aValue`. The method itself just returns a String telling you what you have passed.
