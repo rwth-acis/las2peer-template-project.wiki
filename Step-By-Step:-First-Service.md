@@ -120,30 +120,27 @@ Usually, las2peer test cases try to simulate a service call. This means that you
  * a connector running at this node that supports your chosen communication method
  * a user agent that makes the service calls
 
-These are the global variables declared at the beginning of our test class:
+These are variables declared at the beginning of our test class:
 
-* `HTTP_ADDRESS`
-* `HTTP_PORT`
 * `node`
 * `connector`
 * `logStream`
 * `testAgent`
 * `testPass`
-* `testServiceClass`
 * `mainPath`
 
-The first two define the address and port on which the WebConnector is started. Node and connector are self explaining and the log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling the methods and is unlocked by a pass-phrase. In this case, we use the agent `adam` from the so called `MockAgentFactory` that ships with las2peer for exactly those testing cases. The test service class is your service and the main path is the service path we defined at the beginning of our main service class.  
+Node and connector are self explaining and the log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling the methods and is unlocked by a pass-phrase. In this case, we use the agent `adam` from the so called `MockAgentFactory` that ships with las2peer for exactly those testing cases. The main path is the service path we defined at the beginning of our main service class.  
 
-Next, we have the `startServer` and `shutdownServer` methods. Since those are annotated with `@BeforeClass` / `@AfterClass`, they are executed once before the first test and after the last one. Their implementation is a pretty straight forward las2peer node setup / shutdown and will not be discussed in detail here.  
+Next, we have the `startServer` and `shutdownServer` methods. Since those are annotated with `@Before` / `@After`, they are executed once before the first test and after the last one. Their implementation is a pretty straight forward las2peer node setup / shutdown and will not be discussed in detail here.  
 
-Now we focus on the actual tests. The class contains two tests for the two example methods of our service. We will explain the first one in detail. Every test first sets up a so called 'MiniClient', of which you can think as your 'simulated web browser', so it is capable of communicating via HTTP addresses. We then set the address and login of the client and continue by setting a login of the test agent we predefined earlier. Now comes the interesting part. With
+Now we focus on the actual tests. The class contains two tests for the two example methods of our service. We will explain the first one in detail. Every test first sets up a so called 'MiniClient', of which you can think as your 'simulated Web browser', so it is capable of communicating via the HTTP protocol. We then set the connector endpoint and continue by setting a login of the test agent we predefined earlier. Now comes the interesting part. With
 
 ```java
-ClientResponse result = c.sendRequest("GET", mainPath + "validate", "");
+ClientResponse result = c.sendRequest("GET", mainPath + "get", "");
 ```
 
 we actually make the service call. It is stored in the variable `result` for later checks. The method takes three parameters. The first one is the HTTP method, in our example it is `"GET"`. Next comes the path and the last one are parameters, which we don't use here.
-After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned result contains the string `adam` (since this should be desired behavior of the method, as discussed in the previous section _The Service Class_). In the end we print out the result again for later reference. It will be stored in our test report. Please note that most of the test case is surrounded by a try-catch block that is responsible for catching all unexpected behavior. In this case, the tests will fail and you will get information on the failure in your test report.  
+After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned result contains the string `adam` (since this should be desired behavior of the method, as discussed in the previous section _The Service Class_). Finally, we print out the result again for later reference. It will be stored in our test report. Please note that most of the test case is surrounded by a try-catch block that is responsible for catching all unexpected behavior. In this case, the tests will fail and you will get information on the failure in your test report.  
 
 
 #### 5. Build & Test Your Service
@@ -159,4 +156,4 @@ ant all
 
 #### 6. Next Steps
 
-This concludes the first steps tutorial. You now should have a very basic idea about las2peer service development. Although we have not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service code and test it accordingly. The next tutorial on [[starting a las2peer network|Starting-A-las2peer-Network]] focuses more on how the structure of a las2peer node looks like and gives information on how a las2peer instance is set up (what to put in which folder and such things). If you intend to share any of the services you created with the Open Source community, then be sure to properly license your code, following our [[guidelines|How-to-license-your-las2peer-service-project]]. You might also want to consider having your service host its own developer documentation with Swagger, following our [[guidelines|How-to-swagger]].
+This concludes the first steps tutorial. You now should have a very basic idea about las2peer RESTful service development. Although we have not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service code and test it accordingly. The next tutorial on [[starting a las2peer network|Starting-A-las2peer-Network]] focuses more on how the structure of a las2peer node looks like and gives information on how a las2peer instance is set up (what to put in which folder and such things). If you intend to share any of the services you created with the Open Source community, then be sure to properly license your code, following our [[guidelines|How-to-license-your-las2peer-service-project]]. You might also want to consider having your service host its own developer documentation with Swagger, following our [[guidelines|How-to-swagger]].
