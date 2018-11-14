@@ -34,6 +34,8 @@ Next step you have to generate a certificate signing request:
 
 Here comes the difference! You don't sign the certificate request yourself, but hand it to the certificate authority. They sign the request and hand you the signed certificate. This one is now accepted by every client which trusts this certificate authority.
 
+**Please Note: You have to add the complete certificate chain to the received certificate! This means manually adding the corresponding chain to your certificate before you generate the keystore. Otherwise you will run into trouble when other Web services have to use your service. You can check if the chain was added correctly here: [https://www.sslshopper.com/ssl-checker.html](https://www.sslshopper.com/ssl-checker.html)**
+
 _The webconnector.csr request file is no longer needed and can be deleted._
 
 ## Creating the Java key store
