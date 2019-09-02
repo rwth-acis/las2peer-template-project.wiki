@@ -5,27 +5,28 @@ This article is going to guide you on how to start your own las2peer network wit
 For running your own las2peer network with ethereum you need to have **Docker** and **Docker-compose** installed on your system.  
 
 # Starting the las2peer network with ethereum
-After installing the docker and docker-compose, please check if its properly installed or not by the following commands:  
+After installing the docker and docker-compose, please check if its properly installed or not by using the following commands:  
 `docker --version`  
 `docker-compose --version`  
-After verifying the installation, make sure that you have allocated atleast 4GB of RAM to the docker containers. This can be done via Docker Preferences under the Advanced tab. Now, your system is all ready to set up las2peer network.
-First, start by pulling the following Docker images:  
+After verifying the installation, make sure that you have allocated atleast 4GB of RAM to the docker containers. This can be done via Docker Preferences under the Advanced tab. Now, your system is all ready to set up las2peer network.  
+We start by pulling the following Docker images:  
 1. `docker pull rwthacis/las2peer:latest`
 2. `docker pull tjanson/go-ethereum:monitored-client`
 3. `docker pull tjanson/go-ethereum:netstats`
 
-`docker pull rwthacis/las2peer:latest` is the compiled, ready-to-run version of las2peer from the main [las2peer branch](https://github.com/rwth-acis/las2peer).
-`docker pull tjanson/go-ethereum:monitored-client` is an Ethereum client, modified to use a lower than usual mining difficulty.
-`docker pull tjanson/go-ethereum:netstats` is an Ethereum network status monitor
+`docker pull rwthacis/las2peer:latest` is the compiled, ready-to-run version of las2peer from the main [las2peer branch](https://github.com/rwth-acis/las2peer).  
+`docker pull tjanson/go-ethereum:monitored-client` is an Ethereum client, modified to use a lower than usual mining difficulty.  
+`docker pull tjanson/go-ethereum:netstats` is an Ethereum network status monitor.  
   
-After successfully pulling the images, make a new directory by using `mkdir directory_name` and then navigate to the newly created directory. Now, to get the ready-to-run [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) we will use the following command, but first make sure that you have [wget](https://www.gnu.org/software/wget/) software package installed on your system:  
-`wget https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml`
-  
+After successfully pulling the images, make a new directory by using `mkdir directory_name` and then navigate to the newly created directory. Now, to retrieve the ready-to-run [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) we will use the following command:  
+`wget https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml`  
+
+_ But first make sure that you have [wget](https://www.gnu.org/software/wget/) software package installed on your system_    
 You can see that the new [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) is now present in your newly created directory. This file is the startup script that will run your own las2peer network. To start the network please use the following command:  
 `docker-compose -f 2-nodes.docker-compose.yml up`  
-You just have to wait for few minutes and the network will then be started and can las2peer network can then be viewed through [localhost](http://localhost:8080). Now you can enjoy the perks of this network by publishing/using the services.  
+You just have to wait for few minutes and the network will then be started and can las2peer network can then be viewed through [localhost](http://localhost:8080). Now you can enjoy the perks of this network by publishing/using the services. This network consists of two las2peer nodes.   
 To stop the network you can just enter:  
-`docker-compose -f 2-nodes.docker-compose.yml down` 
+`docker-compose -f 2-nodes.docker-compose.yml down`  
 
 # Some helpful tips
 
