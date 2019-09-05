@@ -22,10 +22,13 @@ We start by pulling the following Docker images:
 After successfully pulling the images, make a new directory by using `mkdir directory_name` and then navigate to the newly created directory. Now, to retrieve** the ready-to-run [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) we will use the following command:  
 `wget https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml`  
 
-_**But first make sure that you have [wget](https://www.gnu.org/software/wget/) software package installed on your system._       
+_**But first make sure that you have [wget](https://www.gnu.org/software/wget/) software package installed on your system._         
+    
 You can see that the new [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) is now present in your newly created directory. This file is the startup script that will run your own las2peer network. To start the network please use the following command:  
-`docker-compose -f 2-nodes.docker-compose.yml up`  
-You just have to wait for few minutes and the network will then be started and can las2peer network can then be viewed through [localhost](http://localhost:8080). Now you can enjoy the perks of this network by publishing/using the services. This network consists of two las2peer nodes.   
+`docker-compose -f 2-nodes.docker-compose.yml up`    
+You just have to wait for few minutes and the network will then be started and can las2peer network can then be viewed through [localhost](http://localhost:8080). Now you can enjoy the perks of this network by publishing/using the services. 
+  
+This network consists of two las2peer nodes and 2 ethereum nodes, since every las2peer node has an associated ethereum node. Therefore, altogether there are 5 container, 4 containers for **ethereum nodes and las2peer nodes** and one container for **ethereum-monitor**. Also, you can track the ethereum network status at localhost:3000.     
 To stop the network you can just enter:  
 `docker-compose -f 2-nodes.docker-compose.yml down`  
 
