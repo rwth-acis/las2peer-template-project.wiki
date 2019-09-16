@@ -11,13 +11,13 @@ After installing the docker and docker-compose, please check if its properly ins
 `docker-compose --version`  
 After verifying the installation, make sure that you have allocated atleast 4GB of RAM to the docker containers. This can be done via Docker Preferences under the Advanced tab. Now, your system is all ready to set up las2peer network.  
 We start by pulling the following Docker images:  
-1. `docker pull rwthacis/las2peer:latest`
-2. `docker pull tjanson/go-ethereum:monitored-client`
-3. `docker pull tjanson/go-ethereum:netstats`
+1. `docker pull rwthacis/las2peer:latest`  
+2. `docker pull rwthacis/monitored-geth-client:latest`  
+3. `docker pull rwthacis/eth-netstats:latest`  
 
-`docker pull rwthacis/las2peer:latest` is the compiled, ready-to-run version of las2peer from the main [las2peer branch](https://github.com/rwth-acis/las2peer).  
-`docker pull tjanson/go-ethereum:monitored-client` is an Ethereum client, modified to use a lower than usual mining difficulty.  
-`docker pull tjanson/go-ethereum:netstats` is an Ethereum network status monitor.  
+`rwthacis/las2peer` is the compiled, ready-to-run version of las2peer from the main [las2peer branch](https://github.com/rwth-acis/las2peer).  
+`rwthacis/monitored-geth-client` is an Ethereum client, modified to use a lower than usual mining difficulty.  
+`rwthacis/eth-netstats` is an Ethereum network status monitor.  
   
 After successfully pulling the images, make a new directory by using `mkdir directory_name` and then navigate to the newly created directory. Now, to retrieve** the ready-to-run [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) we will use the following command:  
 `wget https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml`  
