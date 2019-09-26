@@ -20,7 +20,7 @@ We start by pulling the following Docker images:
 `rwthacis/eth-netstats` is an Ethereum network status monitor.  
   
 After successfully pulling the images, make a new directory by using `mkdir directory_name` and then navigate to the newly created directory. Now, to retrieve** the ready-to-run [docker-compose file](https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml) we will use the following command:  
-`wget https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/1bab0b6031a6c05e4347894fd39636255a375e58/2-nodes.docker-compose.yml`  
+`wget https://gist.githubusercontent.com/Arj-Shahid/b0d25e86b599a9979b1545db65928ec6/raw/59ac8ee03b40271b3ea2d7092052a09befd85fc0/2-nodes.docker-compose.yml`  
 
 _**But first make sure that you have [wget](https://www.gnu.org/software/wget/) software package installed on your system._         
     
