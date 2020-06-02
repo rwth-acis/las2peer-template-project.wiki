@@ -16,14 +16,14 @@ on the right side you can find a "Download ZIP" button. Click this and extract t
 ![project main folder](assets/img/step-by-step_first-service/project-folder.png "project main folder")  
 
 Now, open Eclipse and go to _File → Import_ and select _General/Existing Projects into Workspace_.
-A window opens and you should select your workspace as the root directory. You then check the `las2peer Template Service` and click on finish:
+A window opens and you should select your workspace as the root directory. You then check the `las2peer Template Service` box and click on finish:
 
 ![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
 
 
 #### 2. Adjusting the Service Name and Version
 
-*Don't be annoyed by all the errors that are shown to you be Eclipse, this is just because we have not fetched any libraries yet, so you basically don't have las2peer at this point yet ;-)*
+*Don't be annoyed by all the errors that are shown to you by Eclipse, this is just because we have not fetched any libraries yet, so you basically don't have las2peer at this point yet ;-)*
 
 We continue by changing the default service name according to your desired one.
 Please open the `service.properties` file (`etc` → `ant_configuration`).
@@ -128,7 +128,7 @@ These are variables declared at the beginning of our test class:
 * `testPass`
 * `mainPath`
 
-Node and connector are self explaining and the log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling the methods and is unlocked by a pass-phrase. In this case, we use the agent `adam` from the so called `MockAgentFactory` that ships with las2peer for exactly those testing cases. The main path is the service path we defined at the beginning of our main service class.  
+Node and connector are self-explanatory and the log stream is used to log all upcoming connector events and print them after a test case. The test agent is the user agent used for calling the methods and is unlocked by a pass-phrase. In this case, we use the agent `adam` from the so called `MockAgentFactory` that ships with las2peer for exactly those testing cases. The main path is the service path we defined at the beginning of our main service class.  
 
 Next, we have the `startServer` and `shutdownServer` methods. Since those are annotated with `@Before` / `@After`, they are executed once before the first test and after the last one. Their implementation is a pretty straightforward las2peer node setup / shutdown and will not be discussed in detail here.  
 
