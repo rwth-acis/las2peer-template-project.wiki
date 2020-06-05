@@ -37,7 +37,7 @@ service.version=0.1
 service.name=i5.las2peer.services.myNewService
 service.path=i5/las2peer/services/myNewService
 service.class=MyNewServiceMainClass 
-core.version=0.8.2
+core.version=0.8.3
 ```
 
 Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave `service.name` (right-click on it → _Refactor_ → _Rename_). A warning should pop up when you rename the second package, but you can just click `Continue`.
