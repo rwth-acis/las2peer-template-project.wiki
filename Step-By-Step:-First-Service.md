@@ -33,7 +33,7 @@ In this example, we changed the values to some alternative ones, just so you can
 projects settings if you change them. The alternative values are:  
 
 ```ini
-service.version=0.1
+service.version=0.1.0
 service.name=i5.las2peer.services.myNewService
 service.path=i5/las2peer/services/myNewService
 service.class=MyNewServiceMainClass 
