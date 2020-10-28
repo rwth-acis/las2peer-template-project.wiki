@@ -102,7 +102,7 @@ Each las2peer service can define its own configuration in an external configurat
 templateProperty="Insert your properties here"
 ```
 
-Parameter values in such a config files are then accessible as ready-to-use variables within Java code. Simply define field variables for the parameters in your Java code and las2peer will automatically add values from the configuration file at runtime.
+Parameter values in such a config files are then accessible as ready-to-use variables within Java code. By defining field variables for the parameters in your Java code and adding `setFieldValues()` to the constructor of your services main class, las2peer will read the configuration file and set the values as defined there. Additionally, the annotation `@ManualDeployment` has to be added before defining your service class to enable the use of configuration files.
 
 ```java
 private String templateProperty;
