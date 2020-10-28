@@ -25,7 +25,7 @@ This directory contains all configuration files.
  by everybody. Currently, it contains a mail and description field that can be filled arbitrary.
  * The second file in the directory is a property file of the Web-Connector. These property files can be created for each service
  or connector. Just add a new file, named according to your service package, to this directory and the line `setFieldValues()`
- to the constructor of your main services class, and las2peer will read this file at your service startup.
+ to the constructor of your main services class. By adding the annotation `@ManualDeployment` to your service class the use of property files is enabled and las2peer will read this file at your service startup.
  If your service contains a global variable named the same as a variable specified in the configuration file of your service,
  it will be set to the value of your configuration file. Take a look at the connector`s configuration file for the syntax.
  * The `ant_configuration` directory was already discussed in the previous tutorial. The ANT script used in this template project
@@ -87,7 +87,7 @@ You can stop the complete run using <kbd>Ctrl-C</kbd> at any point.
 You can find detailed log files for each node in the directory `log/` afterwards.
 
 To end this tutorial, here is a list of commands that can be executed at a node in interactive mode to start and use the service we developed
-in the tutorials (please note that you might have to slightly adjust the names according to the ones you chose):
+in the tutorials (please note that you might have to slightly adjust the user and method names according to the ones you chose). If you use the start scribt in the `bin` directory to start the node, the first two commands will already be executed and do not have to be repeated:
 
 	uploadStartupDirectory
 	startService('i5.las2peer.services.myNewService.MyNewServiceMainClass@1.0', 'someNewPass')
