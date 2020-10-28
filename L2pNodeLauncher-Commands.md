@@ -3,7 +3,7 @@ This is a list containing the most used commands in the L2pNodeLauncher class.
 ##### At Start-up
 These arguments are all optional (except `--port` or `-p`) but have to be the first after the call of the class name:
 
-	java -cp "lib/*; " i5.las2peer.tools.L2pNodeLauncher [--help] [--colored-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [optional arguments] [interactive commands] [interactive]
+	java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher [--help] [--colored-shell] --port 9010 [--bootstrap vermeer.informatik.rwth-aachen.de:9085,steen.informatik.rwth-aachen.de:9085] [optional arguments] [interactive commands] [interactive]
 
 ###### Optional arguments
 `--help|-h` Prints a help message of the L2pNodeLauncher.
