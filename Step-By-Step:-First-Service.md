@@ -150,7 +150,7 @@ After the call, we can check the result for expected values. In this case, we ch
 #### 4. Build & Test Your Service
 
 So finally you made it through to the part where you can actually run and test your service :-).
-In Eclipse, open the "Gradle Tasks" view (if not alreadys visible you can open it with _Window_ → _Show View_ → _Other_ → _Gradle_ → _Gradle Tasks_).
+In Eclipse, open the "Gradle Tasks" view (if not already visible you can open it with _Window_ → _Show View_ → _Other_ → _Gradle_ → _Gradle Tasks_).
 In the tasks view you find the build task under _las2peer-template-project_ → _my_new_service_ → _build_.
 Double-click on the build task to run it. If you have done everything correctly, the script should run without an error and you should be able to find new `log`, `service` and `export` folders in your project.
 In the `build` folder there should also exist a folder `reports` where you can find the reports from your tests.
