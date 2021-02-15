@@ -4,7 +4,7 @@ on how to start a las2peer node via the L2pNodeLauncher tool to use it in a 'pro
 If you want to (only) learn about this, the [[tutorial on starting a las2peer network|Starting-A-las2peer-Network]]
 is suggested. Otherwise, we recommend this tutorial as your starting point into las2peer service development.  
 
-*Please note that this tutorial uses Windows 10 as OS and Eclipse as IDE. If you use another OS or IDE, some of the steps or screenshots might slightly differ from your experience, but you still should be able to follow this tutorial.*
+*Please note that this tutorial uses Windows 10 as OS and Eclipse as IDE (version 2020-12). If you use another OS or IDE, some of the steps or screenshots might slightly differ from your experience, but you still should be able to follow this tutorial.*
 
 #### 1. Project Checkout and Import
 
@@ -13,59 +13,64 @@ On the [project's main GitHub page](https://github.com/rwth-acis/las2peer-Templa
 on the right side you can find a "Download ZIP" button. Click this and extract the content to your chosen workspace.
 (You can delete the `-master` extension from the folder name):
 
-![project main folder](assets/img/step-by-step_first-service/project-folder.png "project main folder")  
+![project main folder](https://user-images.githubusercontent.com/52791955/107969968-cc73cb00-6fb0-11eb-9b7a-bd15b83b75d0.png "project main folder")
 
-Now, open Eclipse and go to _File → Import_ and select _General/Existing Projects into Workspace_.
-A window opens and you should select your workspace as the root directory. You then check the `las2peer Template Service` box and click on finish:
+Before importing the project in Eclipse, please make sure, that JavaSE-14 is available in Eclipse (check under Window -> Preferences -> Java -> Installed JREs -> Execution Environments).
 
-![import project](assets/img/step-by-step_first-service/import-project.png "import project")  
+Now, open Eclipse and go to _File → Import_ and select _Gradle/Existing Gradle Project_.
+A window opens and you should see the welcome page of the Gradle project import wizard.
+After clicking "Next" you should select the project root directory (this is the `las2peer-template-project` folder inside your workspace).
+After clicking "Next" again, you will see some import options.
+Please do not change anything in these options and click "Next" again.
+Then in the "Import Preview" you should see the `las2peer-template-project` and can click on "Finish".
 
+After importing the project you should see two items in your workspace in Eclipse: `las2peer-template-project` and `template_project`.
+There should not be any error messages showing up, because the required libraries should have been fetched automatically during the import-process.
 
 #### 2. Adjusting the Service Name and Version
 
-*Don't be annoyed by all the errors that are shown to you by Eclipse, this is just because we have not fetched any libraries yet, so you basically don't have las2peer at this point yet ;-)*
-
 We continue by changing the default service name according to your desired one.
-Please open the `service.properties` file (`etc` → `ant_configuration`).
-You now see four parameters, which you can adjust to your needs (You could just leave everything as it is,
-of course. Then you will create a service called `servicePackage` with its main class `ServiceClass`).
+Please open the `gradle.properties` file (in the `las2peer-template-project`).
+You now see some parameters, which you can adjust to your needs (You could just leave everything as it is,
+of course. Then you will create a service called `templateService` with its main class `TemplateService`).
 In this example, we changed the values to some alternative ones, just so you can see where else you have to adjust the
 projects settings if you change them. The alternative values are:  
 
 ```ini
-service.version=0.1.0
+core.version=1.1.0
 service.name=i5.las2peer.services.myNewService
-service.path=i5/las2peer/services/myNewService
 service.class=MyNewServiceMainClass 
-core.version=0.8.3
+service.version=0.1.0
 ```
 
-Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages according to the value you gave `service.name` (right-click on it → _Refactor_ → _Rename_). A warning should pop up when you rename the second package, but you can just click `Continue`.
+Now, we have to adjust our project's structure accordingly. Therefore, please rename the two packages (inside `template_project`) according to the value you gave `service.name` (right-click on it → _Refactor_ → _Rename_). A warning should pop up when you rename the second package, but you can just click `Continue`.
 
-Next, please change the name of the `ServiceClass.java` file to the value you gave your `service.class` (your service name).
+Next, please change the name of the `TemplateService.java` file to the value you gave your `service.class` (your service name).
 
-Next, please change the name of the service's configuration file in the `./etc` folder to the canonical classname of your service with a `.properties` ending. In the template, rename the file `./etc/i5.las2peer.services.servicePackage.serviceClass.properties` accordingly.   
+Then, please change the name of the service's configuration file in the `./etc` folder (in `las2peer-template-project`) to the canonical classname of your service with a `.properties` ending. In the template, rename the file `./etc/i5.las2peer.services.servicePackage.serviceClass.properties` accordingly.
+In our case, we rename it to `./etc/i5.las2peer.services.myNewService.MyNewServiceMainClass.properties` .
+
+Now we can also change the name of our project.
+Therefore, first update the `settings.gradle` (in `las2peer-template-project`) and replace the name `template_project` accordingly to the name of your service.
+In our case, we will set it to `my_new_service`.
+
+```
+include('my_new_service')
+```
+
+Now we can rename the `template_project` folder and also set it to the same name, here it would be `my_new_service` again.
+Please note: When doing this in Eclipse, this will only update the project name in the `.project` file.
+Make sure that you also rename the folder itself (in a file explorer).
+After that, refresh the Gradle project in Eclipse (right-click on the `las2peer-template-project` in Eclipse → _Gradle_ → _Refresh Gradle Project_). After this, you should see the two entries `las2peer-template-project` and `my_new_service` in Eclipse.
+The name of the root folder `las2peer-template-project` can also be changed if wanted.
 
 The following screenshot shows the renaming, left is the imported project and right the project with the names adjusted to the values above:
 
-![old and new project structure](assets/img/step-by-step_first-service/new-project-structure.png "old and new project structure")
+![old and new project structure](https://user-images.githubusercontent.com/52791955/107970308-3f7d4180-6fb1-11eb-8d98-622c09884f93.png "old and new project structure")
 
-The start script `bin/start_network.[sh|bat]` will be generated automatically according to the information given in the `service.properties` file.
+The start script `bin/start_network.[sh|bat]` will be generated automatically according to the information given in the `gradle.properties` file.
 
-#### 3. Fetching Dependencies
-
-Now we have to fetch the actual las2peer (and some additional) libraries to start service development.  
-Right-click on the `build.xml` and select _Run as_ → _Ant build_ → _External Tool Configurations_, then go to the `Targets` tab and check only `get_deps` as in the following screenshot:
-
-![fetching the libraries](assets/img/step-by-step_first-service/get-deps.png "fetching the libraries")  
-
-After checking the box, click on `Run`. You might need to refresh your view (right-click on project → _Refresh_) and all project errors should be gone now.
-Notice the new folder `lib` containing all your las2peer dependencies. If not, Eclipse might have deleted some imports
-during your renaming process (since those could not be resolved during that time). Just go over each marked error and you
-should see some correction suggestion like `import some.class`, which you can click and the error should be gone.  
-
-
-#### 4. Going through the Code
+#### 3. Going through the Code
 
 *Remark: We will not discuss all the details of a RESTful Web Service here. We just give you the minimal knowledge needed
 to run your first service. There exist a lot of tutorials that cover RESTful development in more detail, and we strongly encourage you to first gain a bit of knowledge of how RESTful architectures look like before continuing with this tutorial, since it focuses more on the technical part.*  
@@ -142,17 +147,20 @@ we actually make the service call. It is stored in the variable `result` for lat
 After the call, we can check the result for expected values. In this case, we check, if the HTTP response code is 200 and if the returned result contains the string `adam` (since this should be the desired behavior of the method, as discussed in the previous section _The Service Class_). Finally, we print out the result again for later reference. It will be stored in our test report. Please note that most of the test case is surrounded by a try-catch block that is responsible for catching all unexpected behavior. In this case, the tests will fail and you will get information on the failure in your test report.  
 
 
-#### 5. Build & Test Your Service
+#### 4. Build & Test Your Service
 
 So finally you made it through to the part where you can actually run and test your service :-).
-In Eclipse, right-click on the `build.xml` and select _Run as_ → _Ant build_ → _External Tool Configurations_, just as you did when fetching the dependencies. Then select `all` and click _Run_. If you have done everything correctly, the script should run without an error and you should be able to find new `log`, `service` and `export` folders in your project. The `export` folder contains a folder `test_reports` where you can find the reports from your tests.
+In Eclipse, open the "Gradle Tasks" view (if not alreadys visible you can open it with _Window_ → _Show View_ → _Other_ → _Gradle_ → _Gradle Tasks_).
+In the tasks view you find the build task under _las2peer-template-project_ → _my_new_service_ → _build_.
+Double-click on the build task to run it. If you have done everything correctly, the script should run without an error and you should be able to find new `log`, `service` and `export` folders in your project.
+In the `build` folder there should also exist a folder `reports` where you can find the reports from your tests.
 
-Alternatively, execute the following command on your shell (assuming you have `ant` and `java` executables on the path):
+Alternatively, execute the following command on your shell (assuming you have `gradle` and `java` executables on the path):
 
 ```sh
-ant all
+gradle clean build
 ```
 
-#### 6. Next Steps
+#### 5. Next Steps
 
 This concludes the first steps tutorial. You now should have a very basic idea about las2peer RESTful service development. Although we have not discussed every part of your project and how to actually use the compiled service, you know enough to start writing your service code and test it accordingly. The next tutorial on [[starting a las2peer network|Starting-A-las2peer-Network]] focuses more on how the structure of a las2peer node looks like and gives information on how a las2peer instance is set up (what to put in which folder and such things). If you intend to share any of the services you created with the Open Source community, then be sure to properly license your code, following our [[guidelines|How-to-license-your-las2peer-service-project]]. You might also want to consider having your service host its own developer documentation with Swagger, following our [[guidelines|How-to-swagger]].
