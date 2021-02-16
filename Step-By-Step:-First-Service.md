@@ -47,7 +47,7 @@ Now, we have to adjust our project's structure accordingly. Therefore, please re
 
 Next, please change the name of the `TemplateService.java` file to the value you gave your `service.class` (your service name).
 
-Then, please change the name of the service's configuration file in the `./etc` folder (in `las2peer-template-project`) to the canonical classname of your service with a `.properties` ending. In the template, rename the file `./etc/i5.las2peer.services.servicePackage.serviceClass.properties` accordingly.
+Then, please change the name of the service's configuration file in the `./etc` folder (in `las2peer-template-project`) to the canonical classname of your service with a `.properties` ending. In the template, rename the file `./etc/i5.las2peer.services.servicePackage.TemplateService.properties` accordingly.
 In our case, we rename it to `./etc/i5.las2peer.services.myNewService.MyNewServiceMainClass.properties` .
 
 Now we can also change the name of our project.
