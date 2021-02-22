@@ -36,7 +36,7 @@ include('template_project')
 ### gradle.properties
 
 ``` properties
-core.version=1.1.0
+core.version=1.1.1
 service.name=i5.las2peer.services.templateService
 service.class=TemplateService
 service.version=1.0.0
@@ -69,18 +69,12 @@ repositories {
     // DBIS Archiva
     maven {
         url "https://archiva.dbis.rwth-aachen.de:9911/repository/internal/"
-        // ignore gradle metadata (otherwise we are getting problems with the las2peer-bundle)
-        metadataSources {
-            mavenPom()
-            artifact()
-            ignoreGradleMetadataRedirection()
-        }
     }
 }
 
 dependencies {
     // Use JUnit test framework.
-    testImplementation "junit:junit:4.13.1"
+    testImplementation "junit:junit:4.13.2"
 
     // las2peer bundle which is not necessary in the runtime path
     // compileOnly will be moved into the lib dir afterwards
