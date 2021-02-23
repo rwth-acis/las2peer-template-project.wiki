@@ -282,7 +282,7 @@ task cleanAll {
 }
 
 // Only required when using Eclipse:
-// configuration for eclipse (this allows to import las2peer as a gradle project in eclipse without any problems)
+// configuration for eclipse (this allows to import the project as a gradle project in eclipse without any problems)
 /*eclipse {
     classpath {
       file {
