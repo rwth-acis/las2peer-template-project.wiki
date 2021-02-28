@@ -37,7 +37,7 @@ In this example, we changed the values to some alternative ones, just so you can
 projects settings if you change them. The alternative values are:  
 
 ```ini
-core.version=1.1.0
+core.version=1.1.1
 service.name=i5.las2peer.services.myNewService
 service.class=MyNewServiceMainClass 
 service.version=0.1.0
