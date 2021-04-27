@@ -51,29 +51,30 @@ files located at the root directory), these folders are not used by a las2peer i
 project configuration. You can delete them if you just want to deploy a node somewhere.
 
 ### Starting a las2peer Node / Network  
-Now that you have configured your node, you can start it with the `start_network` script in your `bin` directory.
-All you have to know is a port that you can open at your machine. If you want to join an existing network, you need to know the address and
-port of one participant.  
+Now that you have configured your node, you can start it with the `start_network` script in your `bin` directory.  
 
+    ./bin/start_network.sh
 
-You need to add parameters to the last line of the script, according to the following schema:
+The last line of this script looks like the following:
 
-    [..] i5.las2peer.tools.L2pNodeLauncher -s [PORT] ['-'|IP] [optional: additional commands  and / or 'interactive']
+    java -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher -s service -p PORT {additional commands} interactive
 
-The [PORT] determines, at which port your node should be started. The second parameter indicates, whether a new network shall be started (`'-'`)
-or if the node shall join an existing network. In that case, you need to add the IP and port here. After this, you can add additional parameters
-from the L2pNodeLauncher. If you add `interactive`, the launcher will enter the interactive mode after the node's startup (see the
-[[L2pNodeLauncher]] tutorial for more information on this topic).
+_This will execute your system's default java. Make sure it is java 14_  
 
-As an example, you could do the following:  
+By running this, a new network will start with one node listening on PORT (so make sure the port is open) and you enter the interactive mode which allows you to further execute commands on the node.  
+
+You can change options to suit your requirements (see the [[L2pNodeLauncher]] tutorial for more information on this topic)  
+Here are some examples:  
 
 1. Start a new network with your node starting at port 9001:  
 
-       [..] i5.las2peer.tools.L2pNodeLauncher -s 9001 -
+       [..] i5.las2peer.tools.L2pNodeLauncher -s service -p 9001
 
 2. Add an additional node to your network at port 9002 and enter the interactive mode:  
 
-       [..] i5.las2peer.tools.L2pNodeLauncher -s 9002 YOUR_IP:9001 interactive
+       [..] i5.las2peer.tools.L2pNodeLauncher -s service -p 9002 -b YOUR_IP:9001 interactive
+
+_`YOUR_IP` should be your actual ip (not localhost or 127.0.0.1)_
 
 Each started node will continue to run if the last command is not the `shutdown` command.
 
@@ -82,7 +83,7 @@ You can stop the complete run using <kbd>Ctrl-C</kbd> at any point.
 You can find detailed log files for each node in the directory `log/` afterwards.
 
 To end this tutorial, here is a list of commands that can be executed at a node in interactive mode to start and use the service we developed
-in the tutorials (please note that you might have to slightly adjust the user and method names according to the ones you chose). If you use the start scribt in the `bin` directory to start the node, the first two commands will already be executed and do not have to be repeated:
+in the tutorials (please note that you might have to slightly adjust the user and method names according to the ones you chose). If you use the start script in the `bin` directory to start the node, the first two commands will already be executed and do not have to be repeated:
 
 	uploadStartupDirectory
 	startService('i5.las2peer.services.myNewService.MyNewServiceMainClass@1.0', 'someNewPass')
