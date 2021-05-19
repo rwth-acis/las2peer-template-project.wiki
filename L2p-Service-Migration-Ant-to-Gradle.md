@@ -23,6 +23,8 @@ Start fresh. Clone the target repository into a new place and initialize a new w
 8. Create an empty `bin` folder
 9.  `./gradlew clean build`
 10. Restart the editor, reinitialize with import from gradle.
+10. Remove `build.xml`, `etc/ant_configuration`, `etc/ivy`
+10. Update `.gitignore`
 11. Update CI pipelines and Dockerfiles.
 
 ## Configuration files
