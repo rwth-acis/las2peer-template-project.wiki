@@ -4,6 +4,8 @@ with the LAS2peer-Template-Service project to debug into the unit tests. If you 
 to execute your service on a running node directly, or use a modified build file,
 the steps to be taken should be still similar, just adjust the target in the first
 step accordingly. An example for that is given in the last section of this tutorial.*
+*Additionally, if the las2peer service is running inside a Docker container, another 
+debug possibility is presented using IntelliJ.*
 
 Debugging a las2peer application is simple! In just three steps, you can
 debug your services like any other Java application developed with Eclipse.
@@ -75,6 +77,34 @@ If you prefer running las2peer from the console, you can start it without modify
 java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5432 -cp "lib/*" i5.las2peer.tools.L2pNodeLauncher -p 9011
 ```
 
+#### How to debug a running LAS2peer Node inside a Docker Container
+To start debugging a running las2peer node inside a docker container, you need to have IntelliJ installed.
+As a student one can get a free license for it.
+
+After you have opened IntelliJ select your folder, where your las2peer service is residing, where in the best 
+case a Dockerfile is present.
+If it is not present, create one to put the las2peer service in a container to be run.
+When setting up the debug functionalities the first time for the service, click on ```Run``` in IntelliJ and select ```Edit Configurations```.
+Now click on the "+" sign to add a Dockerfile configuration to IntelliJ.
+![Dockerfile IntelliJ](assets/img/debugging/dockerfile.png "Dockerfile IntelliJ")  
+Here under the ```Dockerfile``` section select your Dockerfile from the project if not done automatically.
+Additionally, if you have to provide any start commands to the usual ```docker run``` command, you can set them simply in the ```Run options```.
+![Dockerfile settings IntelliJ](assets/img/debugging/dockerfile-settings.png "Dockerfile settings IntelliJ")  
+The last configuration is to add the debug configuration found under the name ```Remote```, when clicking on the "+" sign to add a new configuration. 
+![Remote IntelliJ](assets/img/debugging/remote.png "Remote IntelliJ")  
+Here you can now select your Java version which is used in your service, the "Command line  arguments for remote JWM" will be important in second.
+In the ```Use module classpath``` you can select where it should start search for classes, which you wan to debug your service. 
+The last important setting on this page is adding under the ```Before launch``` setting the created docker configuration from before. 
+Therefore, click on the "+" sign in that section and select ```Launch Docker before debug```.
+![Remote Settings IntelliJ](assets/img/debugging/remote-settings.png "Remote Settings IntelliJ")  
+The really last thing is copying the "Command line  arguments for remote JWM" mentioned earlier and paste it inside of the docker entry file, where usually the java run command is saved as a string.
+Simply paste it like here.
+![Run Command in Dockerentrypoint](assets/img/debugging/run-command.png "Run Command in Dockerentrypoint")  
+
+Now you should be able to start your debugging session by clicking on the debug icon in IntelliJ on the top right and selecting the ```Remote``` configuration which you set up earlier.
+Your service should be started in a Docker container and you can use breakpoints to go trough your problematic code sections.
+
+Like this you can also debug the las2peer core, for that simply paste the source code of the las2peer core where your service is located and you should be able to debug that code too, without any additional configuration.
 #### Note on Class Loading
 
 las2peer has its own class loader implementation to provide dynamic deployment of services and service isolation. When debugging a project (for example using Eclipse), las2peer's class loader is not used; the default class loader is used instead. This may lead to unexpected behavior when using 3rd party libraries of different versions in multiple services. Also, the jUnit tests of las2peer core will not pass in Eclipse, you have to run `ant junit` instead. For more information read about [[Class Loading|Dependency-Management-and-Class-Loading]].
