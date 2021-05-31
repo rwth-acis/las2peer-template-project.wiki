@@ -20,7 +20,7 @@ Start fresh. Clone the target repository into a new place and initialize a new w
    
    In general it should not be necessary to update more parts of the build script, because the rest can be configured in the `gradle.properties`.
 8. Set necessary variables in `gradle.properties` (core.version of las2peer, service.name, service.class, service.version and java.version).
-8. Create an empty `bin` folder
+8. Create an empty `bin` folder and add an empty `.gitignore` file inside it to make git track it.
 9.  `./gradlew clean build`
 10. Restart the editor, reinitialize with import from gradle.
 10. Remove `build.xml`, `etc/ant_configuration`, `etc/ivy`
@@ -282,6 +282,10 @@ task cleanAll {
         file("$rootDir/log").deleteDir()
         file("$rootDir/node-storage").deleteDir()
     }
+}
+
+test {
+    workingDir = file("$rootDir")
 }
 
 // Only required when using Eclipse:
