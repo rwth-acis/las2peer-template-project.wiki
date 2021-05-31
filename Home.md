@@ -6,6 +6,7 @@ This is the central place for all las2peer related information, like tutorials a
 
 Read these tutorials first:  
 
+* [[Concepts|Concepts]]
 * [[The 'First Service' tutorial teaches basic las2peer (RESTful) service development step by step|Step-By-Step:-First-Service]]  
 * [[Read about how to start a las2peer network|Starting-A-LAS2peer-Network]]  
 * [[If you have any issues with the command line, read this tutorial|Command-Line-Tutorial]]
