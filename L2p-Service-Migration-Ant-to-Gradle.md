@@ -8,24 +8,26 @@ Start fresh. Clone the target repository into a new place and initialize a new w
 
 1. Run `gradle init` (create a java application, as a build script DSL we have chosen Groovy in the template-project).
 2. Rename the newly created `app` directory to something more applicable.
-3. Also set the new name in `settings.gradle` ("include").
+3. Also set the new name in `settings.gradle` ("include"). For multiproject structure, use settings.gradle in the root dirctory and gradle.properties in every project directory.
 4. Move the existing source code underneath the `<app>/src/main/java/` tree and delete unnecessary remaining src directories.
 5. Move the tests analogously.
 6. Remove old `src` dir.
 7. Update the `build.gradle` in the renamed app directory. You can find a general example in the reference below. There you still have the possibility to change parts, e.g.:
     1. Depending on whether you are using Eclipse as an IDE, you can use the `eclipse` plugin in gradle. This plugin will automatically generate .classpath and .project files, when importing the project as a gradle project in Eclipse. You can use the configuration for eclipse (see at the end of `build.gradle` below) to specify how the .classpath file should look like.
-    2. Set repositories (see reference below). By default, the build script uses jcenter and the Archiva.
-    3. Convert the dependencies, the simplest way to convert them for gradle was to adapt the ivy properties in the following way: `<org>:<name>:<rev>`
+    2. Set repositories (see reference below). By default, the build script uses jcenter or mavenCentral and the Archiva.
+    3. Convert the dependencies, the simplest way to convert them for gradle was to adapt the ivy properties in the following way: `<org>:<name>:<rev>`. Make also sure, you declare the dependencies, that were not declared in ivy properties(e.g. libs that relate to import statements).
     4. Take care of the targets in the dependency tree ([This article](https://tomgregory.com/gradle-implementation-vs-compile-dependencies/) explains the implications of each target). The current implementation models all `bundle` dependencies as `implementation` and the platform dependencies, which should not be included in the final jar as `compileOnly`.
+    5. For multi project structure readjust occurences of $rootDir and $projectDir.
    
    In general it should not be necessary to update more parts of the build script, because the rest can be configured in the `gradle.properties`.
-8. Set necessary variables in `gradle.properties` (core.version of las2peer, service.name, service.class, service.version and java.version).
-8. Create an empty `bin` folder and add an empty `.gitignore` file inside it to make git track it.
-9.  `./gradlew clean build`
-10. Restart the editor, reinitialize with import from gradle.
-10. Remove `build.xml`, `etc/ant_configuration`, `etc/ivy`
-10. Update `.gitignore` and `README`
-11. Update CI pipelines and Dockerfiles.
+8. Try to import your project into your IDE. It might be neccessary to delete .project, .settings and .classpath files (creates backup just in case) to be detected by Eclipse correctly.
+9. Set necessary variables in `gradle.properties` (core.version of las2peer, service.name, service.class, service.version and java.version).
+10. Create an empty `bin` folder and add an empty `.gitignore` file inside it to make git track it.
+11.  `./gradlew clean build`
+12. Restart the editor, reinitialize with import from gradle.
+13. Remove `build.xml`, `etc/ant_configuration`, `etc/ivy`
+14. Update `.gitignore` and `README`
+15. Update CI pipelines and Dockerfiles.
 
 ## Configuration files
 
