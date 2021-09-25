@@ -15,6 +15,8 @@ A brief overview of renamed classes is given in the following. Some features cha
 * rename i5.las2peer.webConnector.WebConnector.properties files to i5.las2peer.connectors.webConnector.WebConnector.properties
 
 * organise imports, some classes/interfaces moved to api package
+* remove `L2pSecurityException`
+* replace  `L2pServiceException ` with `InternalServiceException ` or remove it
 * replace `Event` with `MonitoringEvent`
 * replace `AgentNotKnownException` with `AgentNotFoundException`
 * replace `Service.getContext()` with `Context.get()`
