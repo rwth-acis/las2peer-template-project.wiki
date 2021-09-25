@@ -16,7 +16,7 @@ A brief overview of renamed classes is given in the following. Some features cha
 
 * organise imports, some classes/interfaces moved to api package
 * remove `L2pSecurityException`
-* replace  `L2pServiceException ` with `InternalServiceException ` or remove it
+* replace  `L2pServiceException` with `InternalServiceException` or remove it
 * replace `Event` with `MonitoringEvent`
 * replace `AgentNotKnownException` with `AgentNotFoundException`
 * replace `Service.getContext()` with `Context.get()`
