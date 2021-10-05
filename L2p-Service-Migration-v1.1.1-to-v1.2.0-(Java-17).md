@@ -40,3 +40,10 @@ To work with Java 17, Gradle needs to be updated to version 7.2.
    ```
    gradle wrapper --gradle-version 7.2
    ```
+
+## Use Java 17
+- Update the GitHub workflow files (if there are any) to use Java 17. 
+- Set "java.version" to 17 in gradle.properties file.
+
+## Update startscript generation
+TODO
