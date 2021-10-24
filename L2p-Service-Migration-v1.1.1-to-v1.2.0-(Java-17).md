@@ -17,7 +17,7 @@ To work with Java 17, Gradle needs to be updated to version 7.2.
    - In the repositories, replace `jcenter()` with `mavenCentral()`.
    - In the dependencies, replace `compileOnly` with `implementation`.
    - In the configurations, replace `testCompile.extendsFrom compileOnly` with `testImplementation.extendsFrom implementation`.
-   - In the jar configuration, replace
+   - In the application configuration, replace
      ```groovy
      mainClassName = "i5.las2peer.tools.L2pNodeLauncher"
      ```
