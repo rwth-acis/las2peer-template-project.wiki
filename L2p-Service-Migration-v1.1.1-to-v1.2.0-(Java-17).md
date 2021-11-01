@@ -1,4 +1,4 @@
-WIP: This wiki page will be used to document the required changes to update a las2peer service from v1.1.1 (or v1.1.2) to the (not yet officially released) first version of las2peer that supports Java 17 (v1.2.0).
+This wiki page documents the required changes to update a las2peer service from v1.1.1 (or v1.1.2) to the first version of las2peer that supports Java 17 (v1.2.0).
 
 ## Prerequisites
 The service should already be using Gradle. If this is not the case, please [migrate from Ant to Gradle](https://github.com/rwth-acis/las2peer-template-project/wiki/L2p-Service-Migration-Ant-to-Gradle) first.
