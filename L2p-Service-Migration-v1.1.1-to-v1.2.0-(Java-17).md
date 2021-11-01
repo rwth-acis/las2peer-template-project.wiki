@@ -89,14 +89,14 @@ pause
 ## Update docker-entrypoint
 The `--add-opens` argument also needs to be set in the start command inside the `docker-entrypoint`.
 Modify the start command by adding
-```
+```bash
 --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED
 ```
 to it. In a start command like 
-``` 
+```bash 
 LAUNCH_COMMAND='java -cp lib/* i5.las2peer.tools.L2pNodeLauncher -s service -p '"${LAS2PEER_PORT} ${SERVICE_EXTRA_ARGS}"
 ```
 this would yield to
-```
+```bash
 LAUNCH_COMMAND='java -cp lib/* --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED i5.las2peer.tools.L2pNodeLauncher -s service -p '"${LAS2PEER_PORT} ${SERVICE_EXTRA_ARGS}"
 ```
