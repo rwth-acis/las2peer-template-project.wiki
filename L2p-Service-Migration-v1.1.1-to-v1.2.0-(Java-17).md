@@ -54,8 +54,7 @@ To work with Java 17, Gradle needs to be updated to version 7.2.
 The `build.gradle` file contains a task named `startscripts` that generates the files `start_network.sh` and `start_network.bat`.
 These startscripts contain the Java command which is starting the service.
 
-For las2peer to work with Java 17, we need to use the `--add-opens` argument in the start command to opens the packages `java.lang` and `java.util`.
-
+For las2peer to work with Java 17, we need to use the `--add-opens` argument in the start command to open the packages `java.lang` and `java.util`.
 You can just replace the existing `startscripts` task with the following one:
 
 ```groovy
