@@ -71,7 +71,7 @@ Old docs (prior to v0.6.1):
 
 
 ## Migration guides
-* [[1.1.1 to 1.2.0 (WIP, Java 17)|L2p-Service-Migration-v1.1.1-to-v1.2.0-(Java-17)]]
+* [[1.1.1 to 1.2.0 |L2p-Service-Migration-v1.1.1-to-v1.2.0-(Java-17)]]
 * [[0.7 to 1.1.1|L2p-Service-Migration-v0.7-to-v1.1.1]]
 * [[0.6 to 0.7|L2p-Service-Migration-v0.6-to-v0.7]]
 * [[0.5 to 0.6|L2p-Service-Migration-v0.5-to-v0.6]]
