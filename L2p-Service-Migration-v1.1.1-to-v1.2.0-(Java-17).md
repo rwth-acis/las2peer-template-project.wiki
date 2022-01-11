@@ -49,6 +49,7 @@ To work with Java 17, Gradle needs to be updated to version 7.2.
 - Set `java.version` to 17 in `gradle.properties` file.
 - Set `core.version` to 1.2.0 in `gradle.properties` file.
 - Update the Java base image version used in the Dockerfile.
+- If you run a CI pipeline, don't forget to also update the java version to 17
 
 ## Update startscript generation
 The `build.gradle` file contains a task named `startscripts` that generates the files `start_network.sh` and `start_network.bat`.
