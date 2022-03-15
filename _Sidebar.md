@@ -11,6 +11,7 @@
 ## API and Environment
 ### Current Docs (v0.8)
 * [[How to start las2peer with ethereum|https://github.com/rwth-acis/las2peer-Template-Project/wiki/How-to-start-las2peer-with-ethereum-(v0.8)]]
+* [How to start las2peer with ethereum (v1.2)](https://github.com/rwth-acis/las2peer-template-project/wiki/How-to-start-las2peer-with-ethereum-(v1.2))
 
 
 ### Current Docs (v0.7)
