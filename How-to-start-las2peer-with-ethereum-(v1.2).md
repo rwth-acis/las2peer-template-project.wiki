@@ -10,6 +10,7 @@ Also you may want to make sure that your PowerShell Execution Policy is set up r
 
 Let's start by downloading the ethcompose.yml file from this [repository](https://github.com/rwth-acis/las2peer-ethereum-cluster/tree/docker-compose-eth/docker-compose-files) in our workspace directory (or just any directory of your choice). After you download this file run the following command to start the ethereum network: `docker-compose -f .\ethcompose.yml up`.
 Then you can see the following Volume being created in the Docker Desktop App:
+
 <img width="742" alt="DockerVolume" src="https://user-images.githubusercontent.com/38585407/158406949-32fb3e07-9fb9-43de-8365-be45b627bf63.PNG">
 
 Next, clone the following GitHub repository: [https://github.com/rwth-acis/las2peer-registry-contracts](https://github.com/rwth-acis/las2peer-registry-contracts). When done, navigate to the directory, open it in Windows PowerShell install all the dependencies with `npm install` afterwards run the following command: `./node_modules/.bin/truffle migrate`. If everything runs successfully you should see the deployed smart contracts with their addresses, transaction hashes, etc.
@@ -22,6 +23,12 @@ In order to connect the las2peer network to the Ethereum blockchain navigate to 
 For Linux users the **semicolons(;)** must be replaced with **colons(:)** .
 
 After the command was executed we can start my_new-service from the [las2peer-template-project](https://github.com/rwth-acis/las2peer-template-project). Navigate to the _.\las2peer-template-project\my_new_service\export\jars directory_, copy the file inside and place it to _.\las2peer\core\lib_ directory. Then start the service by executing the following command: `startService("i5.las2peer.services.serviceName.ServiceName@1.0.0")`.
+
+To make sure everything runs properly, check the frontend: `http://localhost:8080` If the fingerprint is green, then our node is connected to the blockchain. 
+
+<img width="483" alt="Frontend-GreenFingerprint" src="https://user-images.githubusercontent.com/38585407/158426987-04c3d0f5-76a2-47c8-93da-1c9f4543c5af.PNG">
+
+
 
 # Useful tips
 * Delete the .\build directory from the _las2peer-registry-contracts_ before every migartion.
