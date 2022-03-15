@@ -8,7 +8,7 @@ Make sure you have Docker properly installed using the following commands: `dock
 Make sure you have installed Node, we will need the **node package manager** later.
 Also you may want to make sure that your PowerShell Execution Policy is set up right. Open Windows PowerShell as administrator and type the following command: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned`
 
-Let's start by downloading the ethcompose.yml file in our workspace directory (or just any directory of your choice). After you download this file run the following command to start the ethereum network: `docker-compose -f .\ethcompose.yml up`.
+Let's start by downloading the ethcompose.yml file from this [repository](https://github.com/rwth-acis/las2peer-ethereum-cluster/tree/docker-compose-eth/docker-compose-files) in our workspace directory (or just any directory of your choice). After you download this file run the following command to start the ethereum network: `docker-compose -f .\ethcompose.yml up`.
 Then you can see the following Volume being created in the Docker Desktop App:
 <img width="742" alt="DockerVolume" src="https://user-images.githubusercontent.com/38585407/158406949-32fb3e07-9fb9-43de-8365-be45b627bf63.PNG">
 
