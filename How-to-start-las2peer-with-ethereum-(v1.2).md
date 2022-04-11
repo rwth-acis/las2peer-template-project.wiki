@@ -30,7 +30,9 @@ services:
 volumes:
   ethereumStoragePersistent: {}
 ```
-Now open the terminal from the directory you saved the `ethcompose.yml` file and run the following command: `docker-compose -f .\ethcompose.yml up` to start the Ethereum network.
+Now open the terminal from the directory you saved the `ethcompose.yml` file and run the following command to start the Ethereum network: <br/>
+**Windows:** `docker-compose -f .\ethcompose.yml up`  <br/>
+**Linux:** `docker-compose -f ./ethcompose.yml up`
 
 You can also see the following Volume being created in the Docker Desktop App:
 
@@ -57,7 +59,7 @@ groupRegistryAddress = 0x1A37393184eD5D0040521728cBbfc819e07E9d20
 
 **You should make sure that the contract addresses from Step 2 match the addresses in this file. If they don't, then replace the contracts' addresses with the values from your terminal!**
 
-5. Replace the content in the  **start_network.bat** file in the directory `las2peer-template-project\bin` with:
+5. **Windows:** Replace the content in the  **start_network.bat** file in the directory `las2peer-template-project\bin` with:
 
 ```javascript
 %~d0
@@ -73,8 +75,15 @@ java -cp %CLASSPATH% %ADD_OPENS% i5.las2peer.tools.L2pNodeLauncher %ETH_MNEMONIC
 
 pause
 ```
-
 Start the service by running the `start_network.bat` file.
+
+**Linux:** Replace the content in the  **start_network.sh** script in the directory `las2peer-template-project\bin` with:
+```javascript
+java -cp "lib/*" --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED i5.las2peer.tools.L2pNodeLauncher --port 9011 --service-directory service uploadStartupDirectory --ethereum-mnemonic "differ employ cook sport clinic wedding melody column pave stuff oak price" "node=getNodeAsEthereumNode()" "registry=node.getRegistryClient()" "n=getNodeAsEthereumNode()" "r=n.getRegistryClient()"  startService\(\'i5.las2peer.services.templateService.TemplateService@1.0.0\'\) startWebConnector interactive
+
+```
+Start the service by executing the `start_network.sh` script from the root directory of the deployment with `./bin/start_network.sh`
+
 
 To make sure everything runs properly, check the frontend: `http://localhost:8080` If the fingerprint is green, then the node is connected to the blockchain. 
 
