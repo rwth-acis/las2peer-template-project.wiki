@@ -34,6 +34,27 @@ For other variants of the method, please refer to the Java docs.
 
 If you explicitly want to disable monitoring for your service, use the **@DoNotMonitor** annotation on your service's main class.
 
+### XES Event Logging
+
+The Monitoring Service also allows you to log events in the [XES format](https://xes-standard.org/). This is useful to analyze your service from a process mining perspective. For this, the las2peer logger provides a method to log events in the XES format. The method is called `monitorXESEvent` and can be used as follows:
+
+```java
+Context.get().monitorXESEvent(event, message, caseId, activityName, resourceId, resourceType, lifecyclePhase, timeOfEvent)
+```
+
+The parameters are as follows:
+
+* `event`: The event to be logged. This can be any of the predefined events in the `MonitoringEvent` enum.
+* `message`: A message that describes the event.
+* `caseId`: The case ID of the event. This is used to group events together that belong to the same case. For example, if you want to log a sequence of events that belong to the same process instance, you should use the same case ID for all of them.
+* `activityName`: The name of the activity that the event is related to. This is used to identify the activity in the process model.
+* `resourceId`: The ID of the resource that the event is related to. This is used to identify the resource in the process model. The resource ID should be unique for each resource.
+* `resourceType`: The type of the resource that the event is related to. This is used to identify the resource in the process model.
+* `lifecyclePhase`: The lifecycle phase of the resource that the event is related to. This is used to identify the resource in the process model.
+* `timeOfEvent`: The time when the event occurred. This is used to order the events in the process model.
+
+The [mobsos event log generator](https://github.com/rwth-acis/mobsos-event-log-generator) will then use this information to generate an XES event log that can be analyzed with process mining tools.
+
 ### Success models
 The logged data can be evaluated by the Monitoring Service by an _xml file_ containing the specified success_model. These models contain of six different categories (**System Quality**, **Information Quality**, **Use**, **User Satisfaction**, **Individual Impact** and **Community Impact**).
 
